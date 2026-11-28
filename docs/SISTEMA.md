@@ -212,7 +212,7 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 | # | Isla | Hitos |
 |---|---|---|
 | 1 | **Studies** · 2021 | ICAI (las dos carreras y el máster, en un solo hito) · año en Boston University · Excellence Scholarship · investigación con scaffolds |
-| 2 | **Work** · 2025 | Accenture Industry X · BCG, Visiting Associate en Private Equity · Laborai, Founder's Associate |
+| 2 | **Work** · 2025 | Accenture · BCG, Visiting Associate en Private Equity · Laborai, Founder's Associate |
 | 3 | **Baby VC** · 2026 | Fellow · Community Lead · Founders Day |
 | 4 | **My startup** · NEXT | Tres líneas, en este orden y sin más detalle: «The Exponential Fellowship ;)» (el guiño va tal cual), «Stanford MBA» y «I want to start a company.». Entre la niebla, visitable |
 | — | **Projects** | Daro · Finales ICAI · Black Swan |
