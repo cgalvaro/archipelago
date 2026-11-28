@@ -210,8 +210,8 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
     <a class="marca" href="#" aria-label="Álvaro Casado, inicio"><span class="sello">AC</span><span class="nom">Álvaro Casado</span></a>
     <div class="marcador" aria-live="polite">
       <span class="chip uno">1UP <b>ÁLVARO</b></span>
-      <button class="chip" id="bTrofeos" title="Abrir la vitrina (T)">TROFEOS <b id="nT">00/10</b></button>
-      <span class="chip">ISLAS <b id="nI">00/08</b></span>
+      <button class="chip" id="bTrofeos" title="Abrir la vitrina (T)">TROFEOS <b id="nT">00/06</b></button>
+      <span class="chip">ISLAS <b id="nI">00/07</b></span>
     </div>
     <nav>
       <button class="chip" id="bBit" title="Cuaderno de bitácora (B)">BITÁCORA</button>
@@ -256,13 +256,9 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 const TROFEOS=[
  ['Oferta de incorporación en BCG tras las prácticas de 2026','trabajo'],
  ['baby vc: de fellow a Community Lead en seis meses; evento de 100+','babyvc'],
- ['Primer maratón · Madrid, 2026','deporte'],
- ['Triatlón sprint · Casa de Campo, 2025','deporte'],
- ['Contrato profesional ofrecido para competir en Brawl Stars a los 16','libre'],
- ['7.º de más de 900 en la Olimpiada de Economía de Madrid','puerto'],
+ ['Primer maratón · Madrid, 2026','libre'],
  ['Año en Boston University · 3,91 sobre 4','estudios'],
  ['Beca de Excelencia de la Comunidad de Madrid ×2','estudios'],
- ['Atrévete Academy de McKinsey · 50 de más de 1.000','trabajo'],
  ['Daro · asistente personal propio, 1.400+ tests','proyectos'],
 ];
 const V='#63cf72',V2='#48b45f',VS='#2f8a4a';
@@ -271,28 +267,25 @@ const V='#63cf72',V2='#48b45f',VS='#2f8a4a';
 const ISLAS=[
  {id:'puerto',n:'Origen',nombre:'Puerto de origen',fase:'DONDE EMPIEZA TODO',año:'2003',sub:'Madrid. Un pueblo con muelle y un molino en la colina.',x:200,y:250,b:[[0,0,20,13],[10,6,12,8]],g:[V,V2],s:VS,a:'#e0a94a',
   foto:['../fotos/recurso/puerto_molino.jpg','Un molino manchego'],
-  h:[['Madrid, 2003.','Origen',0],['Bachillerato en el CEU San Pablo Montepríncipe: 9,9, y 13,1 sobre 14 en la EvAU.','Hasta 2021',0],['7.º de más de 900 en la Olimpiada de Economía de Madrid. Fase nacional.','17 años · jun 2021',6]]},
+  h:[['Madrid, 2003.','Origen',0],['Bachillerato en el CEU San Pablo Montepríncipe: 9,9, y 13,1 sobre 14 en la EvAU.','Hasta 2021',0]]},
  {id:'estudios',n:'Estudios',nombre:'Isla de los estudios',fase:'2021 — 2027',año:'2021',sub:'ICAI en Madrid y un año en Boston.',x:540,y:320,b:[[0,0,34,20],[17,-8,18,12],[-14,9,16,10],[27,7,14,10]],g:[V,V2],s:VS,a:'#c8553d',
   foto:['../fotos/tfg/02_microscopio_poros.jpeg','Los poros del andamio, al microscopio · TFG, 2025',
     'width:249%;height:auto;max-width:none;margin:-20% 0 0 -7.6%'],   // recorte: el original es una captura con la interfaz del microscopio
-  h:[['Ingeniería Industrial (8,7) y ADE (9,2) a la vez en ICAI, con matrículas de honor en las dos.','2021 — 2027',0],['Año completo en Boston University: 3,91 sobre 4, y tres clubes de consultoría y finanzas.','2024 — 2025',7],['Beca de Excelencia de la Comunidad de Madrid, dos años seguidos.','2024 y 2025',8],['Investigación: andamios porosos impresos en 3D para regenerar hueso, ensayados hasta un millón de ciclos.','TFG · jun 2025',0],['Máster en Ingeniería Industrial (8,9). Graduación en mayo de 2027.','2025 — 2027',0]]},
+  h:[['Ingeniería Industrial (8,7) y ADE (9,2) a la vez en ICAI, con matrículas de honor en las dos.','2021 — 2027',0],['Año completo en Boston University: 3,91 sobre 4, y tres clubes de consultoría y finanzas.','2024 — 2025',4],['Beca de Excelencia de la Comunidad de Madrid, dos años seguidos.','2024 y 2025',5],['Investigación: andamios porosos impresos en 3D para regenerar hueso, ensayados hasta un millón de ciclos.','TFG · jun 2025',0],['Máster en Ingeniería Industrial (8,9). Graduación en mayo de 2027.','2025 — 2027',0]]},
  {id:'trabajo',n:'Trabajo',nombre:'Isla del trabajo',fase:'2025 — HOY',año:'2025',sub:'Dos torres de consultoría y la oficina de una startup.',x:900,y:230,b:[[0,0,24,15],[11,5,12,9],[-13,6,12,8]],g:[V,V2],s:VS,a:'#1f9d6b',
   foto:['../fotos/recurso/consultoria_madrid.jpg','Madrid, las Cuatro Torres'],
-  h:[['Atrévete Academy de McKinsey: 50 elegidos entre más de 1.000.','2025',9],['Accenture · Industry X: transformación digital en el sector naval.','Verano de 2025',0],['BCG · Visiting Associate en Private Equity, proyecto de pricing. Terminó con oferta de incorporación.','Verano de 2026',1],["Laborai · Founder's Associate en una startup que simplifica trámites con IA: datos, automatización e inteligencia competitiva.",'Desde sep 2026',0]]},
+  h:[['Accenture · Industry X: transformación digital en el sector naval.','Verano de 2025',0],['BCG · Visiting Associate en Private Equity, proyecto de pricing. Terminó con oferta de incorporación.','Verano de 2026',1],["Laborai · Founder's Associate en una startup que simplifica trámites con IA: datos, automatización e inteligencia competitiva.",'Desde sep 2026',0]]},
  {id:'babyvc',n:'Baby VC',nombre:'Isla Baby VC',fase:'MAR 2026 — HOY',año:'2026',sub:'Una plaza con escenario y un cohete a medias.',x:1200,y:345,b:[[0,0,22,14],[10,-6,12,8]],g:[V,V2],s:VS,a:'#ff3fa4',
   foto:['../fotos/babyvc/babyvc_evento_1.jpg','Más de 100 jóvenes, founders e inversores · baby vc, 21 nov 2026'],
   h:[['Fellow: bootcamp de capital riesgo de 10 semanas.','Mar 2026',0],['Community Lead en Madrid: organiza el bootcamp siguiente con fondos como Kfund, Adara y Enzo Ventures.','Desde ago 2026',2],['Más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.','21 nov 2026',2]]},
  {id:'startup',n:'Mi startup · por fundar',nombre:'Mi startup',fase:'LO QUE VIENE',año:'PRONTO',sub:'Todavía no existe. Por eso está entre la niebla.',x:1490,y:245,b:[[0,0,19,13]],g:['#8fa8ff','#7f93e6'],s:'#5a7df2',a:'#eef2ff',futuro:1,
   h:[['Quiero fundar una startup. Consultoría, capital riesgo, Laborai y mis proyectos son la preparación.','El rumbo',0],['En Projects hay una grada vacía con un cartel: «AQUÍ VA LA MÍA».','Sitio reservado',0]]},
- {id:'deporte',n:'Deporte',nombre:'Isla del deporte',fase:'TODOS LOS DÍAS',sub:'Tatami, pista de tenis, gimnasio y una pista que da la vuelta a la isla.',x:440,y:625,b:[[0,0,27,14]],g:['#f3dc93','#e6c873'],s:'#c9a650',a:'#ffb703',
-  foto:['../fotos/recurso/deporte_maraton_madrid.jpg','Maratón de Madrid'],
-  h:[['Judo: subcampeón de Madrid de pequeño.','De niño',0],['Tenis: lo ha jugado toda la vida.','Desde siempre',0],['Triatlón sprint en la Casa de Campo.','2025',4],['Primer maratón: Madrid.','2026',3],['Gimnasio: 92 kg en press de banca, camino de los 100.','Barra al 92 %',0]]},
- {id:'proyectos',n:'Projects',nombre:'Projects',fase:'LO QUE CONSTRUYE',sub:'Cada barco es un proyecto. La grada grande está libre: «AQUÍ VA LA MÍA».',x:860,y:635,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
+ {id:'proyectos',n:'Projects',nombre:'Projects',fase:'LO QUE CONSTRUYE',sub:'Cada barco es un proyecto. La grada grande está libre: «AQUÍ VA LA MÍA».',x:640,y:630,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
   foto:['../fotos/proyectos/finales_icai.png','Finales ICAI, la web de estudio · captura propia'],
-  h:[['Daro: asistente personal propio que corre en un mini PC en casa, con modelos gratuitos y más de 1.400 tests.','Barco insignia',10],['Finales ICAI: web de estudio para los finales del máster. Pública y en uso.','En directo',0]]},
- {id:'libre',n:'Free time',nombre:'Free time',fase:'FUERA DE HORAS',sub:'Un faro con biblioteca dentro y una máquina recreativa en la puerta.',x:1250,y:640,b:[[0,0,19,12],[8,-5,10,8]],g:['#a3acc0','#8891a8'],s:'#5d6680',a:'#e63946',
-  foto:['../fotos/terceros/brawl_stars_partida.jpg','Brawl Stars · © Supercell'],
-  h:[['Contrato profesional ofrecido para competir en Brawl Stars.','16 años',5],['Le encanta leer, sobre todo novela histórica: Posteguillo y Pérez-Reverte.','Biblioteca',0],['El Manual de Álvaro: cómo piensa y cómo trabaja, en seis frases.','En el atril',0]]},
+  h:[['Daro: asistente personal propio que corre en un mini PC en casa, con modelos gratuitos y más de 1.400 tests.','Barco insignia',6],['Finales ICAI: web de estudio para los finales del máster. Pública y en uso.','En directo',0]]},
+ {id:'libre',n:'Fun',nombre:'Fun',fase:'FUERA DE HORAS',sub:'Pista de tenis, gimnasio, una pista de atletismo y un faro con biblioteca dentro.',x:1060,y:635,b:[[0,0,30,15],[25,-6,12,10]],g:['#f3dc93','#e6c873'],s:'#c9a650',a:'#ffb703',
+  foto:['../fotos/recurso/deporte_maraton_madrid.jpg','Maratón de Madrid'],
+  h:[['Tenis: lo ha jugado toda la vida.','Desde siempre',0],['Primer maratón: Madrid.','2026',3],['Gimnasio: 92 kg en press de banca, camino de los 100.','Barra al 92 %',0],['Le encanta leer, sobre todo novela histórica: Posteguillo y Pérez-Reverte.','Biblioteca',0],['El Manual de Álvaro: cómo piensa y cómo trabaja, en seis frases.','En el atril',0]]},
 ];
 const ISLOTES=[];   // sin islotes de viajes: la página enseña lo que ha hecho, no dónde ha estado
 const NIEBLA=[];                                   // ya no hay siluetas: lo que viene es una isla de verdad, entre la niebla
@@ -301,7 +294,7 @@ const RUTA=['puerto','estudios','trabajo','babyvc','startup'];   // el orden cro
 /* ============================== MUNDO ============================== */
 const MUNDO={w:1680,h:800}, EX=6.25, EY=4.17, EB=2.6, EA=2;   // tres pantallas y media de ancho: de punta a punta, unos 20 s
 for(const i of ISLAS){i.bl=i.b.map(b=>[i.x+b[0]*EB,i.y+b[1]*EB,b[2]*EB,b[3]*EB]);
-  i.rx=i.bl[0][2];i.ry=i.bl[0][3];i.muelle={x:i.x,y:i.y+i.ry+24};i.alto={estudios:28,trabajo:22,libre:24}[i.id]||10;
+  i.rx=i.bl[0][2];i.ry=i.bl[0][3];i.muelle={x:i.x,y:i.y+i.ry+24};i.alto={estudios:28,trabajo:22,libre:30}[i.id]||10;
   i.tr=[...new Set(i.h.map(h=>h[2]).filter(Boolean))]}
 for(const i of ISLOTES){i.x=Math.round(i.mx*EX);i.y=Math.round(i.my*EY);i.bl=[[i.x,i.y,16,10]]}
 const FUTURO=ISLAS.find(i=>i.futuro);
@@ -515,16 +508,13 @@ const ADORNO={
  astillero(p,x,y){p.r(x-12,y-1,22,2,'#8a5a2b');p.r(x-8,y-7,15,2,'#2ec4b6');p.r(x-6,y-5,11,2,'#1f8f86');for(let i=0;i<5;i++)p.r(x-7+i*3,y-9,1,2,'#8a5a2b');p.r(x,y-16,1,7,'#5b3b1c');p.r(x+1,y-15,4,3,'#eef2ff');
   p.r(x-18,y-8,5,4,'#a9774a');p.r(x-19,y-10,7,2,'#5b3b1c')},
  estudios(p,x,y){ADORNO.icai(p,x,y);p.casa(x+25,y+3,6,6,'#b3262e','#5a1418');p.arbol(x+33,y+7,'#f08a24');p.arbol(x+28,y+12,'#e85d04');p.bandera(x+34,y+1,'#e0343c')},   // el campus de ICAI y, al lado, el ladrillo rojo de Boston
- libre(p,x,y){ADORNO.faro(p,x+4,y);p.r(x-14,y-1,4,6,'#1a1a4a');p.r(x-14,y-2,4,1,'#ff4fd8');p.r(x-13,y,2,2,'#58e08a');p.r(x-13,y+3,2,1,'#ff5a5f')},   // el faro-biblioteca y una máquina: Brawl Stars
+ libre(p,x,y){ADORNO.deporte(p,x-4,y);ADORNO.faro(p,x+25,y-3)},   // pista, tenis y gimnasio; al lado, el faro-biblioteca
  proyectos(p,x,y){ADORNO.astillero(p,x,y)},
  trabajo(p,x,y){ADORNO.consultoria(p,x+5,y);p.r(x-18,y+3,8,5,'#3b2a7a');p.r(x-17,y+4,6,3,'#b9a4ff');p.r(x-18,y+2,8,1,'#9b5cff');p.r(x-15,y+5,1,2,'#58e08a');p.r(x-13,y+5,1,2,'#58e08a');p.bandera(x-20,y+3,'#9b5cff')},   // las dos torres (Accenture y BCG) y el invernadero de Laborai
  startup(p,x,y){p.r(x-8,y+1,16,1,'#5a7df2');for(let k=0;k<5;k++)p.r(x-8+k*4,y-5,1,6,'#c3d0ff');p.r(x-8,y-5,17,1,'#c3d0ff');p.r(x+1,y-13,1,8,'#eef2ff');p.r(x+2,y-13,4,3,'#ffffff')},   // andamios vacíos y una bandera en blanco
  deporte(p,x,y){for(let a=0;a<360;a+=3)p.r(x+Math.cos(a*Math.PI/180)*19,y+Math.sin(a*Math.PI/180)*9,1,1,'#e85d04');
   for(let k=0;k<4;k++)p.r(x-19+k,y-1+k*.5,1,1,'#eef2ff');                                   // línea de salida de la pista
   p.r(x-15,y-5,9,7,'#c8553d');p.r(x-15,y-5,9,1,'#eef2ff');p.r(x-15,y+1,9,1,'#eef2ff');p.r(x-15,y-5,1,7,'#eef2ff');p.r(x-7,y-5,1,7,'#eef2ff');p.r(x-11,y-5,1,7,'#eef2ff');p.r(x-15,y-2,9,1,'#fff'); // pista de tenis, tierra batida
-  p.r(x-4,y-5,7,6,'#e9d36b');p.r(x-3,y-4,5,4,'#d94b3a');                                    // tatami de judo
-  const lucha=Math.floor(reloj*2)&1;p.r(x-2+lucha,y-3,1,2,'#fff');p.r(x-2+lucha,y-4,1,1,'#e8b98a');p.r(x-2+lucha,y-2,1,1,'#111');   // judoka, cinturón negro
-  p.r(x,y-3,1,2,'#2d6cdf');p.r(x,y-4,1,1,'#e8b98a');p.r(x,y-2,1,1,'#111');p.r(x-1,y-3,1,1,lucha?'#fff':'#2d6cdf');                    // judoka de azul
   p.r(x+5,y-6,8,6,'#5d6680');p.r(x+5,y-7,8,1,'#3b4257');p.r(x+6,y-2,6,1,'#22264f');          // gimnasio al aire libre
   p.r(x+6,y-4,6,1,'#eef2ff');p.r(x+6,y-5,1,3,'#111');p.r(x+11,y-5,1,3,'#111');p.r(x+8,y-3,2,1,'#e8b98a');   // barra de banca
   p.r(x-1,y+3,3,1,'#eef2ff');p.r(x-1,y+2,1,3,'#eef2ff');p.r(x+1,y+2,1,3,'#eef2ff');p.r(x-2,y+1,5,1,'#ffd23f');                       // arco de meta
@@ -624,7 +614,7 @@ function cerrarPanel(){if(panel&&panel.tipo==='ficha')descartada=panel.isla;pn.c
 pn.addEventListener('click',ev=>{if(ev.target.closest('.cerrar'))cerrarPanel();if(ev.target.closest('#bAtracar'))irAAtracar()});
 function avisar(t){const a=document.createElement('div');a.className='aviso';a.textContent=t;document.getElementById('avisos').appendChild(a);setTimeout(()=>a.remove(),3100)}
 function marcar(){const t=document.getElementById('nT'),i=document.getElementById('nI');
-  t.textContent=String(ganados.size).padStart(2,'0')+'/'+TROFEOS.length;i.textContent=String(visitadas.size).padStart(2,'0')+'/'+String(ISLAS.length).padStart(2,'0');
+  t.textContent=String(ganados.size).padStart(2,'0')+'/'+String(TROFEOS.length).padStart(2,'0');i.textContent=String(visitadas.size).padStart(2,'0')+'/'+String(ISLAS.length).padStart(2,'0');
   for(const e of[t,i]){e.classList.remove('sube');void e.offsetWidth;e.classList.add('sube')}rotular()}
 function irAAtracar(){if(cerca)destino={x:cerca.x,y:cerca.y}}   // el botón y la E ponen rumbo a la isla; al llegar a la orilla queda visitada
 function atracar(){
@@ -657,7 +647,7 @@ function bitacora(){
   <div class="records grande">`+TROFEOS.map((t,k)=>`<div class="fila"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${t[0]}</span><span class="i">${ISLAS.find(i=>i.id===t[1]).n}</span></div>`).join('')+`</div>
   <h2><span>03</span>Cómo soy</h2>
   <div class="dos"><div class="caja"><b style="font:700 10px var(--pixel);color:var(--cian)">LEO MUCHO</b><p>Novela histórica sobre todo: Roma con Santiago Posteguillo, y Arturo Pérez-Reverte.</p><p><span class="pendiente">PENDIENTE DE ÁLVARO</span> Las seis frases del Manual y los libros de la estantería.</p></div>
-  <div class="caja"><div class="gustos">${['TENIS','MARATÓN','TRIATLÓN','GIMNASIO','JUDO','HOUSE','SERIES','PIZZA BARBACOA','CHINO (EMPEZANDO)','INGLÉS','ALEMÁN B1','LOLA, LA PERRA'].map(g=>`<span>${g}</span>`).join('')}</div></div></div>
+  <div class="caja"><div class="gustos">${['TENIS','MARATÓN','GIMNASIO','HOUSE','SERIES','PIZZA BARBACOA','CHINO (EMPEZANDO)','INGLÉS','ALEMÁN B1','LOLA, LA PERRA'].map(g=>`<span>${g}</span>`).join('')}</div></div></div>
   <h2><span>04</span>El archipiélago, isla a isla</h2>
   <div class="rejilla">`+ISLAS.map(i=>`<article class="caja"><h3><u style="background:${i.a}"></u>${i.nombre}</h3><ul class="lista">${i.h.map(li).join('')}</ul></article>`).join('')+`</div></div>`;
 }
