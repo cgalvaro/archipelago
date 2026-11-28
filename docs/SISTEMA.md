@@ -212,7 +212,7 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 | 1 | **Studies** · 2021 | ICAI (las dos carreras y el máster, en un solo hito) · año en Boston University · Excellence Scholarship · investigación con scaffolds |
 | 2 | **Work** · 2025 | Accenture Industry X · BCG, Visiting Associate en Private Equity · Laborai, Founder's Associate |
 | 3 | **Baby VC** · 2026 | Fellow · Community Lead · Founders Day |
-| 4 | **My startup** · NEXT | Una sola línea: «I want to start a company.» Entre la niebla, visitable |
+| 4 | **My startup** · NEXT | Dos líneas, sin más detalle: «I want to start a company.» y «The Exponential Fellowship ;)» (el guiño va tal cual). Entre la niebla, visitable |
 | — | **Projects** | Daro · Finales ICAI · Black Swan |
 | — | **Fun** | Maratón de Madrid · gimnasio · lectura |
 
