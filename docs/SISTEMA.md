@@ -1,0 +1,179 @@
+# El Archipiélago · sistema y plan de desarrollo
+
+> Borrador de arquitectura (28-nov-2026). Completa a `spec.md`, no lo sustituye. Referencia de UI y de sensación:
+> `diseno/prototipo.html`; guía de interfaz: `docs/UI.md`; reglas para los agentes: `CLAUDE.md`.
+
+## 1. Decisiones de arquitectura
+
+| Tema | Decisión | Por qué |
+|---|---|---|
+| Generador | **Astro** (usa Vite por debajo) | La bitácora tiene que funcionar sin JavaScript y salir del mismo `contenido.json` que el juego. Astro da HTML estático, rutas `/` y `/en/`, una página por isla para compartir e imágenes en dos tamaños sin escribir nada a mano. |
+| Motor | **Phaser 3.90, versión fijada** | Es lo decidido. `latest` en npm ya es Phaser 4.2: no instalar sin fijar versión. Phaser solo pinta el mundo. |
+| Interfaz | **HTML y CSS encima del lienzo**, sin framework | Las cuatro tipografías, el teclado y el lector de pantalla salen gratis. Marcador, ficha, vitrina y minimapa son DOM. |
+| Una fuente, un DOM | La ficha de una isla en el juego **es** el `<article>` de esa isla en la bitácora, recolocado en el panel | Juego y bitácora no pueden decir cosas distintas, y no hay plantillas duplicadas. |
+| Mar | **Un sombreador** (ruido, tramado Bayer 4×4, rampa de 6 azules, espuma por campo de distancia) | Es el 70 % de la pantalla. El prototipo lo trae funcionando y sirve igual para el horizonte y para la vista cenital. |
+| Entrada | El mismo plano de mar visto en perspectiva; la cámara gira 90° y se levanta hasta quedar cenital | Cumple «sin corte» de `spec.md` §6. Con «reducir movimiento», corte directo. |
+| Carga | Inicio = HTML + CSS + un lienzo ligero con el mar. Phaser se descarga al pulsar «Zarpar» (y se precarga en reposo) | Los 5 primeros segundos no dependen de 350 kB de motor. |
+| Estado | `localStorage` (`archipielago:v1`): islas visitadas, trofeos, idioma, sonido | Sin servidor. |
+| En directo | GitHub Actions cada hora: lee la API pública, **reconstruye y publica** solo si cambió | El bloque «Ahora mismo» queda como HTML estático (funciona sin JS) y no se ensucia el historial con un commit por hora. |
+| Juegos | Cada máquina es un `iframe` a `cgalvaro.github.io/Games/<juego>/` con un contrato `postMessage` (puntos, salir) | Un juego nuevo es una entrada en el contenido, no código aquí. |
+| Alojamiento | GitHub Pages; `base` configurable para pasar a dominio propio | Mismo origen que `Games`. |
+
+## 2. Estructura
+
+```
+contenido/contenido.json      única fuente: islas, hitos, trofeos, banderas, textos ES/EN
+contenido/esquema.ts          validación (zod): ≤4 hitos por isla, ≤25 palabras, 10 trofeos, ES y EN completos
+src/pages/                    index (inicio + bitácora), en/, isla/[id]
+src/componentes/              Marcador, Ficha, Vitrina, Instax, Chip… (Astro, sin JS)
+src/estilos/tokens.css        los tokens del prototipo, tal cual
+src/juego/                    arranque perezoso de Phaser
+  mar/ (sombreador)  barco/ (física pura, con tests)  camara/  islas/<id>/  puente.ts
+src/juego/puente.ts           eventos tipados juego ↔ DOM: cerca, atracar, trofeo, viajar
+scripts/en-directo.ts         genera en_directo.json en el build
+publico/arte/                 atlas de sprites y mapas de Tiled
+```
+
+Reglas: `src/juego` no escribe textos (los lee del DOM o del contenido); el DOM no conoce Phaser, solo `puente.ts`.
+
+## 3. Lo que fija el prototipo
+
+- Tokens de color, tipografía, sombras duras y transiciones a saltos (`steps`).
+- Componentes: chip, botón, marcador, ficha lateral (hoja inferior en móvil), instantánea, tabla de récords, aviso de
+  trofeo, etiqueta de isla, minimapa con viaje rápido, brújula hacia «MI STARTUP», línea «en directo».
+- El panel nunca tapa el barco: la cámara desplaza su ancla.
+- Constantes de barco y cámara (objeto `B`): empuje 150, roce de proa 1,5, roce de banda 5, giro 2,9 rad/s,
+  adelanto 0,55 s, seguimiento 3,2. Pasan tal cual a `src/juego/barco`.
+- Resolución lógica: escala entera `max(2, floor(min(ancho/400, alto/225)))`.
+- **No** fija el arte: islas y edificios son de relleno.
+
+## 4. Avisos encontrados al revisar la base
+
+1. **El repositorio es público y `spec.md` no debe subirse tal cual**: nombra herramientas internas de Laborai y
+   habla del cliente de Accenture. `.gitignore` ya lo excluye, junto con `fotos/tfg/sin_clasificar/`.
+2. **Trofeos: 11 en la lista, 12 marcados en las islas** (baby vc lleva dos copas en §4.6 y una en §2). El prototipo
+   los trata como un solo trofeo con dos hitos.
+3. Node local es 20; comprobar la versión mínima de Astro antes de montar el proyecto.
+4. Lista de palabras prohibidas (clientes) para el control automático: fuera del repositorio, como secreto de CI.
+
+## 5. Plan para Opus con subagentes
+
+Cada paquete toca carpetas distintas; los de una misma ola van en paralelo.
+
+| Ola | Paquete | Carpetas | Hecho cuando |
+|---|---|---|---|
+| 0 | Andamiaje: Astro, tokens, esquema, `puente.ts`, CI | raíz, `src/estilos`, `contenido/esquema.ts` | `npm run build` y los tests pasan en vacío |
+| 0 | `contenido.json` ES/EN desde `spec.md` | `contenido/` | Pasa el esquema; lo marcado con ⚠ queda como pendiente visible |
+| 1 | Bitácora y componentes | `src/pages`, `src/componentes` | Sin JS, en móvil y en una hoja impresa |
+| 1 | Mar y pantalla de inicio (portar el sombreador) | `src/juego/mar` | Igual que el prototipo, 60 fps |
+| 1 | Barco, cámara y llegada a isla (§8), con tests | `src/juego/barco`, `camara` | Mismas constantes; llega, resbala y rodea en las diez islas |
+| 2 | Interfaz de mar: ficha, vitrina, minimapa, avisos | `src/juego/ui` | Flujo completo con una isla |
+| 2 | Isla Arcade completa, de punta a punta | `src/juego/islas/arcade` | Alguien llega, ve los dos hitos y sigue sin ayuda |
+| 3 | Las otras nueve islas, una por subagente | `src/juego/islas/<id>` | Recorrido entero; primera carga < 2 MB |
+| 3 | En directo | `scripts/`, `.github/` | Fichero viejo o ausente → muelle en calma |
+| 4 | Día y noche, sonido, isla secreta, Lola, imagen para compartir | varios | Cinco personas no se atascan |
+
+## 6. Esquema de `contenido.json`
+
+Se valida con zod en `contenido/esquema.ts`; el build falla si no pasa.
+
+```ts
+type Texto = { es: string; en: string };
+type Pendiente = string;              // nota de lo que falta de Álvaro; nunca se inventa el dato
+
+interface Contenido {
+  meta: { actualizado: string;        // AAAA-MM-DD
+          titular: Texto; entrada: Texto; rumbo: Texto;
+          contacto: { x: string; github: string; linkedin: string } };
+  trofeos: Trofeo[];                  // 10, en el orden de la vitrina
+  islas: Isla[];                      // 10, en el orden del recorrido
+  niebla:  { rotulo: Texto; mapa: Punto };                               // solo la startup (§9)
+  banderas:{ id: string; nombre: string; periodo: Texto; isla: IslaId; linea: Texto; color: string; pendiente?: Pendiente }[];
+  queHago: { texto: Texto; pie: Texto }[];
+  comoSoy: { gustos: Texto[]; idiomas: Texto[]; libros: Libro[]; manual: Texto[]; pendiente?: Pendiente };
+  juegos:  { id: string; titulo: Texto; estado: 'jugable' | 'proximamente'; url?: string }[];
+  enDirecto: { ocultar: string[] };   // repositorios que no se enseñan
+}
+interface Isla   { id: IslaId; nombre: Texto; corto: Texto; fase: Texto; sub: Texto; acento: string;
+                   mapa: Punto; hitos: Hito[]; interaccion: Texto }
+interface Hito   { id: string; texto: Texto; pie: Texto; trofeo?: TrofeoId; enlace?: string;
+                   foto?: Foto; pendiente?: Pendiente }
+interface Trofeo { id: TrofeoId; texto: Texto; isla: IslaId }
+interface Foto   { src: string; alt: Texto; pie: Texto; origen: 'propia' | 'encontrada' | 'recurso';
+                   credito?: string; recorte?: { x: number; y: number; ancho: number; alto: number } }
+interface Libro  { titulo: string; autor: string; linea: Texto; favorito?: true; color: string }
+type Punto = { x: number; y: number };   // píxeles de mundo (2400 × 900)
+```
+
+Reglas que comprueba el esquema:
+
+- 1 a 4 hitos por isla (5 en la del deporte, §9); cada `texto` con 25 palabras como mucho en los dos idiomas.
+- Todo `trofeo` de un hito existe en `trofeos`, y cada trofeo lo lleva al menos un hito de su isla.
+- ES y EN rellenos en todo; solo se admite EN vacío si el elemento lleva `pendiente`.
+- `origen: 'recurso'` obliga a que el pie lo diga («imagen de recurso»); `'encontrada'` obliga a `credito`.
+- Un elemento con `pendiente` se pinta con la etiqueta amarilla en desarrollo y da aviso (no error) al publicar.
+- Control de privacidad en CI: lista de términos prohibidos leída de un secreto, nunca del repositorio.
+
+La foto de los poros al microscopio (`fotos/tfg/02_microscopio_poros.jpeg`) es una captura con la interfaz del
+programa del microscopio alrededor: lleva `recorte` para quedarse solo con la micrografía.
+
+## 7. Contrato entre juego e interfaz (`puente.ts`)
+
+```ts
+type DelJuego =
+  | { tipo: 'listo' }
+  | { tipo: 'posicion'; x: number; y: number; rumbo: number }   // 10 veces por segundo: minimapa y brújula
+  | { tipo: 'cerca'; isla: IslaId | null }                      // abre o cierra la ficha
+  | { tipo: 'descubierta'; isla: IslaId }
+  | { tipo: 'llegada'; isla: IslaId }                           // tocó la orilla: la interfaz marca la visita y da los trofeos
+  | { tipo: 'objeto'; isla: IslaId; objeto: string };           // interacción propia de la isla
+
+type AlJuego =
+  | { tipo: 'zarpar' }
+  | { tipo: 'rumbo'; isla: IslaId }                             // botón «Atracar» y tecla E
+  | { tipo: 'viajar'; isla: IslaId }                            // viaje rápido del minimapa
+  | { tipo: 'panel'; lado: 'derecha' | 'abajo' | null; px: number }  // para correr el ancla de la cámara
+  | { tipo: 'pausa'; si: boolean } | { tipo: 'sonido'; si: boolean };
+```
+
+El progreso (islas visitadas y trofeos) vive en el lado de la interfaz (`progreso.ts` sobre `localStorage`); el juego
+lo consulta, no lo guarda.
+
+## 8. Llegada a una isla (decisión de Álvaro, 28-nov-2026)
+
+El barco **ni choca ni se queda pillado**: no hay rebote, ni amarra, ni cuerda. Al llegar a la orilla deja de avanzar
+hacia tierra y resbala a lo largo de la costa; con cualquier otro rumbo sigue navegando al instante (parado vira
+más rápido). **Llegar a la orilla ya es visitar la isla**: se dan los trofeos y la ficha sin pulsar nada. Tocar una
+isla, el botón «Ir a la isla» o la tecla E ponen rumbo a ella. Si el destino tocado queda detrás de una isla, el
+barco la rodea siguiendo la orilla. Sustituye al aviso «Atracar» de `spec.md` §6. Simulado en el prototipo: 40
+llegadas (diez islas, cuatro lados) y 40 rodeos, sin entrar en tierra ni atascarse.
+
+## 9. Más decisiones de Álvaro (28-nov-2026)
+
+- **Sin islas pequeñas.** Fuera los islotes de viajes (Cabo Verde, Florencia, costa oeste) y las siluetas menores de
+  la niebla (Asia, MBA, paracaídas). La página es para que alguien que no le conoce vea lo que ha hecho. En la niebla
+  queda una sola silueta con el rótulo «NEXT TRAIL» (antes «MI STARTUP · POR FUNDAR»); la brújula apunta a ella
+  con el mismo nombre. Que quiere fundar una startup lo siguen diciendo la pantalla de inicio y la bitácora. Sustituye a `spec.md` §4.11 y al final de §4.12; en el esquema desaparece
+  `islotes` y `niebla` tiene un único elemento.
+- **Lo que hay en cada isla representa lo que cuenta.** Cada hito tiene su objeto reconocible sobre la isla: en la
+  del deporte, dos judokas en un tatami, el banco del gimnasio, la pista de tenis y la de atletismo con un corredor
+  y arco de meta. Nada de relleno genérico: si un edificio no corresponde a un hito, sobra.
+- **Sin marcianitos**: fuera el hito y su trofeo. Quedan **10 trofeos** y la isla Arcade con dos hitos (Brawl Stars
+  y Olimpiada de Economía); tampoco hay ya máquina jugable obligatoria en la fase 2.
+- **Astillero sin icai-deck ni TailorIt**: quedan Daro y Finales ICAI, más la grada vacía «AQUÍ VA LA MÍA». No hay
+  barco hundido.
+- **Isla del deporte, cinco hitos**: maratón de Madrid, triatlón sprint en la Casa de Campo (2025), judo (subcampeón
+  de Madrid de pequeño), tenis de toda la vida y gimnasio. Judo y tenis van separados; pádel y windsurf, fuera. Es
+  la única isla que pasa de cuatro hitos: el esquema admite hasta cinco.
+- **Fotos**: las de baby vc salen de sus publicaciones de LinkedIn; lo demás, de bancos con licencia libre mientras
+  no haya foto propia. Cada una está apuntada en `fotos/fuentes.md`.
+- **Brawl Stars con imagen oficial y crédito**: la página no es comercial, así que la isla Arcade usa la imagen de
+  Supercell (una captura de dentro del juego, sin rótulos) con el pie «Brawl Stars · © Supercell»; el aviso «material
+  no oficial, no respaldado por Supercell» va en la página de créditos. Es la única excepción a «sin arte de terceros».
+- **Pies de foto sin referencia**: las imágenes de recurso son provisionales y su pie no cita autor ni licencia. Los
+  créditos se guardan en `fotos/fuentes.md` y, si alguna llega a publicarse, salen en la página de créditos.
+
+## Pendiente
+
+- Canal de arte (propio, pack con licencia o generado y retocado): decisión de Álvaro (`spec.md` §11.8).
+- Bajar a tierra y andar por la isla (`spec.md` §6): el prototipo se queda en el amarre.

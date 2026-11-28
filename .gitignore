@@ -1,0 +1,15 @@
+# El repositorio es PÚBLICO. Esto no sale nunca de la máquina de Álvaro.
+# spec.md nombra cosas que aún no se pueden publicar (herramientas internas de
+# Laborai, notas sobre el cliente de Accenture, fuentes privadas).
+spec.md
+fotos/tfg/sin_clasificar/
+# Fotos con terceros reconocibles: no se suben hasta que Álvaro confirme el permiso (fotos/fuentes.md)
+fotos/babyvc/
+privado/
+.claude/
+node_modules/
+dist/
+.astro/
+*.local
+# Maqueta antigua, sustituida por diseno/prototipo.html; enseña contenido que Álvaro ha retirado
+mockup.html
