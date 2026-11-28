@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>El Archipiélago · prototipo de UI</title>
+<title>The Archipelago · UI prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 #rumbo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
 #aguja{width:26px;height:26px;display:block}
 #rumbo small{font:400 8px var(--pixel);color:var(--suave)}
-#mini{display:block;width:216px;height:103px;image-rendering:pixelated;border:2px solid var(--texto);box-shadow:var(--sombra);background:#000;cursor:pointer}
+#mini{display:block;width:216px;height:120px;image-rendering:pixelated;border:2px solid var(--texto);box-shadow:var(--sombra);background:#000;cursor:pointer}
 #avisos{position:absolute;left:50%;top:calc(var(--barra) + 10px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .aviso{font:700 11px/1.3 var(--pixel);letter-spacing:.04em;text-transform:uppercase;background:var(--oro);color:#1a1400;border:2px solid #000;box-shadow:var(--sombra);padding:9px 12px;max-width:min(92vw,560px);text-align:center;animation:entra .3s var(--paso),sale .3s var(--paso) 2.6s forwards}
 @keyframes entra{from{transform:translateY(-30px);opacity:0}}
@@ -133,6 +133,10 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 .instax figcaption{font:500 11px/1.3 var(--mono);color:#2a2a3a;padding:7px 2px 9px}
 .instax.vacia .f{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#12228f 0 6px,#0f1c7a 6px 12px);font:700 9px var(--pixel);color:var(--suave);letter-spacing:.06em}
 .instax.vacia .f::after{display:none}
+.fotos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 12px;padding:4px 18px 10px;scrollbar-width:thin;scrollbar-color:var(--linea-2) var(--panel)}
+.fotos .instax{flex:0 0 70%;width:auto;margin:0;scroll-snap-align:center}
+.fotos .instax:nth-child(even){transform:rotate(1.1deg)}
+.fotos .instax:only-child{flex-basis:78%}
 /* vitrina: tabla de récords */
 .records h3{font:700 1.05rem var(--pixel)!important;color:var(--oro);text-align:center;letter-spacing:.08em!important;margin:.2em 0!important}
 .records .lema{text-align:center;font:400 10px var(--pixel);color:var(--suave);margin:0 0 14px}
@@ -181,7 +185,7 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
   .marcador{gap:6px}.chip{padding:8px 7px;font-size:10px}
   #panel{left:var(--hueco);right:var(--hueco);top:auto;bottom:var(--hueco);width:auto;max-height:46vh;transform:translateY(calc(100% + 40px))}
   #rincon{bottom:auto;top:calc(var(--barra) + 6px)}
-  #mini{width:120px;height:57px}
+  #mini{width:120px;height:67px}
   #directo{max-width:calc(100vw - 2*var(--hueco));overflow:hidden}
   #ayuda{bottom:calc(var(--hueco) + 44px)}
   .dos{grid-template-columns:1fr}
@@ -207,46 +211,46 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
   <div id="barrido"></div>
 
   <header id="barra">
-    <a class="marca" href="#" aria-label="Álvaro Casado, inicio"><span class="sello">AC</span><span class="nom">Álvaro Casado</span></a>
+    <a class="marca" href="#" aria-label="Álvaro Casado, home"><span class="sello">AC</span><span class="nom">Álvaro Casado</span></a>
     <div class="marcador" aria-live="polite">
       <span class="chip uno">1UP <b>ÁLVARO</b></span>
-      <button class="chip" id="bTrofeos" title="Abrir la vitrina (T)">TROFEOS <b id="nT">00/06</b></button>
-      <span class="chip">ISLAS <b id="nI">00/07</b></span>
+      <button class="chip" id="bTrofeos" title="Open the trophy case (T)">TROPHIES <b id="nT">00/06</b></button>
+      <span class="chip">ISLANDS <b id="nI">00/06</b></span>
     </div>
     <nav>
-      <button class="chip" id="bBit" title="Cuaderno de bitácora (B)">BITÁCORA</button>
-      <span class="chip ext"><b>ES</b> · EN</span>
+      <button class="chip" id="bBit" title="Logbook (B)">LOGBOOK</button>
+      <span class="chip ext"><b>EN</b> · ES</span>
       <a class="chip ext" href="https://x.com/alvarocasadog" target="_blank" rel="noopener">X</a>
       <a class="chip ext" href="https://github.com/cgalvaro" target="_blank" rel="noopener">GH</a>
       <a class="chip ext" href="https://www.linkedin.com/in/alvaro-casado-guzman/" target="_blank" rel="noopener">IN</a>
-      <button class="chip ext" id="bSon" title="Sonido (apagado por defecto)">♪ OFF</button>
-      <button class="chip ext" id="bPc" title="Pantalla completa">[ ]</button>
+      <button class="chip ext" id="bSon" title="Sound (off by default)">♪ OFF</button>
+      <button class="chip ext" id="bPc" title="Full screen">[ ]</button>
     </nav>
   </header>
 
   <section id="inicio">
-    <h1>Hola, soy Álvaro. Esto es mi archipiélago.</h1>
-    <p>Ingeniero industrial que acabó entre consultoría, capital riesgo y código. Cada isla es algo que hago o de lo que estoy orgulloso.</p>
-    <p class="rumbo">RUMBO: FUNDAR UNA STARTUP</p>
+    <h1>Hi, I’m Álvaro. This is my archipelago.</h1>
+    <p>An industrial engineer who ended up between consulting, venture capital and code. Each island is something I do or something I’m proud of.</p>
+    <p class="rumbo">HEADING: START A COMPANY</p>
     <div class="botones">
-      <button class="btn a" id="bZarpar"><span class="parpadea">▶ PULSA PARA ZARPAR</span></button>
-      <button class="btn b" id="bLeer">LEER LA BITÁCORA</button>
+      <button class="btn a" id="bZarpar"><span class="parpadea">▶ PRESS TO SET SAIL</span></button>
+      <button class="btn b" id="bLeer">READ THE LOGBOOK</button>
     </div>
   </section>
-  <div id="pie"><span>MADRID · 2003 — HOY</span><span>ACTUALIZADO NOV 2026</span></div>
+  <div id="pie"><span>MADRID · 2003 — TODAY</span><span>UPDATED NOV 2026</span></div>
 
   <div id="avisos" aria-live="polite"></div>
-  <div class="chip solo-mar" id="directo" title="Dato de ejemplo: saldrá de en_directo.json"><i class="parpadea"></i>AHORA · FINALES ICAI · <b>HACE 3 H</b></div>
-  <div class="chip solo-mar" id="ayuda"><span class="tec"><kbd>← ↑ ↓ →</kbd> NAVEGAR · <kbd>E</kbd> IR A LA ISLA · <kbd>B</kbd> BITÁCORA</span><span class="tac">TOCA EL MAR PARA NAVEGAR</span></div>
+  <div class="chip solo-mar" id="directo" title="Sample data: it will come from en_directo.json"><i class="parpadea"></i>NOW · FINALES ICAI · <b>3 H AGO</b></div>
+  <div class="chip solo-mar" id="ayuda"><span class="tec"><kbd>← ↑ ↓ →</kbd> SAIL · <kbd>E</kbd> GO TO ISLAND · <kbd>B</kbd> LOGBOOK</span><span class="tac">TAP THE SEA TO SAIL</span></div>
   <div class="solo-mar" id="rincon">
-    <div class="chip" id="rumbo" title="La brújula apunta siempre a lo que viene"><svg id="aguja" viewBox="0 0 13 13" shape-rendering="crispEdges"><path fill="#ffd23f" d="M6 0h1v2h1v2h1v2h1v2H8v5H5V8H3V6h1V4h1V2h1z"/></svg><small>MI STARTUP</small></div>
-    <canvas id="mini" width="120" height="57" title="Minimapa: pulsa una isla para viajar"></canvas>
+    <div class="chip" id="rumbo" title="The compass always points to what comes next"><svg id="aguja" viewBox="0 0 13 13" shape-rendering="crispEdges"><path fill="#ffd23f" d="M6 0h1v2h1v2h1v2h1v2H8v5H5V8H3V6h1V4h1V2h1z"/></svg><small>MY STARTUP</small></div>
+    <canvas id="mini" width="120" height="67" title="Minimap: click an island to travel"></canvas>
   </div>
   <aside id="panel" aria-live="polite"></aside>
   <div id="fundido"></div>
 </div>
 
-<main id="bitacora" aria-label="Cuaderno de bitácora"></main>
+<main id="bitacora" aria-label="Logbook"></main>
 
 <script>
 "use strict";
@@ -254,45 +258,43 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
    En el sitio real sale de contenido.json. Aquí va en línea, solo en español.
    Hito: [texto, pie, n.º de trofeo o 0].                                  */
 const TROFEOS=[
- ['Oferta de incorporación en BCG tras las prácticas de 2026','trabajo'],
- ['baby vc: de fellow a Community Lead en seis meses; evento de 100+','babyvc'],
- ['Primer maratón · Madrid, 2026','libre'],
- ['Año en Boston University · 3,91 sobre 4','estudios'],
- ['Beca de Excelencia de la Comunidad de Madrid ×2','estudios'],
- ['Daro · asistente personal propio, 1.400+ tests','proyectos'],
+ ['Full-time offer from BCG after the 2026 internship','trabajo'],
+ ['baby vc: from fellow to Community Lead in six months; a 100+ person event','babyvc'],
+ ['First marathon · Madrid, 2026','libre'],
+ ['A year at Boston University','estudios'],
+ ['Excellence Scholarship from the Madrid region, twice','estudios'],
+ ['Daro · my own personal assistant, 1,400+ tests','proyectos'],
 ];
 const V='#63cf72',V2='#48b45f',VS='#2f8a4a';
-// Las seis primeras van en orden cronológico, de oeste a este, y las une la ruta; la última es lo que viene.
-// Las otras tres no tienen fecha y quedan al sur.
+// La página va en inglés. Las cuatro primeras islas van en orden cronológico, de oeste a este, y las une la ruta;
+// la última es lo que viene. Las otras dos no tienen fecha y quedan al sur. Cada isla lleva dos o tres fotos.
 const ISLAS=[
- {id:'puerto',n:'Origen',nombre:'Puerto de origen',fase:'DONDE EMPIEZA TODO',año:'2003',sub:'Madrid. Un pueblo con muelle y un molino en la colina.',x:200,y:250,b:[[0,0,20,13],[10,6,12,8]],g:[V,V2],s:VS,a:'#e0a94a',
-  foto:['../fotos/recurso/puerto_molino.jpg','Un molino manchego'],
-  h:[['Madrid, 2003.','Origen',0],['Bachillerato en el CEU San Pablo Montepríncipe: 9,9, y 13,1 sobre 14 en la EvAU.','Hasta 2021',0]]},
- {id:'estudios',n:'Estudios',nombre:'Isla de los estudios',fase:'2021 — 2027',año:'2021',sub:'ICAI en Madrid y un año en Boston.',x:540,y:320,b:[[0,0,34,20],[17,-8,18,12],[-14,9,16,10],[27,7,14,10]],g:[V,V2],s:VS,a:'#c8553d',
-  foto:['../fotos/tfg/02_microscopio_poros.jpeg','Los poros del andamio, al microscopio · TFG, 2025',
-    'width:249%;height:auto;max-width:none;margin:-20% 0 0 -7.6%'],   // recorte: el original es una captura con la interfaz del microscopio
-  h:[['Ingeniería Industrial (8,7) y ADE (9,2) a la vez en ICAI, con matrículas de honor en las dos.','2021 — 2027',0],['Año completo en Boston University: 3,91 sobre 4, y tres clubes de consultoría y finanzas.','2024 — 2025',4],['Beca de Excelencia de la Comunidad de Madrid, dos años seguidos.','2024 y 2025',5],['Investigación: andamios porosos impresos en 3D para regenerar hueso, ensayados hasta un millón de ciclos.','TFG · jun 2025',0],['Máster en Ingeniería Industrial (8,9). Graduación en mayo de 2027.','2025 — 2027',0]]},
- {id:'trabajo',n:'Trabajo',nombre:'Isla del trabajo',fase:'2025 — HOY',año:'2025',sub:'Dos torres de consultoría y la oficina de una startup.',x:900,y:230,b:[[0,0,24,15],[11,5,12,9],[-13,6,12,8]],g:[V,V2],s:VS,a:'#1f9d6b',
-  foto:['../fotos/recurso/consultoria_madrid.jpg','Madrid, las Cuatro Torres'],
-  h:[['Accenture · Industry X: transformación digital en el sector naval.','Verano de 2025',0],['BCG · Visiting Associate en Private Equity, proyecto de pricing. Terminó con oferta de incorporación.','Verano de 2026',1],["Laborai · Founder's Associate en una startup que simplifica trámites con IA: datos, automatización e inteligencia competitiva.",'Desde sep 2026',0]]},
- {id:'babyvc',n:'Baby VC',nombre:'Isla Baby VC',fase:'MAR 2026 — HOY',año:'2026',sub:'Una plaza con escenario y un cohete a medias.',x:1200,y:345,b:[[0,0,22,14],[10,-6,12,8]],g:[V,V2],s:VS,a:'#ff3fa4',
-  foto:['../fotos/babyvc/babyvc_evento_1.jpg','Más de 100 jóvenes, founders e inversores · baby vc, 21 nov 2026'],
-  h:[['Fellow: bootcamp de capital riesgo de 10 semanas.','Mar 2026',0],['Community Lead en Madrid: organiza el bootcamp siguiente con fondos como Kfund, Adara y Enzo Ventures.','Desde ago 2026',2],['Más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.','21 nov 2026',2]]},
- {id:'startup',n:'Mi startup · por fundar',nombre:'Mi startup',fase:'LO QUE VIENE',año:'PRONTO',sub:'Todavía no existe. Por eso está entre la niebla.',x:1490,y:245,b:[[0,0,19,13]],g:['#8fa8ff','#7f93e6'],s:'#5a7df2',a:'#eef2ff',futuro:1,
-  h:[['Quiero fundar una startup. Consultoría, capital riesgo, Laborai y mis proyectos son la preparación.','El rumbo',0],['En Projects hay una grada vacía con un cartel: «AQUÍ VA LA MÍA».','Sitio reservado',0]]},
- {id:'proyectos',n:'Projects',nombre:'Projects',fase:'LO QUE CONSTRUYE',sub:'Cada barco es un proyecto. La grada grande está libre: «AQUÍ VA LA MÍA».',x:640,y:630,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
-  foto:['../fotos/proyectos/finales_icai.png','Finales ICAI, la web de estudio · captura propia'],
-  h:[['Daro: asistente personal propio que corre en un mini PC en casa, con modelos gratuitos y más de 1.400 tests.','Barco insignia',6],['Finales ICAI: web de estudio para los finales del máster. Pública y en uso.','En directo',0]]},
- {id:'libre',n:'Fun',nombre:'Fun',fase:'FUERA DE HORAS',sub:'Pista de tenis, gimnasio, una pista de atletismo y un faro con biblioteca dentro.',x:1060,y:635,b:[[0,0,30,15],[25,-6,12,10]],g:['#f3dc93','#e6c873'],s:'#c9a650',a:'#ffb703',
-  foto:['../fotos/recurso/deporte_maraton_madrid.jpg','Maratón de Madrid'],
-  h:[['Tenis: lo ha jugado toda la vida.','Desde siempre',0],['Primer maratón: Madrid.','2026',3],['Gimnasio: 92 kg en press de banca, camino de los 100.','Barra al 92 %',0],['Le encanta leer, sobre todo novela histórica: Posteguillo y Pérez-Reverte.','Biblioteca',0],['El Manual de Álvaro: cómo piensa y cómo trabaja, en seis frases.','En el atril',0]]},
+ {id:'estudios',n:'Studies',nombre:'Studies',fase:'2021 — 2027',año:'2021',sub:'ICAI in Madrid and a year in Boston.',x:300,y:320,b:[[0,0,34,20],[17,-8,18,12],[-14,9,16,10],[27,7,14,10]],g:[V,V2],s:VS,a:'#c8553d',
+  fotos:[['../fotos/recurso/boston_university.jpg','Boston University'],
+         ['../fotos/tfg/02_microscopio_poros.jpeg','Scaffold pores under the microscope · thesis, 2025','width:249%;height:auto;max-width:none;margin:-20% 0 0 -7.6%'],   // recorte: el original es una captura con la interfaz del microscopio
+         ['../fotos/tfg/01_scaffold_en_mano.png','A freshly printed scaffold']],
+  h:[['ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.','2021 — 2027',0],['A full year at Boston University, with three consulting and finance clubs.','2024 — 2025',4],['Excellence Scholarship from the Madrid regional government, two years running.','2024 and 2025',5],['Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.','Thesis · Jun 2025',0]]},
+ {id:'trabajo',n:'Work',nombre:'Work',fase:'2025 — TODAY',año:'2025',sub:'Two consulting towers and a startup office.',x:660,y:230,b:[[0,0,24,15],[11,5,12,9],[-13,6,12,8]],g:[V,V2],s:VS,a:'#1f9d6b',
+  fotos:[['../fotos/recurso/consultoria_madrid.jpg','Madrid, the Four Towers'],['../fotos/recurso/laborai_oficina.jpg','A shared office']],
+  h:[['Accenture · Industry X: digital transformation in shipbuilding.','Summer 2025',0],['BCG · Visiting Associate in Private Equity.','Summer 2026',1],["Laborai · Founder's Associate at a startup that simplifies paperwork with AI.",'Since Sep 2026',0]]},
+ {id:'babyvc',n:'Baby VC',nombre:'Baby VC',fase:'MAR 2026 — TODAY',año:'2026',sub:'A square with a stage and a half-built rocket.',x:960,y:345,b:[[0,0,22,14],[10,-6,12,8]],g:[V,V2],s:VS,a:'#ff3fa4',
+  fotos:[['../fotos/babyvc/babyvc_evento_1.jpg','Founders Day · 21 Nov 2026'],['../fotos/babyvc/babyvc_evento_2.jpg','Opening Founders Day'],['../fotos/babyvc/babyvc_bootcamp_1.jpg','A bootcamp session']],
+  h:[['Fellow: a 10-week venture capital bootcamp.','Mar 2026',0],['Community Lead in Madrid: runs the next bootcamp with funds such as Kfund, Adara and Enzo Ventures.','Since Aug 2026',2],['Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.','21 Nov 2026',2]]},
+ {id:'startup',n:'My startup',nombre:'Next',fase:'WHAT COMES NEXT',año:'NEXT',sub:'',x:1250,y:245,b:[[0,0,19,13]],g:['#8fa8ff','#7f93e6'],s:'#5a7df2',a:'#eef2ff',futuro:1,
+  h:[['I want to start a company.','Next',0]]},
+ {id:'proyectos',n:'Projects',nombre:'Projects',fase:'WHAT I BUILD',sub:'Every boat is a project. The big slipway is empty: “MINE GOES HERE”.',x:400,y:630,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
+  fotos:[['../fotos/proyectos/black_swan.png','Black Swan'],['../fotos/proyectos/finales_icai.png','Finales ICAI']],
+  h:[['Daro: my own personal assistant, running on a mini PC at home on free models, with 1,400+ tests.','Flagship',6],['Finales ICAI: a study site for the master’s finals. Public and in use.','Live',0],['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Public · playable',0]]},
+ {id:'libre',n:'Fun',nombre:'Fun',fase:'OFF THE CLOCK',sub:'A running track, a gym and a lighthouse with a library inside.',x:820,y:635,b:[[0,0,30,15],[25,-6,12,10]],g:['#f3dc93','#e6c873'],s:'#c9a650',a:'#ffb703',
+  fotos:[['../fotos/recurso/deporte_maraton_madrid.jpg','Madrid Marathon'],['../fotos/recurso/fun_libros.jpg','Books']],
+  h:[['First marathon: Madrid.','2026',3],['Gym: 92 kg bench press, on the way to 100.','Bar at 92 %',0],['Reading, mostly historical fiction: Posteguillo and Pérez-Reverte.','Library',0]]},
 ];
 const ISLOTES=[];   // sin islotes de viajes: la página enseña lo que ha hecho, no dónde ha estado
 const NIEBLA=[];                                   // ya no hay siluetas: lo que viene es una isla de verdad, entre la niebla
-const RUTA=['puerto','estudios','trabajo','babyvc','startup'];   // el orden cronológico, pintado como una derrota punteada
+const RUTA=['estudios','trabajo','babyvc','startup'];   // el orden cronológico, pintado como una derrota punteada
 
 /* ============================== MUNDO ============================== */
-const MUNDO={w:1680,h:800}, EX=6.25, EY=4.17, EB=2.6, EA=2;   // tres pantallas y media de ancho: de punta a punta, unos 20 s
+const MUNDO={w:1440,h:800}, EX=6.25, EY=4.17, EB=2.6, EA=2;   // tres pantallas y media de ancho: de punta a punta, unos 20 s
 for(const i of ISLAS){i.bl=i.b.map(b=>[i.x+b[0]*EB,i.y+b[1]*EB,b[2]*EB,b[3]*EB]);
   i.rx=i.bl[0][2];i.ry=i.bl[0][3];i.muelle={x:i.x,y:i.y+i.ry+24};i.alto={estudios:28,trabajo:22,libre:30}[i.id]||10;
   i.tr=[...new Set(i.h.map(h=>h[2]).filter(Boolean))]}
@@ -372,7 +374,7 @@ void main(){
   }else{col=forma(p+vec2(0.,3.))<.2?sh:((ruido(p/3.)*1.6-.3>by)?g2:g1);}
   if(f<0.)for(int i=0;i<4;i++){vec2 d=(p-uNiebla[i].xy)/uNiebla[i].zw;   // islas que aún no existen
     if(1.-dot(d,d)+(ruido(p/12.)-.5)*.3>0.)col=mod(floor(dc.x)+floor(dc.y),2.)<1.?hx(127.,147.,230.):hx(90.,125.,242.);}
-  vec2 fd=(p-vec2(1490.,245.))/vec2(125.,98.);        // banco de niebla: se deshace al entrar
+  vec2 fd=(p-vec2(1250.,245.))/vec2(125.,98.);        // banco de niebla: se deshace al entrar
   float dn=clamp(1.25-length(fd),0.,1.)*1.7*(.5+.75*ruido(p/38.+vec2(t8*.09,0.)));
   dn*=smoothstep(28.,130.,distance(p,uBarco));
   if(dn>by+.04)col=dn>.9?hx(238.,242.,255.):hx(195.,208.,255.);
@@ -382,7 +384,7 @@ const cvG=document.getElementById('gl'),cvS=document.getElementById('sp'),ctx=cv
 const gl=cvG.getContext('webgl',{antialias:false,alpha:false});
 let U={};
 (function(){
-  if(!gl){document.getElementById('inicio').insertAdjacentHTML('beforeend','<p>Este prototipo necesita WebGL.</p>');return}
+  if(!gl){document.getElementById('inicio').insertAdjacentHTML('beforeend','<p>This prototype needs WebGL.</p>');return}
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s};
   const pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
@@ -404,11 +406,11 @@ const QUIETO=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const juego=document.getElementById('juego');
 let S=3,W=480,H=270,movil=false;
 let estado='inicio',tGiro=0,aparece=0,rayas=0,reloj=0;
-const barco={x:318,y:350,vx:0,vy:0,a:0,escora:0};
+const barco={x:105,y:425,vx:0,vy:0,a:0,escora:0};
 const cam={x:barco.x,y:barco.y,ax:0,ay:0};
 let destino=null,cerca=null,panel=null,descartada=null;
 const tecla={},estela=[],visitadas=new Set(),ganados=new Set();
-const gaviotas=[[380,180],[700,480],[1050,330],[1480,560],[1060,520],[260,470]].map(([x,y],k)=>({x,y,ox:x,oy:y,f:k*1.7}));
+const gaviotas=[[140,180],[470,470],[810,330],[1240,560],[640,470],[80,600]].map(([x,y],k)=>({x,y,ox:x,oy:y,f:k*1.7}));
 const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
 const azar=(x,y)=>{let n=Math.imul(x|0,374761393)+Math.imul(y|0,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
 
@@ -508,13 +510,12 @@ const ADORNO={
  astillero(p,x,y){p.r(x-12,y-1,22,2,'#8a5a2b');p.r(x-8,y-7,15,2,'#2ec4b6');p.r(x-6,y-5,11,2,'#1f8f86');for(let i=0;i<5;i++)p.r(x-7+i*3,y-9,1,2,'#8a5a2b');p.r(x,y-16,1,7,'#5b3b1c');p.r(x+1,y-15,4,3,'#eef2ff');
   p.r(x-18,y-8,5,4,'#a9774a');p.r(x-19,y-10,7,2,'#5b3b1c')},
  estudios(p,x,y){ADORNO.icai(p,x,y);p.casa(x+25,y+3,6,6,'#b3262e','#5a1418');p.arbol(x+33,y+7,'#f08a24');p.arbol(x+28,y+12,'#e85d04');p.bandera(x+34,y+1,'#e0343c')},   // el campus de ICAI y, al lado, el ladrillo rojo de Boston
- libre(p,x,y){ADORNO.deporte(p,x-4,y);ADORNO.faro(p,x+25,y-3)},   // pista, tenis y gimnasio; al lado, el faro-biblioteca
+ libre(p,x,y){ADORNO.deporte(p,x-4,y);ADORNO.faro(p,x+25,y-3)},   // pista de atletismo y gimnasio; al lado, el faro-biblioteca
  proyectos(p,x,y){ADORNO.astillero(p,x,y)},
  trabajo(p,x,y){ADORNO.consultoria(p,x+5,y);p.r(x-18,y+3,8,5,'#3b2a7a');p.r(x-17,y+4,6,3,'#b9a4ff');p.r(x-18,y+2,8,1,'#9b5cff');p.r(x-15,y+5,1,2,'#58e08a');p.r(x-13,y+5,1,2,'#58e08a');p.bandera(x-20,y+3,'#9b5cff')},   // las dos torres (Accenture y BCG) y el invernadero de Laborai
  startup(p,x,y){p.r(x-8,y+1,16,1,'#5a7df2');for(let k=0;k<5;k++)p.r(x-8+k*4,y-5,1,6,'#c3d0ff');p.r(x-8,y-5,17,1,'#c3d0ff');p.r(x+1,y-13,1,8,'#eef2ff');p.r(x+2,y-13,4,3,'#ffffff')},   // andamios vacíos y una bandera en blanco
  deporte(p,x,y){for(let a=0;a<360;a+=3)p.r(x+Math.cos(a*Math.PI/180)*19,y+Math.sin(a*Math.PI/180)*9,1,1,'#e85d04');
   for(let k=0;k<4;k++)p.r(x-19+k,y-1+k*.5,1,1,'#eef2ff');                                   // línea de salida de la pista
-  p.r(x-15,y-5,9,7,'#c8553d');p.r(x-15,y-5,9,1,'#eef2ff');p.r(x-15,y+1,9,1,'#eef2ff');p.r(x-15,y-5,1,7,'#eef2ff');p.r(x-7,y-5,1,7,'#eef2ff');p.r(x-11,y-5,1,7,'#eef2ff');p.r(x-15,y-2,9,1,'#fff'); // pista de tenis, tierra batida
   p.r(x+5,y-6,8,6,'#5d6680');p.r(x+5,y-7,8,1,'#3b4257');p.r(x+6,y-2,6,1,'#22264f');          // gimnasio al aire libre
   p.r(x+6,y-4,6,1,'#eef2ff');p.r(x+6,y-5,1,3,'#111');p.r(x+11,y-5,1,3,'#111');p.r(x+8,y-3,2,1,'#e8b98a');   // barra de banca
   p.r(x-1,y+3,3,1,'#eef2ff');p.r(x-1,y+2,1,3,'#eef2ff');p.r(x+1,y+2,1,3,'#eef2ff');p.r(x-2,y+1,5,1,'#ffd23f');                       // arco de meta
@@ -597,16 +598,16 @@ const COPA='<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#ffd
 const pn=document.getElementById('panel');
 function ficha(i){
   const k=ISLAS.indexOf(i)+1,v=visitadas.has(i.id);
-  const foto=i.foto?`<figure class="instax" tabindex="0"><div class="f"><img src="${i.foto[0]}" alt="${i.foto[1]}" loading="lazy" style="${i.foto[2]||''}" onerror="const f=this.closest('.instax');f.classList.add('vacia');this.parentNode.textContent='FOTO · PENDIENTE'"></div><figcaption>${i.foto[1]}</figcaption></figure>`
-    :i.futuro?'':`<figure class="instax vacia"><div class="f">FOTO · PENDIENTE</div><figcaption>Aquí va la instantánea de esta isla</figcaption></figure>`;
-  pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Cerrar">X</button>
-   <div class="fase">ISLA ${String(k).padStart(2,'0')} · ${i.fase}</div><h3>${i.nombre}</h3><p class="sub">${i.sub}</p>${foto}`
+  const una=f=>`<figure class="instax" tabindex="0"><div class="f"><img src="${f[0]}" alt="${f[1]}" loading="lazy" style="${f[2]||''}" onerror="this.closest('.instax').remove()"></div><figcaption>${f[1]}</figcaption></figure>`;
+  const foto=i.fotos?`<div class="fotos">${i.fotos.map(una).join('')}</div>`:'';   // dos o tres por isla, en tira; la que falta se quita sola
+  pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button>
+   <div class="fase">ISLAND ${String(k).padStart(2,'0')} · ${i.fase}</div><h3>${i.nombre}</h3><p class="sub">${i.sub}</p>${foto}`
    +i.h.map(h=>`<div class="hito">${h[2]?COPA:'<span class="p"></span>'}<div>${h[0]}<small>${h[1]}</small></div></div>`).join('')
-   +`<div class="pie-ficha"><button class="btn a" id="bAtracar" ${v?'disabled':''}>${v?'✓ VISITADA':'E · IR A LA ISLA'}</button><small>${v?'Trofeos de la isla, en la vitrina':'Llega a la orilla y la isla queda visitada'}</small></div>`;
+   +`<div class="pie-ficha"><button class="btn a" id="bAtracar" ${v?'disabled':''}>${v?'✓ VISITED':'E · GO TO ISLAND'}</button><small>${v?(i.tr.length?'Its trophies are in the trophy case':'Visited'):'Reach the shore and the island counts as visited'}</small></div>`;
   panel={tipo:'ficha',isla:i};
 }
 function vitrina(){
-  pn.className='abierto records';pn.innerHTML=`<button class="cerrar" aria-label="Cerrar">X</button><h3>★ TROFEOS ★</h3><p class="lema">DE QUÉ ESTOY ORGULLOSO · ${ganados.size} DE ${TROFEOS.length}</p>`
+  pn.className='abierto records';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button><h3>★ TROPHIES ★</h3><p class="lema">WHAT I’M PROUD OF · ${ganados.size} OF ${TROFEOS.length}</p>`
    +TROFEOS.map((t,k)=>`<div class="fila ${ganados.has(k+1)?'':'falta'}"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${t[0]}</span><span class="i">${ISLAS.find(i=>i.id===t[1]).n}</span></div>`).join('');
   panel={tipo:'vitrina'};
 }
@@ -620,9 +621,9 @@ function irAAtracar(){if(cerca)destino={x:cerca.x,y:cerca.y}}   // el botón y l
 function atracar(){
   if(!cerca||visitadas.has(cerca.id))return;
   visitadas.add(cerca.id);let k=0;
-  for(const n of cerca.tr)if(!ganados.has(n)){ganados.add(n);setTimeout(()=>avisar('★ TROFEO '+String(n).padStart(2,'0')+' · '+TROFEOS[n-1][0]),k++*700)}
-  if(!k)avisar('ISLA VISITADA · '+cerca.nombre);
-  if(ganados.size===TROFEOS.length)setTimeout(()=>avisar('TODOS LOS TROFEOS · HA APARECIDO UNA ISLA SECRETA'),k*700+400);
+  for(const n of cerca.tr)if(!ganados.has(n)){ganados.add(n);setTimeout(()=>avisar('★ TROPHY '+String(n).padStart(2,'0')+' · '+TROFEOS[n-1][0]),k++*700)}
+  if(!k)avisar('ISLAND VISITED · '+cerca.nombre);
+  if(ganados.size===TROFEOS.length)setTimeout(()=>avisar('ALL TROPHIES · A SECRET ISLAND HAS APPEARED'),k*700+400);
   marcar();ficha(cerca);
 }
 function proximidad(){
@@ -636,19 +637,19 @@ function proximidad(){
 function bitacora(){
   const li=h=>`<li class="${h[2]?'oro':''}">${h[0]} <small>${h[1]}</small></li>`;
   document.getElementById('bitacora').innerHTML=`<div class="hoja">
-  <header><div><span class="pendiente no-imp">CUADERNO DE BITÁCORA · TODO EN UNA PÁGINA</span>
+  <header><div><span class="pendiente no-imp">LOGBOOK · EVERYTHING ON ONE PAGE</span>
     <h1>Álvaro Casado</h1>
-    <p class="entrada">Ingeniero industrial que acabó entre consultoría, capital riesgo y código. Madrid, 2003. <strong>Quiero fundar una startup</strong>; todo lo de esta página es la preparación.</p></div>
-    <div class="contacto"><a class="chip" href="https://x.com/alvarocasadog">X · @alvarocasadog</a><a class="chip" href="https://github.com/cgalvaro">GitHub · cgalvaro</a><a class="chip" href="https://www.linkedin.com/in/alvaro-casado-guzman/">LinkedIn</a><button class="chip no-imp" id="bVolver">▶ VOLVER AL MAR</button></div></header>
-  <div class="ahora"><div><b>● AHORA MISMO</b>Finales ICAI<br><small>último cambio hace 3 h · ejemplo</small></div><div><b>ESTA SEMANA</b>14 cambios en 2 repositorios<div class="tira">${Array.from({length:21},(_,k)=>`<u style="background:${['#2a3aa8','#2f8a4a','#58e08a','#2a3aa8','#48b45f'][(k*7+3)%5]}"></u>`).join('')}</div></div><div><b>ACTUALIZADO</b>Noviembre de 2026<br><small>el contenido sale de un solo fichero</small></div></div>
-  <h2><span>01</span>Qué hago</h2>
-  <ul class="lista"><li>Termino el Máster en Ingeniería Industrial y ADE en ICAI. <small>Graduación · mayo 2027</small></li><li>Founder's Associate en Laborai, una startup que simplifica trámites con IA. <small>Desde sep 2026</small></li><li>Community Lead de baby vc en Madrid. <small>Desde ago 2026</small></li><li>Construyo lo mío: Daro, Finales ICAI y este archipiélago. <small>Siempre</small></li></ul>
-  <h2><span>02</span>De qué estoy orgulloso</h2>
+    <p class="entrada">An industrial engineer who ended up between consulting, venture capital and code. <strong>I want to start a company</strong>; everything on this page is the preparation.</p></div>
+    <div class="contacto"><a class="chip" href="https://x.com/alvarocasadog">X · @alvarocasadog</a><a class="chip" href="https://github.com/cgalvaro">GitHub · cgalvaro</a><a class="chip" href="https://www.linkedin.com/in/alvaro-casado-guzman/">LinkedIn</a><button class="chip no-imp" id="bVolver">▶ BACK TO SEA</button></div></header>
+  <div class="ahora"><div><b>● RIGHT NOW</b>Finales ICAI<br><small>last change 3 h ago · sample</small></div><div><b>THIS WEEK</b>14 changes in 2 repositories<div class="tira">${Array.from({length:21},(_,k)=>`<u style="background:${['#2a3aa8','#2f8a4a','#58e08a','#2a3aa8','#48b45f'][(k*7+3)%5]}"></u>`).join('')}</div></div><div><b>UPDATED</b>November 2026<br><small>all content comes from one file</small></div></div>
+  <h2><span>01</span>What I do</h2>
+  <ul class="lista"><li>Finishing the MSc in Industrial Engineering and a BBA at ICAI. <small>2025 — 2027</small></li><li>Founder’s Associate at Laborai, a startup that simplifies paperwork with AI. <small>Since Sep 2026</small></li><li>Community Lead at baby vc in Madrid. <small>Since Aug 2026</small></li><li>Building my own things: Daro, Finales ICAI, Black Swan and this archipelago. <small>Always</small></li></ul>
+  <h2><span>02</span>What I’m proud of</h2>
   <div class="records grande">`+TROFEOS.map((t,k)=>`<div class="fila"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${t[0]}</span><span class="i">${ISLAS.find(i=>i.id===t[1]).n}</span></div>`).join('')+`</div>
-  <h2><span>03</span>Cómo soy</h2>
-  <div class="dos"><div class="caja"><b style="font:700 10px var(--pixel);color:var(--cian)">LEO MUCHO</b><p>Novela histórica sobre todo: Roma con Santiago Posteguillo, y Arturo Pérez-Reverte.</p><p><span class="pendiente">PENDIENTE DE ÁLVARO</span> Las seis frases del Manual y los libros de la estantería.</p></div>
-  <div class="caja"><div class="gustos">${['TENIS','MARATÓN','GIMNASIO','HOUSE','SERIES','PIZZA BARBACOA','CHINO (EMPEZANDO)','INGLÉS','ALEMÁN B1','LOLA, LA PERRA'].map(g=>`<span>${g}</span>`).join('')}</div></div></div>
-  <h2><span>04</span>El archipiélago, isla a isla</h2>
+  <h2><span>03</span>What I’m like</h2>
+  <div class="dos"><div class="caja"><b style="font:700 10px var(--pixel);color:var(--cian)">I READ A LOT</b><p>Mostly historical fiction: Rome with Santiago Posteguillo, and Arturo Pérez-Reverte.</p></div>
+  <div class="caja"><div class="gustos">${['MARATHON','GYM','READING','HOUSE MUSIC','TV SERIES','BBQ PIZZA'].map(g=>`<span>${g}</span>`).join('')}</div></div></div>
+  <h2><span>04</span>The archipelago, island by island</h2>
   <div class="rejilla">`+ISLAS.map(i=>`<article class="caja"><h3><u style="background:${i.a}"></u>${i.nombre}</h3><ul class="lista">${i.h.map(li).join('')}</ul></article>`).join('')+`</div></div>`;
 }
 function abrirBitacora(v){document.getElementById('bitacora').classList.toggle('abierta',v);if(v)document.getElementById('bitacora').scrollTop=0}
@@ -680,7 +681,7 @@ document.getElementById('bLeer').onclick=()=>abrirBitacora(true);
 document.getElementById('bBit').onclick=()=>abrirBitacora(true);
 document.getElementById('bTrofeos').onclick=()=>{if(estado==='inicio')return abrirBitacora(true);panel&&panel.tipo==='vitrina'?cerrarPanel():vitrina()};
 document.getElementById('bPc').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-document.getElementById('bSon').onclick=ev=>avisar('El sonido llega en la fase 4: olas y una melodía por isla');
+document.getElementById('bSon').onclick=ev=>avisar('Sound comes in phase 4: waves and a tune for each island');
 
 /* ============================== BUCLE ============================== */
 let antes=performance.now();

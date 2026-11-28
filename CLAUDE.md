@@ -16,11 +16,13 @@ Página pública «sobre mí» de Álvaro Casado: un mar en pixel art que se rec
   Antes de cada commit: `git status` y revisar que solo entra lo previsto.
 - **No se inventa contenido.** Lo que falta de Álvaro se marca con `pendiente` y se ve en pantalla.
 - **Una sola fuente**: todo texto visible sale de `contenido/contenido.json`. El juego no lleva textos propios.
-- **Regla de contenido**: como mucho 4 hitos por isla (5 en Estudios y Fun), 25 palabras cada uno, 6 trofeos.
+- **Regla de contenido**: como mucho 4 hitos por isla, 25 palabras cada uno, 6 trofeos, 2 o 3 fotos por isla.
 - **El barco ni choca ni se queda pillado**: llega a la orilla, la isla queda visitada y sigue navegando
   (`docs/SISTEMA.md` §8).
-- **Siete islas, sin relleno** (`docs/SISTEMA.md` §10): Origen, Estudios, Trabajo, Baby VC y Mi startup en orden
-  cronológico y unidas por una ruta; Projects y Fun al sur. Cada objeto de una isla representa un hito.
+- **Seis islas, sin relleno** (`docs/SISTEMA.md` §11, que manda sobre todo lo anterior): Studies, Work, Baby VC y
+  My startup en orden cronológico y unidas por una ruta; Projects y Fun al sur. Cada objeto de una isla representa
+  un hito.
+- **La página va en inglés**; el español es el segundo idioma.
 - **Toda foto se apunta en `fotos/fuentes.md`** con origen, autor y licencia antes de usarla.
 - La bitácora funciona sin JavaScript. Primera carga por debajo de 2 MB. 60 fotogramas en un móvil medio.
 - Phaser fijado en 3.90; no subir de versión mayor sin preguntarlo.

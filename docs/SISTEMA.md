@@ -85,8 +85,8 @@ interface Contenido {
   meta: { actualizado: string;        // AAAA-MM-DD
           titular: Texto; entrada: Texto; rumbo: Texto;
           contacto: { x: string; github: string; linkedin: string } };
-  trofeos: Trofeo[];                  // 6 (§10), en el orden de la vitrina
-  islas: Isla[];                      // 7 (§10); una lleva futuro: true
+  trofeos: Trofeo[];                  // 6 (§11), en el orden de la vitrina
+  islas: Isla[];                      // 6 (§11); una lleva futuro: true
   ruta: IslaId[];                     // las cinco con fecha, en orden cronológico
   banderas:{ id: string; nombre: string; periodo: Texto; isla: IslaId; linea: Texto; color: string; pendiente?: Pendiente }[];
   queHago: { texto: Texto; pie: Texto }[];
@@ -95,9 +95,9 @@ interface Contenido {
   enDirecto: { ocultar: string[] };   // repositorios que no se enseñan
 }
 interface Isla   { id: IslaId; nombre: Texto; corto: Texto; fase: Texto; sub: Texto; acento: string;
-                   mapa: Punto; hitos: Hito[]; interaccion: Texto }
+                   mapa: Punto; hitos: Hito[]; fotos: Foto[]; interaccion: Texto }   // 2 o 3 fotos por isla
 interface Hito   { id: string; texto: Texto; pie: Texto; trofeo?: TrofeoId; enlace?: string;
-                   foto?: Foto; pendiente?: Pendiente }
+                   pendiente?: Pendiente }
 interface Trofeo { id: TrofeoId; texto: Texto; isla: IslaId }
 interface Foto   { src: string; alt: Texto; pie: Texto; origen: 'propia' | 'encontrada' | 'recurso';
                    credito?: string; recorte?: { x: number; y: number; ancho: number; alto: number } }
@@ -199,6 +199,31 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 - **Hitos por isla**: cuatro como norma; Estudios y Fun llegan a cinco.
 - En el esquema: `islas` tiene 7 elementos, una de ellas con `futuro: true`; `ruta` es la lista ordenada de las
   cinco islas con fecha; desaparecen `niebla` e `islotes`.
+
+## 11. Estado vigente (decisiones de Álvaro, 28-nov-2026, tarde)
+
+**Esta sección manda sobre todas las anteriores y sobre `spec.md` y `README.md`.** El prototipo ya la refleja.
+
+- **La página va en inglés.** El inglés es el idioma por defecto; el español queda como segundo idioma.
+- **Seis islas.** Sin Puerto de origen.
+
+| # | Isla | Hitos |
+|---|---|---|
+| 1 | **Studies** · 2021 | ICAI (las dos carreras y el máster, en un solo hito) · año en Boston University · Excellence Scholarship · investigación con scaffolds |
+| 2 | **Work** · 2025 | Accenture Industry X · BCG, Visiting Associate en Private Equity · Laborai, Founder's Associate |
+| 3 | **Baby VC** · 2026 | Fellow · Community Lead · Founders Day |
+| 4 | **My startup** · NEXT | Una sola línea: «I want to start a company.» Entre la niebla, visitable |
+| — | **Projects** | Daro · Finales ICAI · Black Swan |
+| — | **Fun** | Maratón de Madrid · gimnasio · lectura |
+
+- **Fuera**: notas y medias, la fecha de graduación, el «proyecto de pricing» de BCG, el detalle de lo que hace en
+  Laborai, tenis, idiomas (ninguno), Lola, el Manual («cómo pienso y cómo trabajo»), y todo lo retirado en §10.
+- **Vocabulario**: «scaffolds», no «andamios». El evento de baby vc se llama «Founders Day».
+- **Seis trofeos**: oferta de BCG, baby vc, maratón, año en Boston University, Excellence Scholarship, Daro.
+- **Dos o tres fotos por isla**, en una tira horizontal dentro de la ficha (`fotos: Foto[]` en el esquema, no una
+  sola `foto`). Una foto que no carga se quita sola.
+- **Mapa**: 1440 × 800 px. La ruta une Studies → Work → Baby VC → My startup.
+- **Black Swan** es un repositorio público suyo (`cgalvaro/black-swan`): juego diario de palabras.
 
 ## Pendiente
 
