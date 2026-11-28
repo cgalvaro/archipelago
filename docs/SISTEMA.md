@@ -68,8 +68,8 @@ Cada paquete toca carpetas distintas; los de una misma ola van en paralelo.
 | 1 | Mar y pantalla de inicio (portar el sombreador) | `src/juego/mar` | Igual que el prototipo, 60 fps |
 | 1 | Barco, cámara y llegada a isla (§8), con tests | `src/juego/barco`, `camara` | Mismas constantes; llega, resbala y rodea en las diez islas |
 | 2 | Interfaz de mar: ficha, vitrina, minimapa, avisos | `src/juego/ui` | Flujo completo con una isla |
-| 2 | Isla Arcade completa, de punta a punta | `src/juego/islas/arcade` | Alguien llega, ve los dos hitos y sigue sin ayuda |
-| 3 | Las otras nueve islas, una por subagente | `src/juego/islas/<id>` | Recorrido entero; primera carga < 2 MB |
+| 2 | Isla de los estudios completa, de punta a punta | `src/juego/islas/estudios` | Alguien llega, ve los hitos y sigue sin ayuda |
+| 3 | Las otras siete islas, una por subagente | `src/juego/islas/<id>` | Recorrido entero; primera carga < 2 MB |
 | 3 | En directo | `scripts/`, `.github/` | Fichero viejo o ausente → muelle en calma |
 | 4 | Día y noche, sonido, isla secreta, Lola, imagen para compartir | varios | Cinco personas no se atascan |
 
@@ -86,8 +86,8 @@ interface Contenido {
           titular: Texto; entrada: Texto; rumbo: Texto;
           contacto: { x: string; github: string; linkedin: string } };
   trofeos: Trofeo[];                  // 10, en el orden de la vitrina
-  islas: Isla[];                      // 10, en el orden del recorrido
-  niebla:  { rotulo: Texto; mapa: Punto };                               // solo la startup (§9)
+  islas: Isla[];                      // 8 (§10); una lleva futuro: true
+  ruta: IslaId[];                     // las cinco con fecha, en orden cronológico
   banderas:{ id: string; nombre: string; periodo: Texto; isla: IslaId; linea: Texto; color: string; pendiente?: Pendiente }[];
   queHago: { texto: Texto; pie: Texto }[];
   comoSoy: { gustos: Texto[]; idiomas: Texto[]; libros: Libro[]; manual: Texto[]; pendiente?: Pendiente };
@@ -102,12 +102,12 @@ interface Trofeo { id: TrofeoId; texto: Texto; isla: IslaId }
 interface Foto   { src: string; alt: Texto; pie: Texto; origen: 'propia' | 'encontrada' | 'recurso';
                    credito?: string; recorte?: { x: number; y: number; ancho: number; alto: number } }
 interface Libro  { titulo: string; autor: string; linea: Texto; favorito?: true; color: string }
-type Punto = { x: number; y: number };   // píxeles de mundo (2400 × 900)
+type Punto = { x: number; y: number };   // píxeles de mundo (1680 × 800)
 ```
 
 Reglas que comprueba el esquema:
 
-- 1 a 4 hitos por isla (5 en la del deporte, §9); cada `texto` con 25 palabras como mucho en los dos idiomas.
+- 1 a 4 hitos por isla (5 en Estudios y Deporte, §10); cada `texto` con 25 palabras como mucho en los dos idiomas.
 - Todo `trofeo` de un hito existe en `trofeos`, y cada trofeo lo lleva al menos un hito de su isla.
 - ES y EN rellenos en todo; solo se admite EN vacío si el elemento lleva `pendiente`.
 - `origen: 'recurso'` obliga a que el pie lo diga («imagen de recurso»); `'encontrada'` obliga a `credito`.
@@ -172,6 +172,31 @@ llegadas (diez islas, cuatro lados) y 40 rodeos, sin entrar en tierra ni atascar
   no oficial, no respaldado por Supercell» va en la página de créditos. Es la única excepción a «sin arte de terceros».
 - **Pies de foto sin referencia**: las imágenes de recurso son provisionales y su pie no cita autor ni licencia. Los
   créditos se guardan en `fotos/fuentes.md` y, si alguna llega a publicarse, salen en la página de créditos.
+
+## 10. Mapa definitivo: ocho islas (decisión de Álvaro, 28-nov-2026)
+
+Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contra las secciones anteriores.
+
+| # | Isla | Qué reúne | Hitos |
+|---|---|---|---|
+| 1 | **Puerto de origen** · 2003 | Madrid, bachillerato y la Olimpiada de Economía | 3 |
+| 2 | **Estudios** · 2021 | ICAI y Boston juntos: grado doble, año en BU, beca de excelencia, TFG, máster | 5 |
+| 3 | **Trabajo** · 2025 | Atrévete Academy, Accenture, BCG (con la oferta) y Laborai | 4 |
+| 4 | **Baby VC** · 2026 | Fellow, Community Lead, evento del 21-nov | 3 |
+| 5 | **Mi startup · por fundar** | Lo que viene. Isla de verdad, entre la niebla, y se puede visitar | 2 |
+| — | **Deporte** | Judo, tenis, triatlón sprint, maratón, gimnasio | 5 |
+| — | **Projects** | Daro, Finales ICAI y la grada vacía (antes «Astillero») | 2 |
+| — | **Free time** | Brawl Stars y el faro con la biblioteca y el Manual (antes «Arcade» y «Faro») | 3 |
+
+- **El orden cronológico se ve.** Las cinco primeras van de oeste a este y las une una **ruta punteada** que acaba
+  en la niebla; cada etiqueta lleva su año delante («2021 ESTUDIOS»). La ruta sale también en el minimapa. Las tres
+  sin fecha quedan al sur, fuera de la ruta. Dentro de cada ficha los hitos van de más antiguo a más reciente.
+- **Mapa más pequeño**: 1680 × 800 px de mundo (antes 2400 × 900); de punta a punta, unos 20 segundos.
+- **La niebla es pequeña y solo envuelve la isla de la startup.** El rótulo vuelve a ser «MI STARTUP · POR FUNDAR»;
+  al llegar, la niebla se abre y la isla enseña andamios vacíos y una bandera en blanco. La brújula apunta a ella.
+- **Hitos por isla**: cuatro como norma; Estudios y Deporte llegan a cinco.
+- En el esquema: `islas` tiene 8 elementos, una de ellas con `futuro: true`; `ruta` es la lista ordenada de las
+  cinco islas con fecha; desaparecen `niebla` e `islotes`.
 
 ## Pendiente
 

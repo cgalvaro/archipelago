@@ -47,15 +47,16 @@ En producción las cuatro van alojadas en el propio sitio, con subconjunto latin
 |---|---|---|
 | **Chip** | La pieza base: rótulo en Silkscreen sobre fondo noche, borde de 2 px y sombra de 3 | Reposo · encima (fondo `--linea`) · pulsado (se hunde 2 px) · foco (contorno oro de 3 px) |
 | **Botón** | Acción. `a` dorado (una por pantalla), `b` oscuro | Igual que el chip; desactivado en verde «✓ VISITADA» |
-| **Marcador** | `1UP ÁLVARO · TROFEOS 03/10 · ISLAS 02/10`, centrado en la barra | La cifra salta al cambiar; `TROFEOS` abre la vitrina |
+| **Marcador** | `1UP ÁLVARO · TROFEOS 03/10 · ISLAS 02/08`, centrado en la barra | La cifra salta al cambiar; `TROFEOS` abre la vitrina |
 | **Ficha de isla** | Panel a la derecha (344 px); en móvil, hoja inferior de 46 % de alto | Entra a saltos; `X` la cierra y no vuelve hasta salir de la isla |
 | **Hito** | Una frase con copa dorada (trofeo) o cuadrado tenue, y pie en mono | — |
 | **Instantánea** | Foto con marco blanco, girada −1,2°. Llega tramada en azul y pasa a color al tocarla o enfocarla | Vacía: rayado azul con «FOTO · PENDIENTE» |
 | **Vitrina** | Tabla de récords con los 10 trofeos, en el mismo hueco que la ficha | Los no recogidos, en tenue pero legibles |
 | **Aviso** | Franja dorada bajo la barra: «★ TROFEO 05 · …» | En cola, 3 s cada uno; se aparta si el panel está abierto |
-| **Etiqueta de isla** | Nombre y estrellas sobre la isla | Lejos: oculta · descubierta · seleccionada (oro) · visitada (borde verde) · niebla (discontinua) |
-| **Minimapa** | 120 × 45 px lógicos; islas visitadas con su acento, baliza del Astillero, marco de la vista | Pulsar una isla = viaje rápido con fundido |
-| **Brújula** | Flecha que apunta siempre a «NEXT TRAIL», la isla de la niebla, en pasos de 22,5° | — |
+| **Etiqueta de isla** | Año en cian (si la isla tiene fecha), nombre y estrellas | Lejos: oculta · descubierta · seleccionada (oro) · visitada (borde verde) · niebla (discontinua) |
+| **Minimapa** | 120 × 57 px lógicos; ruta cronológica punteada, islas visitadas con su acento, baliza de Projects, marco de la vista | Pulsar una isla = viaje rápido con fundido |
+| **Brújula** | Flecha que apunta siempre a «Mi startup», la isla de la niebla, en pasos de 22,5° | — |
+| **Ruta** | Línea punteada animada sobre el mar que une las islas con fecha, de la más antigua a la niebla | — |
 | **En directo** | Chip con cuadrado verde que parpadea: «AHORA · repositorio · hace 3 h» | Sin dato o con más de 7 días: no se muestra |
 
 ## 5. Disposición
