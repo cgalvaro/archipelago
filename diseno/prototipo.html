@@ -785,14 +785,14 @@ function proximidad(){
 
 /* ============================== BITÁCORA ============================== */
 function bitacora(){
-  const li=h=>`<li class="${h[2]?'oro':''}">${L(h[0])} <small>${L(h[1])}${h[3]?` · <a href="${h[3]}">${h[3].replace('https://','')}</a>`:''}</small></li>`;
+  const li=h=>`<li class="${h[2]?'oro':''}">${L(h[0])} <small>${L(h[1])}${h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${h[3].replace('https://','')}</a>`:''}</small></li>`;
   const fila=(t,k)=>`<div class="fila"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${L(t[0])}</span><span class="i">${L(ISLAS.find(i=>i.id===t[1]).n)}</span></div>`;
   const hago=[['Finishing the MSc in Industrial Engineering and a BBA at ICAI.','2025 — 2027'],['Founder’s Associate at Laborai, a startup that simplifies paperwork with AI.','Since Sep 2026'],['Community Lead at baby vc in Madrid.','Since Aug 2026'],['Building my own things: Daro, Finales ICAI, Black Swan and this archipelago.','Always']];
   document.getElementById('bitacora').innerHTML=`<div class="hoja">
   <header><div><span class="pendiente no-imp">${L('LOGBOOK · EVERYTHING ON ONE PAGE')}</span>
     <h1>Álvaro Casado</h1>
     <p class="entrada">${L('An industrial engineer who ended up between consulting, venture capital and code. <strong>I want to start a company</strong>; everything on this page is the preparation.')}</p></div>
-    <div class="contacto"><a class="chip" href="https://x.com/alvarocasadog">X · @alvarocasadog</a><a class="chip" href="https://github.com/cgalvaro">GitHub · cgalvaro</a><a class="chip" href="https://www.linkedin.com/in/alvaro-casado-guzman/">LinkedIn</a><button class="chip no-imp" id="bVolver">${L('▶ BACK TO SEA')}</button></div></header>
+    <div class="contacto"><a class="chip" href="https://x.com/alvarocasadog" target="_blank" rel="noopener">X · @alvarocasadog</a><a class="chip" href="https://github.com/cgalvaro" target="_blank" rel="noopener">GitHub · cgalvaro</a><a class="chip" href="https://www.linkedin.com/in/alvaro-casado-guzman/" target="_blank" rel="noopener">LinkedIn</a><button class="chip no-imp" id="bVolver">${L('▶ BACK TO SEA')}</button></div></header>
   <h2><span>01</span>${L('What I do')}</h2>
   <ul class="lista">${hago.map(h=>`<li>${L(h[0])} <small>${L(h[1])}</small></li>`).join('')}</ul>
   <h2><span>02</span>${L('What I’m proud of')}</h2>
