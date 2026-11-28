@@ -80,8 +80,6 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 /* ---------- interfaz de mar (oculta en el inicio) ---------- */
 .solo-mar{opacity:0;pointer-events:none;transition:opacity .3s var(--paso)}
 .en-mar .solo-mar{opacity:1;pointer-events:auto}
-#directo{position:absolute;left:var(--hueco);bottom:var(--hueco);z-index:5}
-#directo i{width:8px;height:8px;background:var(--verde);display:inline-block}
 #ayuda{position:absolute;left:50%;bottom:var(--hueco);transform:translateX(-50%);z-index:5;transition:opacity .6s var(--paso)}
 #ayuda.visto{opacity:0}
 #ayuda kbd{font:inherit;color:var(--oro)}
@@ -215,7 +213,6 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
   #panel{left:var(--hueco);right:var(--hueco);top:auto;bottom:var(--hueco);width:auto;max-height:46vh;transform:translateY(calc(100% + 40px))}
   #rincon{bottom:auto;top:calc(var(--barra) + 6px)}
   #mini{width:120px;height:67px}
-  #directo{max-width:calc(100vw - 2*var(--hueco));overflow:hidden}
   #ayuda{bottom:calc(var(--hueco) + 44px)}
   .dos{grid-template-columns:1fr}
   .instax{width:60%}
@@ -269,7 +266,6 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
   <div id="pie"><span class="l">MADRID · 2003 — TODAY</span><span class="l">UPDATED NOV 2026</span></div>
 
   <div id="avisos" aria-live="polite"></div>
-  <div class="chip solo-mar" id="directo" title="Sample data: it will come from en_directo.json"><i class="parpadea"></i><span class="l">NOW · FINALES ICAI · <b>3 H AGO</b></span></div>
   <div class="chip solo-mar" id="ayuda"><span class="tec l"><kbd>← ↑ ↓ →</kbd> SAIL · <kbd>E</kbd> GO TO ISLAND · <kbd>B</kbd> LOGBOOK</span><span class="tac l">TAP THE SEA TO SAIL</span></div>
   <div class="solo-mar" id="rincon">
     <div class="chip" id="rumbo" title="The compass always points to what comes next"><svg id="aguja" viewBox="0 0 13 13" shape-rendering="crispEdges"><path fill="#ffd23f" d="M6 0h1v2h1v2h1v2h1v2H8v5H5V8H3V6h1V4h1V2h1z"/></svg><small class="l">MY STARTUP</small></div>
@@ -332,7 +328,6 @@ const ES={
  'An industrial engineer who ended up between consulting, venture capital and code. Each island is something I do or something I’m proud of.':'Ingeniero industrial que acabó entre consultoría, capital riesgo y código. Cada isla es algo que hago o de lo que estoy orgulloso.',
  'HEADING: START A COMPANY':'RUMBO: FUNDAR UNA STARTUP','▶ PRESS TO SET SAIL':'▶ PULSA PARA ZARPAR','READ THE LOGBOOK':'LEER LA BITÁCORA',
  'MADRID · 2003 — TODAY':'MADRID · 2003 — HOY','UPDATED NOV 2026':'ACTUALIZADO NOV 2026',
- 'NOW · FINALES ICAI · <b>3 H AGO</b>':'AHORA · FINALES ICAI · <b>HACE 3 H</b>',
  '<kbd>← ↑ ↓ →</kbd> SAIL · <kbd>E</kbd> GO TO ISLAND · <kbd>B</kbd> LOGBOOK':'<kbd>← ↑ ↓ →</kbd> NAVEGAR · <kbd>E</kbd> IR A LA ISLA · <kbd>B</kbd> BITÁCORA',
  'TAP THE SEA TO SAIL':'TOCA EL MAR PARA NAVEGAR',
  // islas

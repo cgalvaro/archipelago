@@ -227,8 +227,8 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
   vez (o Esc) vuelven a su sitio. En el esquema, `fotos: Foto[]`. Una foto que no carga se quita sola.
 - **Mapa**: 1440 × 800 px. La ruta une Studies → Work → Baby VC → My startup.
 - **Black Swan** es un repositorio público suyo (`cgalvaro/black-swan`): juego diario de palabras.
-- **La bitácora no lleva cajas de actividad**: fuera «Right now», «This week» (con su tira de cuadraditos) y
-  «Updated». Lo de §1 y §6 bis sobre el bloque «Ahora mismo» de la bitácora queda sin efecto.
+- **Sin datos de actividad de ejemplo**: fuera de la bitácora «Right now», «This week» (con su tira de cuadraditos)
+  y «Updated», y fuera del mapa el chip «NOW · FINALES ICAI · 3 H AGO». Lo de §1 y §6 bis sobre el bloque «Ahora mismo» de la bitácora queda sin efecto.
 - **Enlaces**: Finales ICAI y Black Swan llevan enlace a su web (`enlace` del hito). Daro no, porque es privado.
 - **BCG**: «designed a 100K+ product web scraper end to end and helped with the pricing strategy». El scraper lo hizo él
   entero; en la estrategia ayudó. Work lleva dos fotos: el submarino y la oficina de BCG.
