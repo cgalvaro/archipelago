@@ -121,6 +121,7 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 .hito .p{width:8px;height:8px;background:var(--tenue);margin:7px 5px}
 .hito small{display:block;font:500 11px var(--mono);color:var(--tenue);margin-top:2px;text-transform:uppercase}
 .hito.falta{opacity:.62}
+.hito small a,.lista small a{color:var(--cian);font-weight:700}
 #panel .pie-ficha{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
 #panel .pie-ficha small{font:500 11px var(--mono);color:var(--tenue)}
 /* foto instantánea: llega tramada en azul y pasa a color al tocarla */
@@ -272,22 +273,22 @@ const ISLAS=[
  {id:'estudios',n:'Studies',nombre:'Studies',fase:'2021 — 2027',año:'2021',sub:'ICAI in Madrid and a year in Boston.',x:300,y:320,b:[[0,0,34,20],[17,-8,18,12],[-14,9,16,10],[27,7,14,10]],g:[V,V2],s:VS,a:'#c8553d',
   fotos:[['../fotos/recurso/boston_university.jpg','Boston University'],
          ['../fotos/tfg/02_microscopio_poros.jpeg','Scaffold pores under the microscope · thesis, 2025','width:249%;height:auto;max-width:none;margin:-20% 0 0 -7.6%'],   // recorte: el original es una captura con la interfaz del microscopio
-         ['../fotos/tfg/01_scaffold_en_mano.png','A freshly printed scaffold']],
+         ['../fotos/mias/icai.webp','ICAI, Madrid']],
   h:[['ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.','2021 — 2027',0],['A full year at Boston University, with three consulting and finance clubs.','2024 — 2025',4],['Excellence Scholarship from the Madrid regional government, two years running.','2024 and 2025',5],['Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.','Thesis · Jun 2025',0]]},
  {id:'trabajo',n:'Work',nombre:'Work',fase:'2025 — TODAY',año:'2025',sub:'Two consulting towers and a startup office.',x:660,y:230,b:[[0,0,24,15],[11,5,12,9],[-13,6,12,8]],g:[V,V2],s:VS,a:'#1f9d6b',
-  fotos:[['../fotos/recurso/consultoria_madrid.jpg','Madrid, the Four Towers'],['../fotos/recurso/laborai_oficina.jpg','A shared office']],
-  h:[['Accenture · Industry X: digital transformation in shipbuilding.','Summer 2025',0],['BCG · Visiting Associate in Private Equity.','Summer 2026',1],["Laborai · Founder's Associate at a startup that simplifies paperwork with AI.",'Since Sep 2026',0]]},
+  fotos:[['../fotos/mias/accenture_submarino.webp','The S-81 submarine · Accenture'],['../fotos/mias/bcg_oficina.png','BCG, Madrid'],['../fotos/recurso/laborai_oficina.jpg','A shared office']],
+  h:[['Accenture · Industry X: digital transformation in shipbuilding.','Summer 2025',0],['BCG · Visiting Associate in Private Equity: designed a 100K+ product price web scraper and the pricing strategy.','Summer 2026',1],["Laborai · Founder's Associate at a startup that simplifies paperwork with AI.",'Since Sep 2026',0]]},
  {id:'babyvc',n:'Baby VC',nombre:'Baby VC',fase:'MAR 2026 — TODAY',año:'2026',sub:'A square with a stage and a half-built rocket.',x:960,y:345,b:[[0,0,22,14],[10,-6,12,8]],g:[V,V2],s:VS,a:'#ff3fa4',
-  fotos:[['../fotos/babyvc/babyvc_evento_1.jpg','Founders Day · 21 Nov 2026'],['../fotos/babyvc/babyvc_evento_2.jpg','Opening Founders Day'],['../fotos/babyvc/babyvc_bootcamp_1.jpg','A bootcamp session']],
+  fotos:[['../fotos/babyvc/babyvc_evento_1.jpg','Founders Day · 21 Nov 2026'],['../fotos/babyvc/babyvc_bootcamp_1.jpg','A bootcamp session'],['../fotos/babyvc/babyvc_evento_2.jpg','Opening Founders Day']],
   h:[['Fellow: a 10-week venture capital bootcamp.','Mar 2026',0],['Community Lead in Madrid: runs the next bootcamp with funds such as Kfund, Adara and Enzo Ventures.','Since Aug 2026',2],['Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.','21 Nov 2026',2]]},
  {id:'startup',n:'My startup',nombre:'Next',fase:'WHAT COMES NEXT',año:'NEXT',sub:'',x:1250,y:245,b:[[0,0,19,13]],g:['#8fa8ff','#7f93e6'],s:'#5a7df2',a:'#eef2ff',futuro:1,
-  h:[['I want to start a company.','Next',0],['The Exponential Fellowship ;)','Next',0]]},
+  h:[['I want to start a company.','Next',0],['The Exponential Fellowship ;)','Next',0],['Stanford MBA','Next',0]]},
  {id:'proyectos',n:'Projects',nombre:'Projects',fase:'WHAT I BUILD',sub:'Every boat is a project. The big slipway is empty: “MINE GOES HERE”.',x:400,y:630,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
   fotos:[['../fotos/proyectos/black_swan.png','Black Swan'],['../fotos/proyectos/finales_icai.png','Finales ICAI']],
-  h:[['Daro: my own personal assistant, running on a mini PC at home on free models, with 1,400+ tests.','Flagship',6],['Finales ICAI: a study site for the master’s finals. Public and in use.','Live',0],['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Public · playable',0]]},
+  h:[['Daro: my own personal assistant, running on a mini PC at home on free models, with 1,400+ tests.','Flagship',6],['Finales ICAI: a study site for the master’s finals. Public and in use.','Live',0,'https://cgalvaro.github.io/Finales_ICAI/'],['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Public · playable',0,'https://cgalvaro.github.io/black-swan/']]},
  {id:'libre',n:'Fun',nombre:'Fun',fase:'OFF THE CLOCK',sub:'A running track, a gym and a lighthouse with a library inside.',x:820,y:635,b:[[0,0,30,15],[25,-6,12,10]],g:['#f3dc93','#e6c873'],s:'#c9a650',a:'#ffb703',
-  fotos:[['../fotos/recurso/deporte_maraton_madrid.jpg','Madrid Marathon'],['../fotos/recurso/fun_libros.jpg','Books']],
-  h:[['First marathon: Madrid.','2026',3],['Gym: 92 kg bench press, on the way to 100.','Bar at 92 %',0],['Reading, mostly historical fiction: Posteguillo and Pérez-Reverte.','Library',0]]},
+  fotos:[['../fotos/recurso/deporte_maraton_madrid.jpg','Madrid Marathon'],['../fotos/mias/libros.png','Read lately, and reading now']],
+  h:[['First marathon: Madrid.','2026',3],['Gym: 92 kg bench press, on the way to 100.','Bar at 92 %',0],['Reading: mostly historical fiction (Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot). Right now, Nexus and No One Works Here.','Library',0]]},
 ];
 const ISLOTES=[];   // sin islotes de viajes: la página enseña lo que ha hecho, no dónde ha estado
 const NIEBLA=[];                                   // ya no hay siluetas: lo que viene es una isla de verdad, entre la niebla
@@ -602,7 +603,7 @@ function ficha(i){
   const foto=i.fotos?`<div class="fotos">${i.fotos.map(una).join('')}</div>`:'';   // dos o tres por isla, en tira; la que falta se quita sola
   pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button>
    <div class="fase">ISLAND ${String(k).padStart(2,'0')} · ${i.fase}</div><h3>${i.nombre}</h3><p class="sub">${i.sub}</p>${foto}`
-   +i.h.map(h=>`<div class="hito">${h[2]?COPA:'<span class="p"></span>'}<div>${h[0]}<small>${h[1]}</small></div></div>`).join('')
+   +i.h.map(h=>`<div class="hito">${h[2]?COPA:'<span class="p"></span>'}<div>${h[0]}<small>${h[1]}${h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">OPEN ↗</a>`:''}</small></div></div>`).join('')
    +`<div class="pie-ficha"><button class="btn a" id="bAtracar" ${v?'disabled':''}>${v?'✓ VISITED':'E · GO TO ISLAND'}</button><small>${v?(i.tr.length?'Its trophies are in the trophy case':'Visited'):'Reach the shore and the island counts as visited'}</small></div>`;
   panel={tipo:'ficha',isla:i};
 }
@@ -635,7 +636,7 @@ function proximidad(){
 
 /* ============================== BITÁCORA ============================== */
 function bitacora(){
-  const li=h=>`<li class="${h[2]?'oro':''}">${h[0]} <small>${h[1]}</small></li>`;
+  const li=h=>`<li class="${h[2]?'oro':''}">${h[0]} <small>${h[1]}${h[3]?` · <a href="${h[3]}">${h[3].replace('https://','')}</a>`:''}</small></li>`;
   document.getElementById('bitacora').innerHTML=`<div class="hoja">
   <header><div><span class="pendiente no-imp">LOGBOOK · EVERYTHING ON ONE PAGE</span>
     <h1>Álvaro Casado</h1>
@@ -647,7 +648,7 @@ function bitacora(){
   <h2><span>02</span>What I’m proud of</h2>
   <div class="records grande">`+TROFEOS.map((t,k)=>`<div class="fila"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${t[0]}</span><span class="i">${ISLAS.find(i=>i.id===t[1]).n}</span></div>`).join('')+`</div>
   <h2><span>03</span>What I’m like</h2>
-  <div class="dos"><div class="caja"><b style="font:700 10px var(--pixel);color:var(--cian)">I READ A LOT</b><p>Mostly historical fiction: Rome with Santiago Posteguillo, and Arturo Pérez-Reverte.</p></div>
+  <div class="dos"><div class="caja"><b style="font:700 10px var(--pixel);color:var(--cian)">I READ A LOT</b><p>Mostly historical fiction: Santiago Posteguillo’s Rome, Arturo Pérez-Reverte, Paloma Sánchez-Garnica, Marcos Chicot.</p><p>Reading now, on technology and business: <em>Nexus</em> (Yuval Noah Harari) and <em>No One Works Here</em> (Paul Cheek).</p></div>
   <div class="caja"><div class="gustos">${['MARATHON','GYM','READING','HOUSE MUSIC','TV SERIES','BBQ PIZZA'].map(g=>`<span>${g}</span>`).join('')}</div></div></div>
   <h2><span>04</span>The archipelago, island by island</h2>
   <div class="rejilla">`+ISLAS.map(i=>`<article class="caja"><h3><u style="background:${i.a}"></u>${i.nombre}</h3><ul class="lista">${i.h.map(li).join('')}</ul></article>`).join('')+`</div></div>`;

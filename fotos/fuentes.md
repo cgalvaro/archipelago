@@ -15,19 +15,29 @@ genérica de banco libre, y el pie lo dice («imagen de recurso»). Nada de logo
 | `proyectos/finales_icai.png` | Captura de la web Finales ICAI | cgalvaro.github.io/Finales_ICAI | — |
 | `proyectos/black_swan.png` | Captura de la web Black Swan | cgalvaro.github.io/black-swan | — |
 
-Las fotos de baby vc son de sus publicaciones públicas, pero probablemente las hizo el fotógrafo del acto y enseñan a
-terceros. `README.md` pide permiso para fotos con más gente: **Álvaro confirma antes de publicar** (con baby vc y, si
-hace falta, con quien salga en primer plano). Mientras tanto, `fotos/babyvc/` no entra en git.
+Las fotos de baby vc son de sus publicaciones públicas y salen más personas. Álvaro las mandó expresamente para la
+página el 28-nov-2026, así que entran en el repositorio; se usan tres (`evento_1`, `evento_2`, `bootcamp_1`).
+
+## Aportadas por Álvaro (28-nov-2026)
+
+| Fichero | Isla | Qué es | Ojo |
+|---|---|---|---|
+| `mias/icai.webp` | Studies | Fachada de ICAI en Alberto Aguilera | No es una foto suya: falta saber de dónde sale y su licencia |
+| `mias/accenture_submarino.webp` | Work | El submarino S-81, el programa en el que ayudó en Accenture | Parece una foto de prensa: falta origen y licencia |
+| `mias/bcg_oficina.png` | Work | Entrada de la oficina de BCG | Enseña el logotipo de BCG; decisión de Álvaro |
+| `mias/libros.png` | Fun | Montaje con siete portadas: cinco novelas históricas leídas y dos ensayos que lee ahora | Las portadas son de sus editoriales |
+
+Con el submarino a la vista se entiende quién era el cliente de Accenture, aunque el texto siga diciendo solo
+«shipbuilding». Lo ha decidido Álvaro.
 
 ## De recurso (Wikimedia Commons, 1200 px)
 
 | Fichero | Isla | Autor | Licencia | Página |
 |---|---|---|---|---|
 | `recurso/boston_university.jpg` | Studies | John Phelan | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Boston_University_Marsh_Chapel,_Boston_MA.jpg |
-| `recurso/consultoria_madrid.jpg` | Work | Benjamín Núñez González | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cuatro_Torres_Business_Area_desde_Paracuellos,_Madrid,_España,_2016_01.jpg |
+| `recurso/consultoria_madrid.jpg` | (sin usar) | Benjamín Núñez González | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cuatro_Torres_Business_Area_desde_Paracuellos,_Madrid,_España,_2016_01.jpg |
 | `recurso/laborai_oficina.jpg` | Work | JustWritingHere | CC0 | https://commons.wikimedia.org/wiki/File:Coworking_space_2026-09-27.jpg |
 | `recurso/deporte_maraton_madrid.jpg` | Fun | Diario de Madrid | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Maratón_de_Madrid_2016.jpg |
-| `recurso/fun_libros.jpg` | Fun | Tom Woodward | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Old_books_-_old_textures.jpg |
 | `recurso/boston_charles.jpg` | (sin usar) | Billy Hathorn | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Charles_River_Basin_and_BU_campus.jpg |
 
 Son provisionales: Álvaro las cambia por fotos suyas. Por decisión suya el pie de la foto **no lleva referencia**. Las

@@ -3,8 +3,6 @@
 # Laborai, notas sobre el cliente de Accenture, fuentes privadas).
 spec.md
 fotos/tfg/sin_clasificar/
-# Fotos con terceros reconocibles: no se suben hasta que Álvaro confirme el permiso (fotos/fuentes.md)
-fotos/babyvc/
 privado/
 .claude/
 node_modules/
@@ -13,3 +11,7 @@ dist/
 *.local
 # Maqueta antigua, sustituida por diseno/prototipo.html; enseña contenido que Álvaro ha retirado
 mockup.html
+# Fotos de baby vc que la página no usa
+fotos/babyvc/babyvc_bootcamp_2.jpg
+fotos/babyvc/babyvc_bootcamp_3.jpg
+fotos/babyvc/babyvc_evento_3.jpg
