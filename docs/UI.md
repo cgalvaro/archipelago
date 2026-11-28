@@ -50,7 +50,8 @@ En producción las cuatro van alojadas en el propio sitio, con subconjunto latin
 | **Marcador** | `1UP ÁLVARO · TROFEOS 03/06 · ISLAS 02/07`, centrado en la barra | La cifra salta al cambiar; `TROFEOS` abre la vitrina |
 | **Ficha de isla** | Panel a la derecha (344 px); en móvil, hoja inferior de 46 % de alto | Entra a saltos; `X` la cierra y no vuelve hasta salir de la isla |
 | **Hito** | Una frase con copa dorada (trofeo) o cuadrado tenue, y pie en mono | — |
-| **Instantánea** | Foto con marco blanco, girada −1,2°. Llega tramada en azul y pasa a color al tocarla o enfocarla | Vacía: rayado azul con «FOTO · PENDIENTE» |
+| **Instantánea** | Foto con marco blanco. En la ficha llega tramada en azul y pasa a color al pasar por encima | Vacía: rayado azul con «FOTO · PENDIENTE» |
+| **Collage** | Las 2 o 3 instantáneas de la isla, superpuestas y giradas; al pasar por encima se abren un poco, y debajo «3 PHOTOS · TAP TO OPEN» | Al pulsar, **explosión**: salen a pantalla completa con un rebote y chispas de píxel; pulsar o Esc las devuelve |
 | **Vitrina** | Tabla de récords con los 6 trofeos, en el mismo hueco que la ficha | Los no recogidos, en tenue pero legibles |
 | **Aviso** | Franja dorada bajo la barra: «★ TROFEO 05 · …» | En cola, 3 s cada uno; se aparta si el panel está abierto |
 | **Etiqueta de isla** | Año en cian (si la isla tiene fecha), nombre y estrellas | Lejos: oculta · descubierta · seleccionada (oro) · visitada (borde verde) · niebla (discontinua) |

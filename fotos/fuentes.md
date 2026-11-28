@@ -36,7 +36,6 @@ Con el submarino a la vista se entiende quién era el cliente de Accenture, aunq
 |---|---|---|---|---|
 | `recurso/boston_university.jpg` | Studies | John Phelan | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Boston_University_Marsh_Chapel,_Boston_MA.jpg |
 | `recurso/consultoria_madrid.jpg` | (sin usar) | Benjamín Núñez González | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cuatro_Torres_Business_Area_desde_Paracuellos,_Madrid,_España,_2016_01.jpg |
-| `recurso/laborai_oficina.jpg` | Work | JustWritingHere | CC0 | https://commons.wikimedia.org/wiki/File:Coworking_space_2026-09-27.jpg |
 | `recurso/deporte_maraton_madrid.jpg` | Fun | Diario de Madrid | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Maratón_de_Madrid_2016.jpg |
 | `recurso/boston_charles.jpg` | (sin usar) | Billy Hathorn | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Charles_River_Basin_and_BU_campus.jpg |
 

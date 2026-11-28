@@ -134,10 +134,38 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 .instax figcaption{font:500 11px/1.3 var(--mono);color:#2a2a3a;padding:7px 2px 9px}
 .instax.vacia .f{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#12228f 0 6px,#0f1c7a 6px 12px);font:700 9px var(--pixel);color:var(--suave);letter-spacing:.06em}
 .instax.vacia .f::after{display:none}
-.fotos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 12px;padding:4px 18px 10px;scrollbar-width:thin;scrollbar-color:var(--linea-2) var(--panel)}
-.fotos .instax{flex:0 0 70%;width:auto;margin:0;scroll-snap-align:center}
-.fotos .instax:nth-child(even){transform:rotate(1.1deg)}
-.fotos .instax:only-child{flex-basis:78%}
+/* collage: dos o tres instantáneas montadas una encima de otra; al pulsarlo, explotan (#explota) */
+#panel{container-type:inline-size;overflow-x:hidden}
+.collage{position:relative;margin:8px 0 2px;cursor:zoom-in;outline-offset:6px}
+.collage .instax{position:absolute;margin:0;padding:6px 6px 22px;width:52cqw;transition:transform .16s steps(3,end)}
+.collage .instax figcaption{display:none}
+.collage[data-n="1"]{height:calc(57cqw + 44px)}
+.collage[data-n="1"] .instax{width:76cqw;left:12cqw;top:4px;transform:rotate(-2deg)}
+.collage[data-n="2"]{height:calc(45cqw + 62px)}
+.collage[data-n="2"] .instax{width:60cqw}
+.collage[data-n="2"] .instax:nth-child(1){left:0;top:6px;transform:rotate(-4deg)}
+.collage[data-n="2"] .instax:nth-child(2){left:36cqw;top:26px;transform:rotate(4deg)}
+.collage[data-n="3"]{height:calc(39cqw + 68px)}
+.collage[data-n="3"] .instax:nth-child(1){left:0;top:12px;transform:rotate(-6deg)}
+.collage[data-n="3"] .instax:nth-child(2){left:23cqw;top:0;transform:rotate(2.5deg);z-index:2}
+.collage[data-n="3"] .instax:nth-child(3){left:45cqw;top:28px;transform:rotate(6deg);z-index:1}
+/* al pasar por encima se abren un poco, como si quisieran salir */
+.collage:hover .instax:first-child,.collage:focus-visible .instax:first-child{transform:translate(-6px,-3px) rotate(-9deg)}
+.collage[data-n="3"]:hover .instax:nth-child(2),.collage[data-n="3"]:focus-visible .instax:nth-child(2){transform:translateY(-6px) rotate(1deg)}
+.collage:hover .instax:last-child:not(:first-child),.collage:focus-visible .instax:last-child:not(:first-child){transform:translate(6px,-2px) rotate(9deg)}
+.pista{display:block;font:700 9px var(--pixel);letter-spacing:.06em;color:var(--suave);margin:0 0 12px;text-align:right}
+#explota{position:fixed;inset:0;z-index:12;display:none;cursor:zoom-out}
+#explota.on{display:block}
+#explota .velo{position:absolute;inset:0;background:rgba(3,5,28,.88);opacity:0;transition:opacity .24s steps(4,end)}
+#explota.abierta .velo{opacity:1}
+#explota .instax{position:fixed;margin:0;padding:8px 8px 0;transform-origin:50% 50%;box-shadow:8px 8px 0 #000;will-change:transform;
+  transition:transform .5s cubic-bezier(.2,1.45,.45,1),opacity .3s steps(4,end)}
+#explota .instax img{filter:none;mix-blend-mode:normal}
+#explota .instax .f::after{opacity:0}
+#explota .instax figcaption{font-size:13px;padding:9px 4px 12px;opacity:0;transition:opacity .2s steps(2,end)}
+#explota.abierta .instax figcaption{opacity:1;transition-delay:.4s}
+#explota .chispa{position:fixed;width:6px;height:6px;pointer-events:none;transition:transform .6s cubic-bezier(.1,.8,.3,1),opacity .6s steps(6,end)}
+#explota .cierra{position:fixed;top:14px;right:var(--hueco);z-index:2}
 /* vitrina: tabla de récords */
 .records h3{font:700 1.05rem var(--pixel)!important;color:var(--oro);text-align:center;letter-spacing:.08em!important;margin:.2em 0!important}
 .records .lema{text-align:center;font:400 10px var(--pixel);color:var(--suave);margin:0 0 14px}
@@ -248,6 +276,7 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
     <canvas id="mini" width="120" height="67" title="Minimap: click an island to travel"></canvas>
   </div>
   <aside id="panel" aria-live="polite"></aside>
+  <div id="explota"></div>
   <div id="fundido"></div>
 </div>
 
@@ -276,13 +305,13 @@ const ISLAS=[
          ['../fotos/mias/icai.webp','ICAI, Madrid']],
   h:[['ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.','2021 — 2027',0],['A full year at Boston University, with three consulting and finance clubs.','2024 — 2025',4],['Excellence Scholarship from the Madrid regional government, two years running.','2024 and 2025',5],['Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.','Thesis · Jun 2025',0]]},
  {id:'trabajo',n:'Work',nombre:'Work',fase:'2025 — TODAY',año:'2025',sub:'Two consulting towers and a startup office.',x:660,y:230,b:[[0,0,24,15],[11,5,12,9],[-13,6,12,8]],g:[V,V2],s:VS,a:'#1f9d6b',
-  fotos:[['../fotos/mias/accenture_submarino.webp','The S-81 submarine · Accenture'],['../fotos/mias/bcg_oficina.png','BCG, Madrid'],['../fotos/recurso/laborai_oficina.jpg','A shared office']],
-  h:[['Accenture · Industry X: digital transformation in shipbuilding.','Summer 2025',0],['BCG · Visiting Associate in Private Equity: designed a 100K+ product price web scraper and the pricing strategy.','Summer 2026',1],["Laborai · Founder's Associate at a startup that simplifies paperwork with AI.",'Since Sep 2026',0]]},
+  fotos:[['../fotos/mias/accenture_submarino.webp','The S-81 submarine · Accenture'],['../fotos/mias/bcg_oficina.png','BCG, Madrid']],
+  h:[['Accenture · Industry X: digital transformation in shipbuilding.','Summer 2025',0],['BCG · Visiting Associate in Private Equity: designed a 100K+ product web scraper end to end and helped with the pricing strategy.','Summer 2026',1],["Laborai · Founder's Associate at a startup that simplifies paperwork with AI.",'Since Sep 2026',0]]},
  {id:'babyvc',n:'Baby VC',nombre:'Baby VC',fase:'MAR 2026 — TODAY',año:'2026',sub:'A square with a stage and a half-built rocket.',x:960,y:345,b:[[0,0,22,14],[10,-6,12,8]],g:[V,V2],s:VS,a:'#ff3fa4',
   fotos:[['../fotos/babyvc/babyvc_evento_1.jpg','Founders Day · 21 Nov 2026'],['../fotos/babyvc/babyvc_bootcamp_1.jpg','A bootcamp session'],['../fotos/babyvc/babyvc_evento_2.jpg','Opening Founders Day']],
   h:[['Fellow: a 10-week venture capital bootcamp.','Mar 2026',0],['Community Lead in Madrid: running the next bootcamp with funds such as Kfund, Adara and Enzo Ventures.','Since Aug 2026',2],['Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.','21 Nov 2026',2]]},
  {id:'startup',n:'My startup',nombre:'Next',fase:'WHAT COMES NEXT',año:'NEXT',sub:'',x:1250,y:245,b:[[0,0,19,13]],g:['#8fa8ff','#7f93e6'],s:'#5a7df2',a:'#eef2ff',futuro:1,
-  h:[['I want to start a company.','Next',0],['The Exponential Fellowship ;)','Next',0],['Stanford MBA','Next',0]]},
+  h:[['The Exponential Fellowship ;)','Next',0],['Stanford MBA','Next',0],['I want to start a company.','Next',0]]},
  {id:'proyectos',n:'Projects',nombre:'Projects',fase:'WHAT I BUILD',sub:'Every boat is a project. The big slipway is empty: “MINE GOES HERE”.',x:400,y:630,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
   fotos:[['../fotos/proyectos/black_swan.png','Black Swan'],['../fotos/proyectos/finales_icai.png','Finales ICAI']],
   h:[['Daro: my own personal assistant, running on a mini PC at home on free models, with 1,400+ tests.','Flagship',6],['Finales ICAI: a study site for the master’s finals. Public and in use.','Live',0,'https://cgalvaro.github.io/Finales_ICAI/'],['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Public · playable',0,'https://cgalvaro.github.io/black-swan/']]},
@@ -316,7 +345,7 @@ const ES={
  'Work':'Trabajo','2025 — TODAY':'2025 — HOY','Two consulting towers and a startup office.':'Dos torres de consultoría y la oficina de una startup.',
  'The S-81 submarine · Accenture':'El submarino S-81 · Accenture','A shared office':'Una oficina compartida',
  'Accenture · Industry X: digital transformation in shipbuilding.':'Accenture · Industry X: transformación digital en el sector naval.','Summer 2025':'Verano de 2025',
- 'BCG · Visiting Associate in Private Equity: designed a 100K+ product price web scraper and the pricing strategy.':'BCG · Visiting Associate en Private Equity: diseñé un web scraper de precios de más de 100.000 productos y la estrategia de pricing.','Summer 2026':'Verano de 2026',
+ 'BCG · Visiting Associate in Private Equity: designed a 100K+ product web scraper end to end and helped with the pricing strategy.':'BCG · Visiting Associate en Private Equity: diseñé de principio a fin un web scraper de más de 100.000 productos y ayudé con la estrategia de pricing.','Summer 2026':'Verano de 2026',
  "Laborai · Founder's Associate at a startup that simplifies paperwork with AI.":"Laborai · Founder's Associate en una startup que simplifica trámites con IA.",'Since Sep 2026':'Desde sep 2026',
  'MAR 2026 — TODAY':'MAR 2026 — HOY','A square with a stage and a half-built rocket.':'Una plaza con escenario y un cohete a medias.',
  'Founders Day · 21 Nov 2026':'Founders Day · 21 nov 2026','A bootcamp session':'Una sesión del bootcamp','Opening Founders Day':'Abriendo el Founders Day',
@@ -339,6 +368,7 @@ const ES={
  'Excellence Scholarship from the Madrid region, twice':'Beca de Excelencia de la Comunidad de Madrid ×2','Daro · my own personal assistant, 1,400+ tests':'Daro · mi propio asistente personal, 1.400+ tests',
  // interfaz
  'ISLAND':'ISLA','✓ VISITED':'✓ VISITADA','E · GO TO ISLAND':'E · IR A LA ISLA','Its trophies are in the trophy case':'Sus trofeos están en la vitrina','Visited':'Visitada',
+ 'PHOTOS · TAP TO OPEN':'FOTOS · TOCA PARA ABRIR','PHOTO · TAP TO OPEN':'FOTO · TOCA PARA ABRIR','CLOSE':'CERRAR','Open the photos':'Abrir las fotos',
  'Reach the shore and the island counts as visited':'Llega a la orilla y la isla queda visitada','OPEN ↗':'ABRIR ↗',
  '★ TROPHIES ★':'★ TROFEOS ★','WHAT I’M PROUD OF':'DE QUÉ ESTOY ORGULLOSO','OF':'DE','★ TROPHY ':'★ TROFEO ','ISLAND VISITED · ':'ISLA VISITADA · ',
  'ALL TROPHIES · A SECRET ISLAND HAS APPEARED':'TODOS LOS TROFEOS · HA APARECIDO UNA ISLA SECRETA','Sound comes in phase 4: waves and a tune for each island':'El sonido llega en la fase 4: olas y una melodía por isla',
@@ -664,8 +694,9 @@ const COPA='<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#ffd
 const pn=document.getElementById('panel');
 function ficha(i){
   const k=ISLAS.indexOf(i)+1,v=visitadas.has(i.id);
-  const una=f=>`<figure class="instax" tabindex="0"><div class="f"><img src="${f[0]}" alt="${L(f[1])}" loading="lazy" style="${f[2]||''}" onerror="this.closest('.instax').remove()"></div><figcaption>${L(f[1])}</figcaption></figure>`;
-  const foto=i.fotos?`<div class="fotos">${i.fotos.map(una).join('')}</div>`:'';   // dos o tres por isla, en tira; la que falta se quita sola
+  const una=f=>`<figure class="instax"><div class="f"><img src="${f[0]}" alt="${L(f[1])}" loading="lazy" style="${f[2]||''}" onerror="quitarFoto(this)"></div><figcaption>${L(f[1])}</figcaption></figure>`;
+  const n=(i.fotos||[]).length;   // dos o tres por isla, montadas en collage; la que no carga se quita sola
+  const foto=n?`<div class="collage" data-n="${n}" role="button" tabindex="0" aria-label="${L('Open the photos')}">${i.fotos.map(una).join('')}</div><small class="pista">${n} ${L(n>1?'PHOTOS · TAP TO OPEN':'PHOTO · TAP TO OPEN')}</small>`:'';
   pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button>
    <div class="fase">${L('ISLAND')} ${String(k).padStart(2,'0')} · ${L(i.fase)}</div><h3>${L(i.nombre)}</h3><p class="sub">${L(i.sub)}</p>${foto}`
    +i.h.map(h=>`<div class="hito">${h[2]?COPA:'<span class="p"></span>'}<div>${L(h[0])}<small>${L(h[1])}${h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${L('OPEN ↗')}</a>`:''}</small></div></div>`).join('')
@@ -678,7 +709,60 @@ function vitrina(){
   panel={tipo:'vitrina'};
 }
 function cerrarPanel(){if(panel&&panel.tipo==='ficha')descartada=panel.isla;pn.className=pn.className.replace('abierto','').trim();panel=null}
-pn.addEventListener('click',ev=>{if(ev.target.closest('.cerrar'))cerrarPanel();if(ev.target.closest('#bAtracar'))irAAtracar()});
+pn.addEventListener('click',ev=>{if(ev.target.closest('.cerrar'))cerrarPanel();if(ev.target.closest('#bAtracar'))irAAtracar();
+  const col=ev.target.closest('.collage');if(col)explotar(col)});
+
+/* ============================== FOTOS: COLLAGE QUE EXPLOTA ==============================
+   Al pulsar el collage, sus instantáneas salen volando a pantalla completa, grandes y en color, con un chisporroteo
+   de píxeles. Al pulsar otra vez (o Esc) vuelven a su sitio. Técnica FLIP: cada copia se coloca en su sitio final y
+   se le aplica la transformación inversa desde donde estaba en el collage; luego se suelta.                      */
+const exp=document.getElementById('explota');let explotado=null;
+function quitarFoto(img){const col=img.closest('.collage');img.closest('.instax').remove();if(!col)return;
+  const n=col.querySelectorAll('.instax').length;col.dataset.n=n;
+  if(!n){col.nextElementSibling&&col.nextElementSibling.classList.contains('pista')&&col.nextElementSibling.remove();col.remove()}
+  else if(col.nextElementSibling)col.nextElementSibling.textContent=n+' '+L(n>1?'PHOTOS · TAP TO OPEN':'PHOTO · TAP TO OPEN')}
+const giro=el=>{const m=getComputedStyle(el).transform;if(!m||m==='none')return 0;const v=m.match(/-?[\d.e]+/g).map(Number);return Math.atan2(v[1],v[0])*180/Math.PI};
+function explotar(col){
+  if(explotado)return;
+  const cartas=[...col.querySelectorAll('.instax')],n=cartas.length;if(!n)return;
+  const vw=innerWidth,vh=innerHeight,m=movil?14:44,g=movil?16:30,arriba=movil?54:64;
+  const enFila=vw>vh*.9;                                  // apaisado: en fila; en vertical: en columna
+  const alto=w=>(w-16)*.75+8+42;                         // foto 4:3 + marco + pie
+  let w=enFila?Math.min((vw-2*m-(n-1)*g)/n,((vh-arriba-m)-50)/.75+16,560)
+              :Math.min(vw-2*m,(((vh-arriba-m)-(n-1)*g)/n-50)/.75+16,520);
+  w=Math.max(120,Math.floor(w));
+  const h=alto(w),giros=[-3,2,-1.5];
+  const destinos=cartas.map((c,k)=>enFila
+    ?{cx:(vw-(n*w+(n-1)*g))/2+k*(w+g)+w/2,cy:arriba+(vh-arriba-m)/2}
+    :{cx:vw/2,cy:arriba+((vh-arriba-m)-(n*h+(n-1)*g))/2+k*(h+g)+h/2});
+  exp.innerHTML=`<div class="velo"></div><button class="chip cierra">X ${L('CLOSE')}</button>`;exp.classList.add('on');
+  const r0=col.getBoundingClientRect(),ox=r0.left+r0.width/2,oy=r0.top+r0.height/2;
+  const copias=cartas.map((c,k)=>{
+    const r=c.getBoundingClientRect(),d=destinos[k],cp=c.cloneNode(true);
+    cp.style.cssText=`left:${Math.round(d.cx-w/2)}px;top:${Math.round(d.cy-h/2)}px;width:${w}px;transition:none;`
+      +`transform:translate(${r.left+r.width/2-d.cx}px,${r.top+r.height/2-d.cy}px) scale(${c.offsetWidth/w}) rotate(${giro(c)}deg)`;
+    cp.dataset.giro=giros[k%3];exp.appendChild(cp);return cp});
+  const chispas=QUIETO?[]:Array.from({length:22},(_,k)=>{const e=document.createElement('i');e.className='chispa';
+    e.style.cssText=`left:${ox-3}px;top:${oy-3}px;background:${['#ffd23f','#3df2ff','#ff4fd8','#eef2ff'][k%4]}`;exp.appendChild(e);return e});
+  cartas.forEach(c=>c.style.visibility='hidden');
+  void exp.offsetWidth;
+  requestAnimationFrame(()=>{exp.classList.add('abierta');
+    copias.forEach((cp,k)=>{cp.style.transition=QUIETO?'none':'';cp.style.transitionDelay=QUIETO?'':k*45+'ms';cp.style.transform=`rotate(${cp.dataset.giro}deg)`});
+    chispas.forEach((e,k)=>{const a=k/chispas.length*Math.PI*2+azar(k,7),d=90+azar(k,3)*200;
+      e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${azar(k,5)*180}deg)`;e.style.opacity=0})});
+  setTimeout(()=>chispas.forEach(e=>e.remove()),700);
+  explotado={cartas,copias,w,destinos};
+}
+function recoger(){
+  if(!explotado)return;const {cartas,copias,w,destinos}=explotado;explotado=null;
+  exp.classList.remove('abierta');
+  copias.forEach((cp,k)=>{const o=cartas[k],d=destinos[k];cp.style.transitionDelay='';cp.style.transition=QUIETO?'none':'';
+    if(o&&o.isConnected){const r=o.getBoundingClientRect();
+      cp.style.transform=`translate(${r.left+r.width/2-d.cx}px,${r.top+r.height/2-d.cy}px) scale(${o.offsetWidth/w}) rotate(${giro(o)}deg)`}
+    else{cp.style.transform='scale(.4)';cp.style.opacity=0}});      // la ficha cambió mientras tanto: se desvanecen
+  setTimeout(()=>{exp.classList.remove('on');exp.innerHTML='';cartas.forEach(c=>c.style.visibility='')},QUIETO?0:430);
+}
+exp.addEventListener('click',recoger);
 function avisar(t){const a=document.createElement('div');a.className='aviso';a.textContent=t;document.getElementById('avisos').appendChild(a);setTimeout(()=>a.remove(),3100)}
 function marcar(){const t=document.getElementById('nT'),i=document.getElementById('nI');
   t.textContent=String(ganados.size).padStart(2,'0')+'/'+String(TROFEOS.length).padStart(2,'0');i.textContent=String(visitadas.size).padStart(2,'0')+'/'+String(ISLAS.length).padStart(2,'0');
@@ -736,6 +820,8 @@ const MAPA={ArrowLeft:'i',a:'i',A:'i',ArrowRight:'d',d:'d',D:'d',ArrowUp:'a',w:'
 addEventListener('keydown',ev=>{
   if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
   const bit=document.getElementById('bitacora').classList.contains('abierta');
+  if(explotado){if(ev.key==='Escape'||ev.key==='Enter'||ev.key===' '){ev.preventDefault();recoger()}return}
+  if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.classList.contains('collage')){ev.preventDefault();explotar(document.activeElement);return}
   if(ev.key==='Escape'){if(bit)abrirBitacora(false);else if(panel)cerrarPanel();return}
   if(ev.key==='b'||ev.key==='B'){abrirBitacora(!bit);return}
   if(bit)return;

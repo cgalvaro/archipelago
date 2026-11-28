@@ -214,7 +214,7 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 | 1 | **Studies** · 2021 | ICAI (las dos carreras y el máster, en un solo hito) · año en Boston University · Excellence Scholarship · investigación con scaffolds |
 | 2 | **Work** · 2025 | Accenture Industry X · BCG, Visiting Associate en Private Equity · Laborai, Founder's Associate |
 | 3 | **Baby VC** · 2026 | Fellow · Community Lead · Founders Day |
-| 4 | **My startup** · NEXT | Tres líneas, sin más detalle: «I want to start a company.» «The Exponential Fellowship ;)» (el guiño va tal cual) y «Stanford MBA». Entre la niebla, visitable |
+| 4 | **My startup** · NEXT | Tres líneas, en este orden y sin más detalle: «The Exponential Fellowship ;)» (el guiño va tal cual), «Stanford MBA» y «I want to start a company.». Entre la niebla, visitable |
 | — | **Projects** | Daro · Finales ICAI · Black Swan |
 | — | **Fun** | Maratón de Madrid · gimnasio · lectura |
 
@@ -222,12 +222,14 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
   Laborai, tenis, idiomas (ninguno), Lola, el Manual («cómo pienso y cómo trabajo»), y todo lo retirado en §10.
 - **Vocabulario**: «scaffolds», no «andamios». El evento de baby vc se llama «Founders Day».
 - **Seis trofeos**: oferta de BCG, baby vc, maratón, año en Boston University, Excellence Scholarship, Daro.
-- **Dos o tres fotos por isla**, en una tira horizontal dentro de la ficha (`fotos: Foto[]` en el esquema, no una
-  sola `foto`). Una foto que no carga se quita sola.
+- **Dos o tres fotos por isla, en collage**: instantáneas montadas una sobre otra en la ficha, sin scroll. Al pulsarlo
+  (o Intro), **explotan**: salen volando a pantalla completa, grandes y en color, con chispas de píxel; al pulsar otra
+  vez (o Esc) vuelven a su sitio. En el esquema, `fotos: Foto[]`. Una foto que no carga se quita sola.
 - **Mapa**: 1440 × 800 px. La ruta une Studies → Work → Baby VC → My startup.
 - **Black Swan** es un repositorio público suyo (`cgalvaro/black-swan`): juego diario de palabras.
 - **Enlaces**: Finales ICAI y Black Swan llevan enlace a su web (`enlace` del hito). Daro no, porque es privado.
-- **BCG**: «designed a 100K+ product price web scraper and the pricing strategy».
+- **BCG**: «designed a 100K+ product web scraper end to end and helped with the pricing strategy». El scraper lo hizo él
+  entero; en la estrategia ayudó. Work lleva dos fotos: el submarino y la oficina de BCG.
 - **Lectura**: novela histórica (Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot); ahora lee *Nexus* y *No One
   Works Here*. La foto es un montaje con las siete portadas.
 - **Fotos aportadas por Álvaro**: ICAI, el submarino S-81 (Accenture), la oficina de BCG y las de baby vc, que ya
