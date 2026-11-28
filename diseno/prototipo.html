@@ -597,7 +597,7 @@ const COPA='<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#ffd
 const pn=document.getElementById('panel');
 function ficha(i){
   const k=ISLAS.indexOf(i)+1,v=visitadas.has(i.id);
-  const foto=i.foto?`<figure class="instax" tabindex="0"><div class="f"><img src="${i.foto[0]}" alt="${i.foto[1]}" loading="lazy" style="${i.foto[2]||''}"></div><figcaption>${i.foto[1]}</figcaption></figure>`
+  const foto=i.foto?`<figure class="instax" tabindex="0"><div class="f"><img src="${i.foto[0]}" alt="${i.foto[1]}" loading="lazy" style="${i.foto[2]||''}" onerror="const f=this.closest('.instax');f.classList.add('vacia');this.parentNode.textContent='FOTO · PENDIENTE'"></div><figcaption>${i.foto[1]}</figcaption></figure>`
     :`<figure class="instax vacia"><div class="f">FOTO · PENDIENTE</div><figcaption>Aquí va la instantánea de esta isla</figcaption></figure>`;
   pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Cerrar">X</button>
    <div class="fase">ISLA ${String(k).padStart(2,'0')} · ${i.fase}</div><h3>${i.nombre}</h3><p class="sub">${i.sub}</p>${foto}`
