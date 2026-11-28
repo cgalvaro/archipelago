@@ -206,7 +206,7 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 
 - **La página va en inglés.** El inglés es el idioma por defecto; el español queda como segundo idioma.
   El botón «EN · ES» cambia todo en caliente y recuerda la elección; en el prototipo el español es un diccionario
-  con el texto inglés como clave, y en el sitio real serán los dos campos de cada .
+  con el texto inglés como clave, y en el sitio real serán los dos campos (es, en) de cada texto.
 - **Seis islas.** Sin Puerto de origen.
 
 | # | Isla | Hitos |
