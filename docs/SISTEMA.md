@@ -1,7 +1,7 @@
 # El Archipiélago · sistema y plan de desarrollo
 
 > Borrador de arquitectura (28-nov-2026). Completa a `spec.md`, no lo sustituye. Referencia de UI y de sensación:
-> `diseno/prototipo.html`; guía de interfaz: `docs/UI.md`; reglas para los agentes: `CLAUDE.md`.
+> `index.html` (la página publicada; `diseno/prototipo.html` solo redirige a ella); guía de interfaz: `docs/UI.md`; reglas para los agentes: `CLAUDE.md`.
 
 ## 1. Decisiones de arquitectura
 

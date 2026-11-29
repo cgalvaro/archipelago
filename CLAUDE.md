@@ -7,7 +7,7 @@ Página pública «sobre mí» de Álvaro Casado: un mar en pixel art que se rec
 1. `README.md`: el encargo y lo que ya está decidido (no se reabre).
 2. `spec.md`: el diseño completo. Solo existe en local; **no se sube**.
 3. `docs/SISTEMA.md`: arquitectura, esquema de contenido, contrato juego-interfaz y plan por olas.
-4. `docs/UI.md` y `diseno/prototipo.html`: la interfaz y la sensación. El prototipo manda.
+4. `docs/UI.md` e `index.html` (la página en sí, que hace de prototipo): la interfaz y la sensación. `index.html` manda.
 
 ## Reglas
 

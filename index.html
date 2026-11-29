@@ -1,8 +1,873 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>El Archipiélago · prototipo</title>
-<meta http-equiv="refresh" content="0; url=diseno/prototipo.html">
-<a href="diseno/prototipo.html">Abrir el prototipo</a>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Álvaro Casado · The Archipelago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   PROTOTIPO DE UI Y DE SENSACIÓN. Referencia de diseño, no código final.
+   Lo que fija: tokens, componentes, disposición, transiciones y las
+   constantes de barco y cámara. El arte del mundo es de relleno.
+   ===================================================================== */
+:root{
+  --noche:#070b2e; --noche-2:#0b1242; --panel:#0f1856; --linea:#2a3aa8; --linea-2:#4a5fe0;
+  --texto:#eef2ff; --suave:#a9b6f5; --tenue:#6f7fd6;
+  --cian:#3df2ff; --rosa:#ff4fd8; --oro:#ffd23f; --verde:#58e08a; --rojo:#ff5a5f;
+  --titular:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --cuerpo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pixel:"Silkscreen","JetBrains Mono",monospace;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --sombra:4px 4px 0 #000;
+  --paso:steps(6,end);            /* todas las transiciones van a saltos */
+  --barra:56px; --hueco:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--noche);color:var(--texto);font:16px/1.55 var(--cuerpo);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+/* ---------- mundo ---------- */
+#juego{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#juego canvas.m{position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
+#barrido{position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#barrido::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 140px 30px rgba(3,5,28,.55)}
+#fundido{position:absolute;inset:0;background:var(--noche);opacity:0;pointer-events:none;z-index:9;transition:opacity .24s var(--paso)}
+#fundido.on{opacity:1}
+
+/* ---------- pieza base de la interfaz: el «chip» ---------- */
+.chip{font:700 11px/1 var(--pixel);letter-spacing:.05em;text-transform:uppercase;color:var(--texto);
+  background:rgba(7,11,46,.9);border:2px solid var(--linea-2);box-shadow:3px 3px 0 #000;padding:9px 10px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:.6em}
+.chip b{color:var(--oro);font-weight:700}
+button.chip:hover,a.chip:hover{background:var(--linea);border-color:var(--texto)}
+button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.btn{font:700 13px/1 var(--pixel);letter-spacing:.04em;text-transform:uppercase;padding:13px 16px;border:2px solid #000;box-shadow:var(--sombra);display:inline-block;text-decoration:none}
+.btn.a{background:var(--oro);color:#1a1400}
+.btn.b{background:var(--noche-2);color:var(--texto);border-color:var(--linea-2)}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn[disabled]{background:var(--verde);color:#04210f;cursor:default}
+.parpadea{animation:parpadeo 1.1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:.3}}
+
+/* ---------- barra superior: marquesina ---------- */
+#barra{position:absolute;left:0;right:0;top:0;height:var(--barra);z-index:5;display:flex;align-items:center;gap:12px;padding:0 var(--hueco);
+  background:linear-gradient(rgba(7,11,46,.92),rgba(7,11,46,.55) 70%,transparent)}
+.marca{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--titular);letter-spacing:-.02em;text-decoration:none;text-shadow:2px 2px 0 #000}
+.sello{width:32px;height:32px;background:var(--texto);color:var(--noche);display:grid;place-items:center;font:700 12px var(--pixel);box-shadow:3px 3px 0 #000;text-shadow:none}
+.marcador{display:flex;gap:8px;margin:0 auto}
+.marcador .chip{border-color:#000;background:#03051c}
+#barra nav{display:flex;gap:8px;align-items:center}
+#nT.sube,#nI.sube{animation:sube .5s steps(4)}
+@keyframes sube{0%{color:#fff;transform:scale(1.5)}100%{transform:scale(1)}}
+
+/* ---------- pantalla de inicio ---------- */
+#inicio{position:absolute;z-index:4;left:max(var(--hueco),5vw);top:calc(var(--barra) + 6vh);width:min(640px,calc(100vw - 2*var(--hueco)));transition:opacity .4s var(--paso),transform .6s var(--paso)}
+#inicio.fuera{opacity:0;transform:translateY(-40px);pointer-events:none}
+#inicio h1{font:700 clamp(2.1rem,6.2vw,4.6rem)/.96 var(--titular);letter-spacing:-.045em;margin:0 0 .3em;text-wrap:balance;text-shadow:3px 3px 0 #050830}
+#inicio p{font-size:clamp(.95rem,1.6vw,1.15rem);line-height:1.45;margin:0 0 .5em;max-width:46ch;text-shadow:2px 2px 0 #050830}
+#inicio .rumbo{font:700 11px var(--pixel);letter-spacing:.06em;color:var(--oro);margin:0 0 1.6em;text-shadow:2px 2px 0 #000}
+#inicio .botones{display:flex;gap:12px;flex-wrap:wrap}
+#pie{position:absolute;z-index:4;left:var(--hueco);right:var(--hueco);bottom:var(--hueco);display:flex;justify-content:space-between;font:400 10px var(--pixel);letter-spacing:.05em;color:#dfe6ff;text-shadow:2px 2px 0 #000;transition:opacity .3s var(--paso)}
+.en-mar #pie{opacity:0}
+
+/* ---------- interfaz de mar (oculta en el inicio) ---------- */
+.solo-mar{opacity:0;pointer-events:none;transition:opacity .3s var(--paso)}
+.en-mar .solo-mar{opacity:1;pointer-events:auto}
+#ayuda{position:absolute;left:50%;bottom:var(--hueco);transform:translateX(-50%);z-index:5;transition:opacity .6s var(--paso)}
+#ayuda.visto{opacity:0}
+#ayuda kbd{font:inherit;color:var(--oro)}
+#rincon{position:absolute;right:var(--hueco);bottom:var(--hueco);z-index:5;display:flex;align-items:flex-end;gap:8px}
+#rumbo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+#aguja{width:26px;height:26px;display:block}
+#rumbo small{font:400 8px var(--pixel);color:var(--suave)}
+#mini{display:block;width:216px;height:120px;image-rendering:pixelated;border:2px solid var(--texto);box-shadow:var(--sombra);background:#000;cursor:pointer}
+#avisos{position:absolute;left:50%;top:calc(var(--barra) + 10px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.aviso{font:700 11px/1.3 var(--pixel);letter-spacing:.04em;text-transform:uppercase;background:var(--oro);color:#1a1400;border:2px solid #000;box-shadow:var(--sombra);padding:9px 12px;max-width:min(92vw,560px);text-align:center;animation:entra .3s var(--paso),sale .3s var(--paso) 2.6s forwards}
+@keyframes entra{from{transform:translateY(-30px);opacity:0}}
+@keyframes sale{to{transform:translateY(-30px);opacity:0}}
+
+/* ---------- etiquetas de isla (texto nítido sobre el píxel) ---------- */
+#etiquetas{position:absolute;inset:0;z-index:2;pointer-events:none}
+.etq{position:absolute;left:0;top:0;font:700 10px/1 var(--pixel);letter-spacing:.05em;text-transform:uppercase;background:var(--noche);color:var(--texto);padding:5px 7px;border:1px solid var(--linea-2);white-space:nowrap;display:none}
+.etq i{font-style:normal;color:var(--oro);margin-left:.5em}
+.etq b{font-weight:700;color:var(--cian);margin-right:.6em}
+.etq.sel b{color:#7a5200}
+.etq.sel{background:var(--oro);color:#1a1400;border-color:#000;box-shadow:2px 2px 0 #000}
+.etq.sel i{color:#7a5200}
+.etq.hecha{border-color:var(--verde)}
+.etq.niebla{background:var(--noche);border:1px dashed var(--oro);color:var(--oro)}   /* sobre la niebla blanca tiene que leerse */
+.etq.menor{font-size:8px;color:var(--suave);background:rgba(7,11,46,.8)}
+
+/* ---------- panel lateral: ficha de isla y vitrina ---------- */
+#panel{position:absolute;z-index:6;right:var(--hueco);top:calc(var(--barra) + 8px);width:344px;max-height:calc(100vh - var(--barra) - 130px);overflow:auto;
+  border:3px solid var(--linea-2);background:var(--panel);box-shadow:6px 6px 0 #000;padding:18px;
+  transform:translateX(calc(100% + 40px));transition:transform .26s var(--paso);scrollbar-width:thin;scrollbar-color:var(--linea-2) var(--panel)}
+#panel.abierto{transform:none}
+#panel .cerrar{position:absolute;right:8px;top:8px;width:28px;height:28px;font:700 12px var(--pixel);border:2px solid var(--linea-2);background:var(--noche)}
+#panel .fase{font:700 11px var(--pixel);color:var(--rosa);letter-spacing:.06em;padding-right:34px}
+#panel h3{font:700 1.7rem/1.05 var(--titular);letter-spacing:-.03em;margin:.25em 0 .1em}
+#panel .sub{color:var(--suave);font-size:.9rem;margin:0 0 14px}
+.hito{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--linea);font-size:.92rem;line-height:1.4}
+.hito svg{width:18px;height:18px;margin-top:2px}
+.hito .p{width:8px;height:8px;background:var(--tenue);margin:7px 5px}
+.hito small{display:block;font:500 11px var(--mono);color:var(--tenue);margin-top:2px;text-transform:uppercase}
+.hito.falta{opacity:.62}
+.hito small a,.lista small a{color:var(--cian);font-weight:700}
+#panel .pie-ficha{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+#panel .pie-ficha small{font:500 11px var(--mono);color:var(--tenue)}
+/* foto instantánea: llega tramada en azul y pasa a color al tocarla */
+.instax{margin:2px 0 14px;background:#f4f1e8;padding:8px 8px 0;box-shadow:var(--sombra);transform:rotate(-1.2deg);width:78%}
+.instax .f{position:relative;aspect-ratio:4/3;background:#12228f;overflow:hidden}
+.instax img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2);mix-blend-mode:lighten;transition:filter .3s var(--paso)}
+.instax .f::after{content:"";position:absolute;inset:0;background:radial-gradient(#0a1560 28%,transparent 30%) 0 0/3px 3px;opacity:.55;transition:opacity .3s var(--paso)}
+.instax:hover img,.instax:focus-within img{filter:none;mix-blend-mode:normal}
+.instax:hover .f::after,.instax:focus-within .f::after{opacity:0}
+.instax figcaption{font:500 11px/1.3 var(--mono);color:#2a2a3a;padding:7px 2px 9px}
+.instax.vacia .f{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#12228f 0 6px,#0f1c7a 6px 12px);font:700 9px var(--pixel);color:var(--suave);letter-spacing:.06em}
+.instax.vacia .f::after{display:none}
+/* collage: dos o tres instantáneas montadas una encima de otra; al pulsarlo, explotan (#explota) */
+#panel{container-type:inline-size;overflow-x:hidden}
+.collage{position:relative;margin:8px 0 2px;cursor:zoom-in;outline-offset:6px}
+.collage .instax{position:absolute;margin:0;padding:6px 6px 22px;width:52cqw;transition:transform .16s steps(3,end)}
+.collage .instax figcaption{display:none}
+.collage[data-n="1"]{height:calc(57cqw + 44px)}
+.collage[data-n="1"] .instax{width:76cqw;left:12cqw;top:4px;transform:rotate(-2deg)}
+.collage[data-n="2"]{height:calc(45cqw + 62px)}
+.collage[data-n="2"] .instax{width:60cqw}
+.collage[data-n="2"] .instax:nth-child(1){left:0;top:6px;transform:rotate(-4deg)}
+.collage[data-n="2"] .instax:nth-child(2){left:36cqw;top:26px;transform:rotate(4deg)}
+.collage[data-n="3"]{height:calc(39cqw + 68px)}
+.collage[data-n="3"] .instax:nth-child(1){left:0;top:12px;transform:rotate(-6deg)}
+.collage[data-n="3"] .instax:nth-child(2){left:23cqw;top:0;transform:rotate(2.5deg);z-index:2}
+.collage[data-n="3"] .instax:nth-child(3){left:45cqw;top:28px;transform:rotate(6deg);z-index:1}
+/* al pasar por encima se abren un poco, como si quisieran salir */
+.collage:hover .instax:first-child,.collage:focus-visible .instax:first-child{transform:translate(-6px,-3px) rotate(-9deg)}
+.collage[data-n="3"]:hover .instax:nth-child(2),.collage[data-n="3"]:focus-visible .instax:nth-child(2){transform:translateY(-6px) rotate(1deg)}
+.collage:hover .instax:last-child:not(:first-child),.collage:focus-visible .instax:last-child:not(:first-child){transform:translate(6px,-2px) rotate(9deg)}
+.pista{display:block;font:700 9px var(--pixel);letter-spacing:.06em;color:var(--suave);margin:0 0 12px;text-align:right}
+#explota{position:fixed;inset:0;z-index:12;display:none;cursor:zoom-out}
+#explota.on{display:block}
+#explota .velo{position:absolute;inset:0;background:rgba(3,5,28,.88);opacity:0;transition:opacity .24s steps(4,end)}
+#explota.abierta .velo{opacity:1}
+#explota .instax{position:fixed;margin:0;padding:8px 8px 0;transform-origin:50% 50%;box-shadow:8px 8px 0 #000;will-change:transform;
+  transition:transform .5s cubic-bezier(.2,1.45,.45,1),opacity .3s steps(4,end)}
+#explota .instax img{filter:none;mix-blend-mode:normal}
+#explota .instax .f::after{opacity:0}
+#explota .instax figcaption{font-size:13px;padding:9px 4px 12px;opacity:0;transition:opacity .2s steps(2,end)}
+#explota.abierta .instax figcaption{opacity:1;transition-delay:.4s}
+#explota .chispa{position:fixed;width:6px;height:6px;pointer-events:none;transition:transform .6s cubic-bezier(.1,.8,.3,1),opacity .6s steps(6,end)}
+#explota .cierra{position:fixed;top:14px;right:var(--hueco);z-index:2}
+/* vitrina: tabla de récords */
+.records h3{font:700 1.05rem var(--pixel)!important;color:var(--oro);text-align:center;letter-spacing:.08em!important;margin:.2em 0!important}
+.records .lema{text-align:center;font:400 10px var(--pixel);color:var(--suave);margin:0 0 14px}
+.fila{display:grid;grid-template-columns:3ch 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed #1c2a86;font:500 .8rem/1.35 var(--mono)}
+.fila .n{color:var(--oro);font-weight:700}
+.fila .i{color:var(--cian);font:700 9px var(--pixel);letter-spacing:.05em;white-space:nowrap}
+.fila.falta{color:var(--tenue)}
+.fila.falta .n,.fila.falta .i{color:var(--tenue)}
+
+/* ---------- bitácora: la misma información en HTML plano ---------- */
+#bitacora{position:fixed;inset:0;z-index:20;background:var(--noche);overflow:auto;display:none}
+#bitacora.abierta{display:block}
+.hoja{max-width:980px;margin:0 auto;padding:28px var(--hueco) 60px}
+.hoja header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--linea-2);padding-bottom:20px}
+.hoja h1{font:700 clamp(2rem,5vw,3.2rem)/1 var(--titular);letter-spacing:-.04em;margin:.2em 0 .25em}
+.hoja .entrada{color:#d5dcff;max-width:60ch;margin:0}
+.hoja .entrada strong{color:var(--oro);font-weight:600}
+.hoja .contacto{display:flex;gap:8px;flex-wrap:wrap}
+.hoja h2{display:flex;align-items:baseline;gap:12px;font:700 1.5rem/1.1 var(--titular);letter-spacing:-.03em;margin:44px 0 14px}
+.hoja h2 span{font:700 12px var(--pixel);color:var(--noche);background:var(--cian);padding:4px 7px;letter-spacing:0}
+.ahora{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.ahora div,.caja{border:2px solid var(--linea);background:var(--noche-2);box-shadow:var(--sombra);padding:12px 14px}
+.ahora b{font:700 10px var(--pixel);color:var(--verde);letter-spacing:.06em;display:block;margin-bottom:6px}
+.ahora small,.hoja small{font:500 11px var(--mono);color:var(--tenue)}
+.tira{display:flex;gap:3px;margin-top:8px}.tira u{width:9px;height:9px;background:var(--linea);text-decoration:none}
+.lista{margin:0;padding:0;list-style:none}
+.lista li{padding:9px 0 9px 20px;position:relative;border-bottom:1px dashed var(--linea)}
+.lista li::before{content:"";position:absolute;left:0;top:1.1em;width:8px;height:8px;background:var(--cian)}
+.lista li.oro::before{background:var(--oro)}
+.records.grande{border:3px solid var(--linea-2);box-shadow:6px 6px 0 #000;background:#03051c;padding:20px clamp(12px,3vw,30px)}
+.records.grande .fila{font-size:.92rem}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.rejilla .caja h3{font:700 1.15rem var(--titular);letter-spacing:-.02em;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.rejilla .caja h3 u{width:10px;height:10px;flex:0 0 auto}
+.rejilla .lista li{font-size:.88rem;padding:6px 0 6px 16px;border:0;color:#d5dcff}
+.rejilla .lista li::before{width:6px;height:6px;top:.9em;background:var(--tenue)}
+.dos{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.gustos{display:flex;flex-wrap:wrap;gap:8px}
+.gustos span{font:700 10px var(--pixel);padding:6px 9px;border:2px solid var(--linea-2);letter-spacing:.04em}
+.pendiente{font:700 10px var(--pixel);color:#1a1400;background:var(--oro);padding:3px 6px;letter-spacing:.04em}
+
+/* ---------- móvil ---------- */
+@media (max-width:760px){
+  :root{--barra:50px;--hueco:10px}
+  .marca .nom,.marcador .uno,#barra nav .ext,#ayuda .tec,#rumbo small{display:none}
+  .marcador{gap:6px}.chip{padding:8px 7px;font-size:10px}
+  #panel{left:var(--hueco);right:var(--hueco);top:auto;bottom:var(--hueco);width:auto;max-height:46vh;transform:translateY(calc(100% + 40px))}
+  #rincon{bottom:auto;top:calc(var(--barra) + 6px)}
+  #mini{width:120px;height:67px}
+  #ayuda{bottom:calc(var(--hueco) + 44px)}
+  .dos{grid-template-columns:1fr}
+  .instax{width:60%}
+}
+@media (min-width:761px){#ayuda .tac{display:none}
+  #juego:has(#panel.abierto) #avisos{left:calc(50% - 190px)}}   /* los avisos tampoco pisan el panel */
+@media (prefers-reduced-motion:reduce){.parpadea,.aviso,#nT.sube,#nI.sube{animation:none}*{transition:none!important}}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}#juego{display:none}
+  #bitacora{position:static;display:block;background:#fff}.hoja{padding:0;font-size:10.5px}
+  .hoja *{color:#000!important;background:none!important;box-shadow:none!important;border-color:#999!important}
+  .hoja .no-imp{display:none}.hoja h2{margin:14px 0 6px;font-size:14px}.rejilla{grid-template-columns:repeat(3,1fr);gap:6px}
+}
+</style>
+</head>
+<body>
+
+<div id="juego">
+  <canvas class="m" id="gl"></canvas>
+  <canvas class="m" id="sp"></canvas>
+  <div id="etiquetas"></div>
+  <div id="barrido"></div>
+
+  <header id="barra">
+    <a class="marca" href="#" aria-label="Álvaro Casado, home"><span class="sello">AC</span><span class="nom">Álvaro Casado</span></a>
+    <div class="marcador" aria-live="polite">
+      <span class="chip uno">1UP <b>ÁLVARO</b></span>
+      <button class="chip" id="bTrofeos" title="Open the trophy case (T)"><span class="l">TROPHIES</span> <b id="nT">00/06</b></button>
+      <span class="chip"><span class="l">ISLANDS</span> <b id="nI">00/06</b></span>
+    </div>
+    <nav>
+      <button class="chip" id="bBit" title="Logbook (B)"><span class="l">LOGBOOK</span></button>
+      <button class="chip ext" id="bIdioma" title="English / Español"><b>EN</b> · ES</button>
+      <a class="chip ext" href="https://x.com/alvarocasadog" target="_blank" rel="noopener">X</a>
+      <a class="chip ext" href="https://github.com/cgalvaro" target="_blank" rel="noopener">GH</a>
+      <a class="chip ext" href="https://www.linkedin.com/in/alvaro-casado-guzman/" target="_blank" rel="noopener">IN</a>
+      <button class="chip ext" id="bSon" title="Sound (off by default)">♪ OFF</button>
+      <button class="chip ext" id="bPc" title="Full screen">[ ]</button>
+    </nav>
+  </header>
+
+  <section id="inicio">
+    <h1 class="l">Hi, I’m Álvaro. This is my archipelago.</h1>
+    <p class="l">An industrial engineer who ended up between consulting, startups and vibe coding. Each island is something I do or something I’m proud of.</p>
+    <p class="rumbo l">HEADING: START A COMPANY</p>
+    <div class="botones">
+      <button class="btn a" id="bZarpar"><span class="parpadea l">▶ PRESS TO SET SAIL</span></button>
+      <button class="btn b" id="bLeer"><span class="l">READ THE LOGBOOK</span></button>
+    </div>
+  </section>
+  <div id="pie"><span class="l">MADRID · 2003 — TODAY</span><span class="l">UPDATED NOV 2026</span></div>
+
+  <div id="avisos" aria-live="polite"></div>
+  <div class="chip solo-mar" id="ayuda"><span class="tec l"><kbd>← ↑ ↓ →</kbd> SAIL · <kbd>E</kbd> GO TO ISLAND · <kbd>B</kbd> LOGBOOK</span><span class="tac l">TAP THE SEA TO SAIL</span></div>
+  <div class="solo-mar" id="rincon">
+    <div class="chip" id="rumbo" title="The compass always points to what comes next"><svg id="aguja" viewBox="0 0 13 13" shape-rendering="crispEdges"><path fill="#ffd23f" d="M6 0h1v2h1v2h1v2h1v2H8v5H5V8H3V6h1V4h1V2h1z"/></svg><small class="l">MY STARTUP</small></div>
+    <canvas id="mini" width="120" height="67" title="Minimap: click an island to travel"></canvas>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+  <div id="explota"></div>
+  <div id="fundido"></div>
+</div>
+
+<main id="bitacora" aria-label="Logbook"></main>
+
+<script>
+"use strict";
+/* ============================== CONTENIDO ==============================
+   En el sitio real sale de contenido.json. Aquí va en línea, solo en español.
+   Hito: [texto, pie, n.º de trofeo o 0].                                  */
+const TROFEOS=[
+ ['Full-time offer from BCG after the 2026 internship','trabajo'],
+ ['baby vc: from fellow to Community Lead in six months; a 100+ person event','babyvc'],
+ ['First marathon · Madrid, 2026','libre'],
+ ['A year at Boston University','estudios'],
+ ['Excellence Scholarship from the Madrid region, twice','estudios'],
+ ['Daro · my own personal assistant, 1,400+ tests','proyectos'],
+];
+const V='#63cf72',V2='#48b45f',VS='#2f8a4a';
+// La página va en inglés. Las cuatro primeras islas van en orden cronológico, de oeste a este, y las une la ruta;
+// la última es lo que viene. Las otras dos no tienen fecha y quedan al sur. Cada isla lleva dos o tres fotos.
+const ISLAS=[
+ {id:'estudios',n:'Studies',nombre:'Studies',fase:'2021 — 2027',año:'2021',sub:'ICAI in Madrid and a year in Boston.',x:300,y:320,b:[[0,0,34,20],[17,-8,18,12],[-14,9,16,10],[27,7,14,10]],g:[V,V2],s:VS,a:'#c8553d',
+  fotos:[['fotos/recurso/boston_university.jpg','Boston University'],
+         ['fotos/tfg/02_microscopio_poros.jpeg','Scaffold pores under the microscope · thesis, 2025','width:249%;height:auto;max-width:none;margin:-20% 0 0 -7.6%'],   // recorte: el original es una captura con la interfaz del microscopio
+         ['fotos/mias/icai.webp','ICAI, Madrid']],
+  h:[['ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.','2021 — 2027',0],['A full year at Boston University, with three consulting and finance clubs.','2024 — 2025',4],['Excellence Scholarship from the Madrid regional government, two years running.','2024 and 2025',5],['Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.','Thesis · Jun 2025',0]]},
+ {id:'trabajo',n:'Work',nombre:'Work',fase:'2025 — TODAY',año:'2025',sub:'Two consulting towers and a startup office.',x:660,y:230,b:[[0,0,24,15],[11,5,12,9],[-13,6,12,8]],g:[V,V2],s:VS,a:'#1f9d6b',
+  fotos:[['fotos/mias/accenture_submarino.webp','The S-81 submarine · Accenture'],['fotos/mias/bcg_oficina.png','BCG, Madrid']],
+  h:[['Accenture: digital transformation in shipbuilding.','Summer 2025',0],['BCG · Visiting Associate in Private Equity: designed a 100K+ product web scraper end to end and helped with the pricing strategy.','Summer 2026',1],["Laborai · Founder's Associate at a startup that simplifies paperwork with AI.",'Since Sep 2026',0]]},
+ {id:'babyvc',n:'Baby VC',nombre:'Baby VC',fase:'MAR 2026 — TODAY',año:'2026',sub:'A square with a stage and a half-built rocket.',x:960,y:345,b:[[0,0,22,14],[10,-6,12,8]],g:[V,V2],s:VS,a:'#ff3fa4',
+  fotos:[['fotos/babyvc/babyvc_evento_1.jpg','Founders Day · 21 Nov 2026'],['fotos/babyvc/babyvc_bootcamp_1.jpg','A bootcamp session'],['fotos/babyvc/babyvc_evento_2.jpg','Opening Founders Day']],
+  h:[['Fellow: a 10-week venture capital bootcamp.','Mar 2026',0],['Community Lead in Madrid: running the next bootcamp with funds such as Kfund, Adara and Enzo Ventures.','Since Aug 2026',2],['Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.','21 Nov 2026',2]]},
+ {id:'startup',n:'My startup',nombre:'Next',fase:'WHAT COMES NEXT',año:'NEXT',sub:'',x:1250,y:245,b:[[0,0,19,13]],g:['#8fa8ff','#7f93e6'],s:'#5a7df2',a:'#eef2ff',futuro:1,
+  h:[['The Exponential Fellowship ;)','Next',0],['Stanford MBA','Next',0],['I want to start a company.','Next',0]]},
+ {id:'proyectos',n:'Projects',nombre:'Projects',fase:'WHAT I BUILD',sub:'Every boat is a project. The big slipway is empty: “MINE GOES HERE”.',x:400,y:630,b:[[0,0,24,13],[-12,-5,12,8]],g:['#d8b987','#c4a06c'],s:'#8f6d3f',a:'#2ec4b6',
+  fotos:[['fotos/proyectos/black_swan.png','Black Swan'],['fotos/proyectos/finales_icai.png','Finales ICAI']],
+  h:[['Daro: my own personal assistant, running on a mini PC at home on free models, with 1,400+ tests.','Flagship',6],['Finales ICAI: a study site for the master’s finals. Public and in use.','Live',0,'https://cgalvaro.github.io/Finales_ICAI/'],['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Public · playable',0,'https://cgalvaro.github.io/black-swan/']]},
+ {id:'libre',n:'Fun',nombre:'Fun',fase:'OFF THE CLOCK',sub:'A running track, a gym and a lighthouse with a library inside.',x:820,y:635,b:[[0,0,30,15],[25,-6,12,10]],g:['#f3dc93','#e6c873'],s:'#c9a650',a:'#ffb703',
+  fotos:[['fotos/recurso/deporte_maraton_madrid.jpg','Madrid Marathon'],['fotos/mias/libros.png','Read lately, and reading now']],
+  h:[['First marathon: Madrid.','2026',3],['Gym: 92 kg bench press, on the way to 100.','Bar at 92 %',0],['Reading: mostly historical fiction (Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot). Right now, Nexus and No One Works Here.','Library',0]]},
+];
+const ISLOTES=[];   // sin islotes de viajes: la página enseña lo que ha hecho, no dónde ha estado
+const NIEBLA=[];                                   // ya no hay siluetas: lo que viene es una isla de verdad, entre la niebla
+const RUTA=['estudios','trabajo','babyvc','startup'];   // el orden cronológico, pintado como una derrota punteada
+
+/* ============================== IDIOMA ==============================
+   La página se escribe en inglés. El español es un diccionario: clave = texto en inglés. Lo que no está aquí
+   (nombres propios, fechas iguales) se queda como está.                                                      */
+const ES={
+ 'TROPHIES':'TROFEOS','ISLANDS':'ISLAS','LOGBOOK':'BITÁCORA','MY STARTUP':'MI STARTUP',
+ 'Hi, I’m Álvaro. This is my archipelago.':'Hola, soy Álvaro. Esto es mi archipiélago.',
+ 'An industrial engineer who ended up between consulting, startups and vibe coding. Each island is something I do or something I’m proud of.':'Ingeniero industrial que acabó entre consultoría, startups y vibe coding. Cada isla es algo que hago o de lo que estoy orgulloso.',
+ 'HEADING: START A COMPANY':'RUMBO: FUNDAR UNA STARTUP','▶ PRESS TO SET SAIL':'▶ PULSA PARA ZARPAR','READ THE LOGBOOK':'LEER LA BITÁCORA',
+ 'MADRID · 2003 — TODAY':'MADRID · 2003 — HOY','UPDATED NOV 2026':'ACTUALIZADO NOV 2026',
+ '<kbd>← ↑ ↓ →</kbd> SAIL · <kbd>E</kbd> GO TO ISLAND · <kbd>B</kbd> LOGBOOK':'<kbd>← ↑ ↓ →</kbd> NAVEGAR · <kbd>E</kbd> IR A LA ISLA · <kbd>B</kbd> BITÁCORA',
+ 'TAP THE SEA TO SAIL':'TOCA EL MAR PARA NAVEGAR',
+ // islas
+ 'Studies':'Estudios','ICAI in Madrid and a year in Boston.':'ICAI en Madrid y un año en Boston.',
+ 'Scaffold pores under the microscope · thesis, 2025':'Los poros del scaffold, al microscopio · TFG, 2025',
+ 'ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.':'ICAI, Madrid: Ingeniería Industrial y ADE a la vez, y después el Máster en Ingeniería Industrial.',
+ 'A full year at Boston University, with three consulting and finance clubs.':'Año completo en Boston University, con tres clubes de consultoría y finanzas.',
+ 'Excellence Scholarship from the Madrid regional government, two years running.':'Beca de Excelencia de la Comunidad de Madrid, dos años seguidos.','2024 and 2025':'2024 y 2025',
+ 'Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.':'Investigación: scaffolds porosos impresos en 3D para regenerar hueso, ensayados hasta un millón de ciclos.','Thesis · Jun 2025':'TFG · jun 2025',
+ 'Work':'Trabajo','2025 — TODAY':'2025 — HOY','Two consulting towers and a startup office.':'Dos torres de consultoría y la oficina de una startup.',
+ 'The S-81 submarine · Accenture':'El submarino S-81 · Accenture','A shared office':'Una oficina compartida',
+ 'Accenture: digital transformation in shipbuilding.':'Accenture: transformación digital en el sector naval.','Summer 2025':'Verano de 2025',
+ 'BCG · Visiting Associate in Private Equity: designed a 100K+ product web scraper end to end and helped with the pricing strategy.':'BCG · Visiting Associate en Private Equity: diseñé de principio a fin un web scraper de más de 100.000 productos y ayudé con la estrategia de pricing.','Summer 2026':'Verano de 2026',
+ "Laborai · Founder's Associate at a startup that simplifies paperwork with AI.":"Laborai · Founder's Associate en una startup que simplifica trámites con IA.",'Since Sep 2026':'Desde sep 2026',
+ 'MAR 2026 — TODAY':'MAR 2026 — HOY','A square with a stage and a half-built rocket.':'Una plaza con escenario y un cohete a medias.',
+ 'Founders Day · 21 Nov 2026':'Founders Day · 21 nov 2026','A bootcamp session':'Una sesión del bootcamp','Opening Founders Day':'Abriendo el Founders Day',
+ 'Fellow: a 10-week venture capital bootcamp.':'Fellow: bootcamp de capital riesgo de 10 semanas.',
+ 'Community Lead in Madrid: running the next bootcamp with funds such as Kfund, Adara and Enzo Ventures.':'Community Lead en Madrid: organizo el bootcamp siguiente con fondos como Kfund, Adara y Enzo Ventures.','Since Aug 2026':'Desde ago 2026',
+ 'Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.':'Founders Day: más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.','21 Nov 2026':'21 nov 2026',
+ 'My startup':'Mi startup','WHAT COMES NEXT':'LO QUE VIENE','I want to start a company.':'Quiero fundar una startup.',
+ 'WHAT I BUILD':'LO QUE CONSTRUYO','Every boat is a project. The big slipway is empty: “MINE GOES HERE”.':'Cada barco es un proyecto. La grada grande está libre: «AQUÍ VA LA MÍA».',
+ 'Daro: my own personal assistant, running on a mini PC at home on free models, with 1,400+ tests.':'Daro: mi propio asistente personal, que corre en un mini PC en casa con modelos gratuitos y más de 1.400 tests.','Flagship':'Barco insignia',
+ 'Finales ICAI: a study site for the master’s finals. Public and in use.':'Finales ICAI: web de estudio para los finales del máster. Pública y en uso.','Live':'En directo',
+ 'Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.':'Black Swan: juego diario de palabras en el que gana la respuesta válida más rara. Siete preguntas al día, las mismas para todos.','Public · playable':'Público · se puede jugar',
+ 'OFF THE CLOCK':'FUERA DE HORAS','A running track, a gym and a lighthouse with a library inside.':'Una pista de atletismo, un gimnasio y un faro con biblioteca dentro.',
+ 'Madrid Marathon':'Maratón de Madrid','Read lately, and reading now':'Leídos hace poco, y los que leo ahora',
+ 'First marathon: Madrid.':'Primer maratón: Madrid.','Gym: 92 kg bench press, on the way to 100.':'Gimnasio: 92 kg en press de banca, camino de los 100.','Bar at 92 %':'Barra al 92 %',
+ 'Reading: mostly historical fiction (Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot). Right now, Nexus and No One Works Here.':'Lectura: sobre todo novela histórica (Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot). Ahora, Nexus y No One Works Here.','Library':'Biblioteca',
+ // trofeos
+ 'Full-time offer from BCG after the 2026 internship':'Oferta de incorporación en BCG tras las prácticas de 2026',
+ 'baby vc: from fellow to Community Lead in six months; a 100+ person event':'baby vc: de fellow a Community Lead en seis meses; evento de 100+',
+ 'First marathon · Madrid, 2026':'Primer maratón · Madrid, 2026','A year at Boston University':'Año en Boston University',
+ 'Excellence Scholarship from the Madrid region, twice':'Beca de Excelencia de la Comunidad de Madrid ×2','Daro · my own personal assistant, 1,400+ tests':'Daro · mi propio asistente personal, 1.400+ tests',
+ // interfaz
+ 'ISLAND':'ISLA','✓ VISITED':'✓ VISITADA','E · GO TO ISLAND':'E · IR A LA ISLA','Its trophies are in the trophy case':'Sus trofeos están en la vitrina','Visited':'Visitada',
+ 'PHOTOS · TAP TO OPEN':'FOTOS · TOCA PARA ABRIR','PHOTO · TAP TO OPEN':'FOTO · TOCA PARA ABRIR','CLOSE':'CERRAR','Open the photos':'Abrir las fotos',
+ 'Reach the shore and the island counts as visited':'Llega a la orilla y la isla queda visitada','OPEN ↗':'ABRIR ↗',
+ '★ TROPHIES ★':'★ TROFEOS ★','WHAT I’M PROUD OF':'DE QUÉ ESTOY ORGULLOSO','OF':'DE','★ TROPHY ':'★ TROFEO ','ISLAND VISITED · ':'ISLA VISITADA · ',
+ 'ALL TROPHIES · A SECRET ISLAND HAS APPEARED':'TODOS LOS TROFEOS · HA APARECIDO UNA ISLA SECRETA','Sound comes in phase 4: waves and a tune for each island':'El sonido llega en la fase 4: olas y una melodía por isla',
+ // bitácora
+ 'LOGBOOK · EVERYTHING ON ONE PAGE':'CUADERNO DE BITÁCORA · TODO EN UNA PÁGINA',
+ 'An industrial engineer who ended up between consulting, startups and vibe coding. <strong>I want to start a company</strong>; everything on this page is the preparation.':'Ingeniero industrial que acabó entre consultoría, startups y vibe coding. <strong>Quiero fundar una startup</strong>; todo lo de esta página es la preparación.',
+ '▶ BACK TO SEA':'▶ VOLVER AL MAR','● RIGHT NOW':'● AHORA MISMO','last change 3 h ago · sample':'último cambio hace 3 h · ejemplo','THIS WEEK':'ESTA SEMANA','14 changes in 2 repositories':'14 cambios en 2 repositorios',
+ 'UPDATED':'ACTUALIZADO','November 2026':'Noviembre de 2026','all content comes from one file':'el contenido sale de un solo fichero',
+ 'What I do':'Qué hago','What I’m proud of':'De qué estoy orgulloso','What I’m like':'Cómo soy','The archipelago, island by island':'El archipiélago, isla a isla',
+ 'Finishing the MSc in Industrial Engineering and a BBA at ICAI.':'Termino el Máster en Ingeniería Industrial y ADE en ICAI.',
+ 'Founder’s Associate at Laborai, a startup that simplifies paperwork with AI.':'Founder’s Associate en Laborai, una startup que simplifica trámites con IA.',
+ 'Community Lead at baby vc in Madrid.':'Community Lead de baby vc en Madrid.',
+ 'Building my own things: Daro, Finales ICAI, Black Swan and this archipelago.':'Construyo lo mío: Daro, Finales ICAI, Black Swan y este archipiélago.','Always':'Siempre',
+ 'I READ A LOT':'LEO MUCHO','Mostly historical fiction: Santiago Posteguillo’s Rome, Arturo Pérez-Reverte, Paloma Sánchez-Garnica, Marcos Chicot.':'Sobre todo novela histórica: la Roma de Santiago Posteguillo, Arturo Pérez-Reverte, Paloma Sánchez-Garnica, Marcos Chicot.',
+ 'Reading now, on technology and business: <em>Nexus</em> (Yuval Noah Harari) and <em>No One Works Here</em> (Paul Cheek).':'Ahora leo, sobre tecnología y empresa: <em>Nexus</em> (Yuval Noah Harari) y <em>No One Works Here</em> (Paul Cheek).',
+ 'MARATHON':'MARATÓN','GYM':'GIMNASIO','READING':'LECTURA','HOUSE MUSIC':'MÚSICA HOUSE','TV SERIES':'SERIES','BBQ PIZZA':'PIZZA BARBACOA',
+};
+let idioma='en';try{idioma=localStorage.getItem('idioma')==='es'?'es':'en'}catch(e){}
+const L=x=>idioma==='es'&&ES[x]||x;
+
+/* ============================== MUNDO ============================== */
+const MUNDO={w:1440,h:800}, EX=6.25, EY=4.17, EB=2.6, EA=2;   // tres pantallas y media de ancho: de punta a punta, unos 20 s
+for(const i of ISLAS){i.bl=i.b.map(b=>[i.x+b[0]*EB,i.y+b[1]*EB,b[2]*EB,b[3]*EB]);
+  i.rx=i.bl[0][2];i.ry=i.bl[0][3];i.muelle={x:i.x,y:i.y+i.ry+24};i.alto={estudios:28,trabajo:22,libre:30}[i.id]||10;
+  i.tr=[...new Set(i.h.map(h=>h[2]).filter(Boolean))]}
+for(const i of ISLOTES){i.x=Math.round(i.mx*EX);i.y=Math.round(i.my*EY);i.bl=[[i.x,i.y,16,10]]}
+const FUTURO=ISLAS.find(i=>i.futuro);
+const TRAMOS=RUTA.map(id=>ISLAS.find(i=>i.id===id)).map((o,k,l)=>[o,l[k+1]]).slice(0,-1);
+const BLOBS=[],COL=[];
+const rgb=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+for(const i of ISLAS)for(const b of i.bl){BLOBS.push(b);COL.push([i.g[0],i.g[1],i.s])}
+for(const i of ISLOTES){BLOBS.push(i.bl[0]);COL.push([V,V2,VS])}
+function campo(x,y){let f=-9;for(const b of BLOBS){const dx=(x-b[0])/b[2],dy=(y-b[1])/b[3],v=1-dx*dx-dy*dy;if(v>f)f=v}return f}
+const VISITA=-.75;                             // así de cerca de la orilla, la isla cuenta como visitada
+const COSTA=-.3;                               // el barco no pasa de aquí: el ruido de la orilla nunca lo alcanza
+function normal(x,y){const gx=campo(x+2,y)-campo(x-2,y),gy=campo(x,y+2)-campo(x,y-2),m=Math.hypot(gx,gy)||1;return{x:gx/m,y:gy/m}}  // apunta a tierra
+
+/* ============================== MAR (WebGL) ==============================
+   Un solo sombreador pinta cielo, mar y tierra. El mismo plano sirve para la
+   vista de horizonte y para la cenital: la entrada es un giro de cámara real. */
+const FRAG=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+#define NB ${BLOBS.length}
+uniform vec2 uRes,uCam,uAnc,uBarco;
+uniform float uT,uTilt,uH,uG,uRot,uRayas;
+uniform vec4 uBlob[NB];uniform vec3 uG1[NB],uG2[NB],uSh[NB];
+uniform vec4 uNiebla[4];
+float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}
+float bayer(vec2 a){return b2(.5*a)*.25+b2(a)+.03;}
+vec3 hx(float r,float g,float b){return vec3(r,g,b)/255.;}
+vec3 rampa(float i){
+  if(i<.5)return hx(10.,21.,96.);if(i<1.5)return hx(18.,34.,143.);if(i<2.5)return hx(27.,51.,184.);
+  if(i<3.5)return hx(47.,80.,220.);if(i<4.5)return hx(90.,125.,242.);return hx(166.,188.,255.);}
+vec3 tramar(float v,float b){float f=clamp(v,0.,1.)*5.;float i=floor(f);return rampa(i+step(b,f-i));}
+float forma(vec2 p){float f=-9.;for(int i=0;i<NB;i++){vec2 d=(p-uBlob[i].xy)/uBlob[i].zw;f=max(f,1.-dot(d,d));}return f+(ruido(p/15.)-.5)*.42;}
+void main(){
+  vec2 s=vec2(gl_FragCoord.x-.5,uRes.y-gl_FragCoord.y-.5);
+  vec2 p,dc;float sc=1.;
+  float t8=floor(uT*8.)/8.;
+  if(uTilt>.5){
+    float dy=s.y-uH;
+    if(dy<=0.){                                        // cielo
+      vec2 e=vec2(s.x,-dy);
+      float v=.62*pow(clamp(1.-e.y/max(uH,1.),0.,1.),2.4)+(ruido(vec2(s.x/70.,e.y/16.))-.5)*.12+.03;
+      vec3 c=tramar(v,bayer(s));
+      float st=hash(floor(e));if(st>.9975&&e.y>18.)c=(fract(st*91.+t8*.6)>.25)?hx(223.,231.,255.):hx(255.,210.,63.);
+      gl_FragColor=vec4(c,1.);return;}
+    sc=min((uAnc.y-uH)/dy,60.);
+    vec2 l=vec2((s.x-uAnc.x)*sc,-uG*(uAnc.y-uH)*(sc-1.));
+    float c=cos(uRot),n=sin(uRot);
+    p=uCam+vec2(l.x*c-l.y*n,l.x*n+l.y*c);dc=s;
+  }else{p=uCam+s-uAnc;dc=p;}
+  float by=bayer(dc);
+  vec3 g1=vec3(0.),g2=vec3(0.),sh=vec3(0.);float f=-9.;
+  for(int i=0;i<NB;i++){vec2 d=(p-uBlob[i].xy)/uBlob[i].zw;float v=1.-dot(d,d);if(v>f){f=v;g1=uG1[i];g2=uG2[i];sh=uSh[i];}}
+  float n15=ruido(p/15.);f+=(n15-.5)*.42;
+  vec3 col;
+  if(f<0.){                                            // mar
+    float n1=ruido(p/95.+vec2(t8*.07,t8*.03));
+    float n2=ruido(p/21.+vec2(-t8*.45,t8*.2));
+    float v=.12+.36*n1+.1*n2+clamp((f+1.5)/1.5,0.,1.)*.5;
+    float fila=floor(p.y);
+    if(uRayas>0.&&mod(fila,6.)<1.&&hash(vec2(floor((p.x+floor(uT*3.)*mod(fila,3.))/4.),fila))>.8&&hash(p)<uRayas)v+=.17;
+    if(ruido(p/6.+vec2(t8*.5,-t8*.3))>.8)v+=.12;       // brillos
+    float fo=f+.06*sin(t8*2.4+n2*11.);
+    if(fo>-.14)v=1.;                                   // espuma de orilla
+    else if(fo>-.44&&fo<-.37&&ruido(p/4.+t8)>.5)v+=.22;// segunda línea de espuma
+    v=mix(v,.8,smoothstep(3.5,11.,sc));                // bruma del horizonte
+    col=tramar(v,by);
+  }else if(sc>4.2){col=hx(6.,10.,54.);                 // lejos, solo silueta
+  }else if(f<.2){col=forma(p+vec2(0.,2.))<0.?hx(217.,187.,114.):hx(246.,228.,174.);
+  }else{col=forma(p+vec2(0.,3.))<.2?sh:((ruido(p/3.)*1.6-.3>by)?g2:g1);}
+  if(f<0.)for(int i=0;i<4;i++){vec2 d=(p-uNiebla[i].xy)/uNiebla[i].zw;   // islas que aún no existen
+    if(1.-dot(d,d)+(ruido(p/12.)-.5)*.3>0.)col=mod(floor(dc.x)+floor(dc.y),2.)<1.?hx(127.,147.,230.):hx(90.,125.,242.);}
+  vec2 fd=(p-vec2(1250.,245.))/vec2(125.,98.);        // banco de niebla: se deshace al entrar
+  float dn=clamp(1.25-length(fd),0.,1.)*1.7*(.5+.75*ruido(p/38.+vec2(t8*.09,0.)));
+  dn*=smoothstep(28.,130.,distance(p,uBarco));
+  if(dn>by+.04)col=dn>.9?hx(238.,242.,255.):hx(195.,208.,255.);
+  gl_FragColor=vec4(col,1.);
+}`;
+const cvG=document.getElementById('gl'),cvS=document.getElementById('sp'),ctx=cvS.getContext('2d');
+const gl=cvG.getContext('webgl',{antialias:false,alpha:false});
+let U={};
+(function(){
+  if(!gl){document.getElementById('inicio').insertAdjacentHTML('beforeend','<p>This prototype needs WebGL.</p>');return}
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(pr));
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  for(const n of['uRes','uCam','uAnc','uBarco','uT','uTilt','uH','uG','uRot','uRayas','uBlob','uG1','uG2','uSh','uNiebla'])U[n]=gl.getUniformLocation(pr,n);
+  gl.uniform4fv(U.uBlob,new Float32Array(BLOBS.flat()));
+  gl.uniform3fv(U.uG1,new Float32Array(COL.flatMap(c=>rgb(c[0]))));
+  gl.uniform3fv(U.uG2,new Float32Array(COL.flatMap(c=>rgb(c[1]))));
+  gl.uniform3fv(U.uSh,new Float32Array(COL.flatMap(c=>rgb(c[2]))));
+  gl.uniform4fv(U.uNiebla,new Float32Array(Array.from({length:4},(_,k)=>NIEBLA[k]?[NIEBLA[k].x,NIEBLA[k].y,NIEBLA[k].rx,NIEBLA[k].ry]:[-9999,-9999,1,1]).flat()));
+})();
+
+/* ============================== ESTADO ============================== */
+const QUIETO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const juego=document.getElementById('juego');
+let S=3,W=480,H=270,movil=false;
+let estado='inicio',tGiro=0,aparece=0,rayas=0,reloj=0;
+const barco={x:105,y:425,vx:0,vy:0,a:0,escora:0};
+const cam={x:barco.x,y:barco.y,ax:0,ay:0};
+let destino=null,cerca=null,panel=null,descartada=null;
+const tecla={},estela=[],visitadas=new Set(),ganados=new Set();
+const gaviotas=[[140,180],[470,470],[810,330],[1240,560],[640,470],[80,600]].map(([x,y],k)=>({x,y,ox:x,oy:y,f:k*1.7}));
+const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+const azar=(x,y)=>{let n=Math.imul(x|0,374761393)+Math.imul(y|0,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
+
+function medir(){
+  const vw=innerWidth,vh=innerHeight;movil=vw<=760;
+  S=Math.max(2,Math.floor(Math.min(vw/400,vh/225)));W=Math.ceil(vw/S);H=Math.ceil(vh/S);
+  for(const c of[cvG,cvS]){c.width=W;c.height=H;c.style.width=W*S+'px';c.style.height=H*S+'px'}
+  if(gl){gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H)}
+  ctx.imageSmoothingEnabled=false;
+  if(estado!=='mar'){cam.ax=W/2;cam.ay=H/2}
+}
+addEventListener('resize',medir);
+
+/* ============================== BARCO Y CÁMARA ==============================
+   Estas constantes son la «sensación» y pasan tal cual al juego real.        */
+const B={empuje:150,roceProa:1.5,roceBanda:5,giro:2.9,adelanto:.55,seguir:3.2};
+function mover(dt){
+  let dx=(tecla.d?1:0)-(tecla.i?1:0),dy=(tecla.b?1:0)-(tecla.a?1:0),quiero=null,gas=0;
+  if(dx||dy){quiero=Math.atan2(dy,dx);gas=1;destino=null;}
+  else if(destino){const ex=destino.x-barco.x,ey=destino.y-barco.y,d=Math.hypot(ex,ey);
+    if(d<7)destino=null;else{quiero=Math.atan2(ey,ex);gas=Math.min(1,d/60+.2);
+      if(barco.roce>0){const n=normal(barco.x,barco.y);                    // hay una isla en medio: la rodea siguiendo la orilla
+        if((ex*n.x+ey*n.y)/d>.05){if(!barco.lado)barco.lado=(-n.y*ex+n.x*ey)>=0?1:-1;quiero=Math.atan2(n.x*barco.lado,-n.y*barco.lado);gas=1}else barco.lado=0}
+      else barco.lado=0}}
+  barco.roce=Math.max(0,(barco.roce||0)-dt);
+  const vel=Math.hypot(barco.vx,barco.vy);
+  if(quiero!==null){
+    const da=((quiero-barco.a+Math.PI*3)%(Math.PI*2))-Math.PI;
+    barco.a+=Math.sign(da)*Math.min(Math.abs(da),B.giro*(vel<25?1.8:1)*dt);   // parado vira más rápido: salir de una isla no cuesta
+    barco.escora+=(lim(da,-1,1)*Math.min(1,vel/40)-barco.escora)*Math.min(1,dt*5);
+    const ac=B.empuje*gas*(.35+.65*Math.max(0,Math.cos(da)));
+    barco.vx+=Math.cos(barco.a)*ac*dt;barco.vy+=Math.sin(barco.a)*ac*dt;
+    if(estado==='mar')document.getElementById('ayuda').classList.add('visto');
+  }else barco.escora-=barco.escora*Math.min(1,dt*4);
+  const fx=Math.cos(barco.a),fy=Math.sin(barco.a);          // la quilla: avanza fácil, derrapa poco
+  let vp=barco.vx*fx+barco.vy*fy,vb=-barco.vx*fy+barco.vy*fx;
+  vp*=Math.exp(-B.roceProa*dt);vb*=Math.exp(-B.roceBanda*dt);
+  barco.vx=fx*vp-fy*vb;barco.vy=fy*vp+fx*vb;
+  let nx=barco.x+barco.vx*dt,ny=barco.y+barco.vy*dt;
+  if(campo(nx,ny)>COSTA){                                   // costa: ni choca ni se queda pillado; resbala a lo largo de la orilla
+    const n=normal(nx,ny),vn=barco.vx*n.x+barco.vy*n.y;
+    if(vn>0){barco.vx-=n.x*vn;barco.vy-=n.y*vn}
+    barco.roce=.3;
+    nx=barco.x+barco.vx*dt;ny=barco.y+barco.vy*dt;
+    for(let k=0;k<6&&campo(nx,ny)>COSTA;k++){nx-=n.x*.4;ny-=n.y*.4}   // un pelo hacia fuera para que siempre pueda seguir la orilla
+    if(campo(nx,ny)>COSTA){nx=barco.x;ny=barco.y}
+    if(destino&&campo(destino.x,destino.y)>COSTA)destino=null;   // iba a la isla y ya ha llegado
+  }
+  barco.x=lim(nx,12,MUNDO.w-12);barco.y=lim(ny,12,MUNDO.h-12);
+  if(cerca&&!visitadas.has(cerca.id)&&campo(barco.x,barco.y)>VISITA)atracar();   // llegar a la orilla ya es visitar la isla
+  if(vel>14&&estela.length<160&&azar(reloj*997,estela.length)>.35)for(const l of[-1,1])
+    estela.push({x:barco.x-fx*6-fy*l*2,y:barco.y-fy*6+fx*l*2,vx:-fy*l*5,vy:fx*l*5,t:0});
+  for(let k=estela.length;k--;){const e=estela[k];e.t+=dt;e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.t>1.7)estela.splice(k,1)}
+}
+function seguir(dt){
+  const la=QUIETO?0:B.adelanto;
+  let tx=barco.x+lim(barco.vx*la,-46,46),ty=barco.y+lim(barco.vy*la,-30,30);
+  if(cerca){tx+=(cerca.x-tx)*.3;ty+=(cerca.y-ty)*.3}        // al llegar, la cámara se arrima a la isla
+  const k=1-Math.exp(-dt*B.seguir);
+  cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;
+  const abierto=!!panel;                                     // el panel nunca tapa el barco: se corre el ancla
+  const ax=W/2-(abierto&&!movil?180/S:0),ay=H/2-(abierto&&movil?H*.2:0);
+  cam.ax+=(ax-cam.ax)*k;cam.ay+=(ay-cam.ay)*k;
+  if(W<MUNDO.w)cam.x=lim(cam.x,cam.ax,MUNDO.w-(W-cam.ax));
+  if(H<MUNDO.h)cam.y=lim(cam.y,Math.min(cam.ay,H/2),MUNDO.h-H/2);
+}
+function girando(e){                                         // parámetros de la bajada de cámara
+  const q0=(movil?.16:.2)*H,yc=mix((movil?.86:.8)*H,H/2,e),cx=mix((movil?.5:.66)*W,W/2,e);
+  return{ax:cx,ay:yc,h:yc-q0/Math.pow(1-e,2.5),g:mix(3.2,1,e),rot:Math.PI/2*(1-e)};
+}
+const suave=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ============================== DIBUJO DE SPRITES (relleno) ============================== */
+let ox=0,oy=0;
+const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+const P={r(x,y,w,h,c){const X=Math.round(ox+x*EA),Y=Math.round(oy+y*EA);if(aparece<1&&azar(X,Y)>aparece)return;ctx.fillStyle=c;ctx.fillRect(X,Y,w*EA,h*EA)},
+  arbol(x,y,c='#1f7a3d'){P.r(x,y-4,3,3,c);P.r(x+1,y-5,1,1,c);P.r(x+1,y-1,1,2,'#5b3b1c')},
+  casa(x,y,w,h,p,t){P.r(x,y,w,h,p);P.r(x-1,y-2,w+2,2,t);P.r(x+1,y+1,1,1,'#ffe9a6');if(w>4)P.r(x+w-2,y+1,1,1,'#ffe9a6')},
+  torre(x,y,w,h,c,l='#ffe9a6'){P.r(x,y,w,h,c);for(let j=1;j<h-1;j+=2)for(let i=1;i<w-1;i+=2)P.r(x+i,y+j,1,1,l)},
+  bandera(x,y,c){P.r(x,y-7,1,7,'#eef2ff');P.r(x+1+(Math.floor(reloj*4)&1?0:0),y-7,3,2,c)}};
+const ADORNO={
+ puerto(p,x,y){p.r(x-22,y+3,9,2,'#8a5a2b');p.r(x-22,y+5,1,2,'#5b3b1c');p.r(x-16,y+5,1,2,'#5b3b1c');
+  p.casa(x-9,y-2,5,4,'#f1dfb8','#e0a94a');p.casa(x-1,y+1,5,4,'#f1dfb8','#c9843a');p.casa(x+9,y+5,4,3,'#f1dfb8','#e0a94a');
+  p.r(x+4,y-9,3,6,'#f7f3e6');p.r(x+1,y-9,9,1,'#5b3b1c');p.r(x+5,y-13,1,9,'#5b3b1c');p.arbol(x-13,y+1);p.arbol(x+13,y-1)},
+ arcade(p,x,y){p.r(x-11,y-6,14,9,'#12123a');p.r(x-11,y-7,14,1,'#ff4fd8');p.r(x-10,y-4,12,1,'#3df2ff');p.r(x-9,y-1,2,3,'#ffd23f');p.r(x-5,y-1,2,3,'#3df2ff');p.r(x-1,y-1,2,3,'#ff4fd8');
+  p.r(x+6,y+1,4,6,'#1a1a4a');p.r(x+7,y+2,2,2,'#58e08a');p.r(x+7,y+5,2,1,'#ff5a5f');p.r(x-14,y+6,5,2,'#cfd6ff');p.r(x-13,y+4,3,2,'#ffd23f');p.bandera(x+12,y-2,'#ff4fd8')},
+ icai(p,x,y){p.casa(x-14,y-6,9,7,'#c8553d','#7d2f22');p.casa(x-3,y-3,10,8,'#d2654b','#7d2f22');p.torre(x+10,y-17,5,13,'#b04832');p.r(x+9,y-19,7,2,'#7d2f22');p.r(x+12,y-22,1,3,'#eef2ff');
+  p.casa(x-16,y+7,7,5,'#c8553d','#7d2f22');p.arbol(x-21,y+2);p.arbol(x+18,y-3);p.arbol(x+2,y+11);p.arbol(x+22,y-8);p.bandera(x+20,y+4,'#ffd23f')},
+ boston(p,x,y){p.casa(x-10,y-4,6,6,'#b3262e','#5a1418');p.casa(x-2,y-6,7,8,'#9c2028','#5a1418');p.torre(x+8,y-9,4,10,'#b3262e');
+  p.arbol(x-15,y+6,'#f08a24');p.arbol(x+14,y+2,'#e85d04');p.arbol(x-6,y+8,'#ffba08');p.arbol(x+4,y+6,'#f08a24');p.r(x-14,y+10,7,3,'#cfe8ff');p.bandera(x+16,y-3,'#e0343c')},
+ consultoria(p,x,y){p.torre(x-9,y-12,6,14,'#7b3fe4','#e9dcff');p.torre(x+2,y-18,7,21,'#1f9d6b','#c8ffe6');p.r(x-3,y-6,5,1,'#cfd6ff');p.arbol(x-13,y+5);p.arbol(x+12,y+6);p.bandera(x+12,y-2,'#3df2ff')},
+ babyvc(p,x,y){p.r(x-12,y-2,13,5,'#3a1030');p.r(x-12,y-3,13,1,'#ff3fa4');for(let i=0;i<6;i++)p.r(x-12+i*2+(i%2),y-6+(i%2),1,2,['#ffd23f','#3df2ff','#ff3fa4'][i%3]);
+  p.r(x-10,y,1,2,'#ffd23f');p.r(x-7,y,1,2,'#fff');p.r(x-4,y,1,2,'#3df2ff');
+  p.r(x+8,y-13,3,10,'#eef2ff');p.r(x+9,y-15,1,2,'#ff5a5f');p.r(x+7,y-5,1,3,'#ff5a5f');p.r(x+11,y-5,1,3,'#ff5a5f');p.r(x+9,y-3,1,2,'#ffd23f');p.arbol(x+16,y+3);p.arbol(x-17,y+5)},
+ laborai(p,x,y){p.r(x-9,y-6,13,8,'#3b2a7a');p.r(x-8,y-5,11,6,'#b9a4ff');for(let i=0;i<5;i++)p.r(x-7+i*2,y-3+(i%2),1,3,'#58e08a');p.r(x-9,y-7,13,1,'#9b5cff');
+  p.r(x+7,y-1,3,3,'#cfd6ff');p.r(x+8,y-2,1,1,'#3df2ff');p.arbol(x-13,y+6);p.arbol(x+11,y+5);p.bandera(x-14,y-1,'#9b5cff')},
+ astillero(p,x,y){p.r(x-12,y-1,22,2,'#8a5a2b');p.r(x-8,y-7,15,2,'#2ec4b6');p.r(x-6,y-5,11,2,'#1f8f86');for(let i=0;i<5;i++)p.r(x-7+i*3,y-9,1,2,'#8a5a2b');p.r(x,y-16,1,7,'#5b3b1c');p.r(x+1,y-15,4,3,'#eef2ff');
+  p.r(x-18,y-8,5,4,'#a9774a');p.r(x-19,y-10,7,2,'#5b3b1c')},
+ estudios(p,x,y){ADORNO.icai(p,x,y);p.casa(x+25,y+3,6,6,'#b3262e','#5a1418');p.arbol(x+33,y+7,'#f08a24');p.arbol(x+28,y+12,'#e85d04');p.bandera(x+34,y+1,'#e0343c')},   // el campus de ICAI y, al lado, el ladrillo rojo de Boston
+ libre(p,x,y){ADORNO.deporte(p,x-4,y);ADORNO.faro(p,x+25,y-3)},   // pista de atletismo y gimnasio; al lado, el faro-biblioteca
+ proyectos(p,x,y){ADORNO.astillero(p,x,y)},
+ trabajo(p,x,y){ADORNO.consultoria(p,x+5,y);p.r(x-18,y+3,8,5,'#3b2a7a');p.r(x-17,y+4,6,3,'#b9a4ff');p.r(x-18,y+2,8,1,'#9b5cff');p.r(x-15,y+5,1,2,'#58e08a');p.r(x-13,y+5,1,2,'#58e08a');p.bandera(x-20,y+3,'#9b5cff')},   // las dos torres (Accenture y BCG) y el invernadero de Laborai
+ startup(p,x,y){p.r(x-8,y+1,16,1,'#5a7df2');for(let k=0;k<5;k++)p.r(x-8+k*4,y-5,1,6,'#c3d0ff');p.r(x-8,y-5,17,1,'#c3d0ff');p.r(x+1,y-13,1,8,'#eef2ff');p.r(x+2,y-13,4,3,'#ffffff')},   // andamios vacíos y una bandera en blanco
+ deporte(p,x,y){for(let a=0;a<360;a+=3)p.r(x+Math.cos(a*Math.PI/180)*19,y+Math.sin(a*Math.PI/180)*9,1,1,'#e85d04');
+  for(let k=0;k<4;k++)p.r(x-19+k,y-1+k*.5,1,1,'#eef2ff');                                   // línea de salida de la pista
+  p.r(x+5,y-6,8,6,'#5d6680');p.r(x+5,y-7,8,1,'#3b4257');p.r(x+6,y-2,6,1,'#22264f');          // gimnasio al aire libre
+  p.r(x+6,y-4,6,1,'#eef2ff');p.r(x+6,y-5,1,3,'#111');p.r(x+11,y-5,1,3,'#111');p.r(x+8,y-3,2,1,'#e8b98a');   // barra de banca
+  p.r(x-1,y+3,3,1,'#eef2ff');p.r(x-1,y+2,1,3,'#eef2ff');p.r(x+1,y+2,1,3,'#eef2ff');p.r(x-2,y+1,5,1,'#ffd23f');                       // arco de meta
+  const c=reloj*.9;p.r(x+Math.cos(c)*19,y+Math.sin(c)*9-1,1,2,'#fff');p.r(x+Math.cos(c)*19,y+Math.sin(c)*9-2,1,1,'#e8b98a')},        // corredor dando la vuelta
+ faro(p,x,y){p.r(x+1,y-18,5,16,'#eef2ff');p.r(x+1,y-14,5,2,'#e63946');p.r(x+1,y-9,5,2,'#e63946');p.r(x+1,y-4,5,2,'#e63946');p.r(x,y-20,7,2,'#22264f');p.r(x+2,y-22,3,2,'#ffd23f');
+  p.r(x-8,y+1,5,4,'#d9c9a3');p.r(x-9,y-1,7,2,'#7a4a22')},
+};
+function pintarBarco(cx,cy,ang){
+  const co=Math.cos(ang),si=Math.sin(ang),bote=QUIETO?0:Math.round(Math.sin(reloj*2.2)*.8);cy+=bote;
+  for(let j=-9;j<=9;j++)for(let i=-10;i<=10;i++){
+    const X=i,Y=j/.8,u=X*co+Y*si,w=-X*si+Y*co;
+    const hw=u>0?3.4*Math.sqrt(Math.max(0,1-(u/8)*(u/8))):(u>-6.2?3.4:-1),d=hw-Math.abs(w);
+    if(d<0)continue;
+    R(cx+i,cy+j+2,1,1,'#0a1560');                              // sombra en el agua
+    R(cx+i,cy+j,1,1,d<1.1||u<-5.2?'#5b3b1c':(Math.abs(w)<.8?'#a9774a':'#d8a15c'));
+  }
+  const mx=cx+co*1.5,my=cy+si*1.2,vela=-co*8-barco.escora*3.5;  // la vela se ve de canto o de frente según el rumbo
+  for(let k=0;k<13;k++){const a=vela*(1-k/13),w=Math.max(1,Math.round(Math.abs(a)));R(a<0?mx-w+1:mx,my-2-k,w,1,k%4===3?'#cfd6ff':'#ffffff')}
+  R(mx,my-15,1,15,'#5b3b1c');R(mx+1,my-15,3,2,'#ffd23f');
+}
+function pintarMundo(rx,ry,ax,ay){
+  const SX=x=>Math.round(x-rx+ax),SY=y=>Math.round(y-ry+ay);
+  if(aparece>=1){const fase=Math.floor(reloj*3);                      // la derrota: une las islas en el orden en que pasaron
+    for(const [a,b] of TRAMOS){const d=Math.hypot(b.x-a.x,b.y-a.y),ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;
+      for(let k=0;k<d;k+=7){const x=a.x+ux*k,y=a.y+uy*k;if(campo(x,y)>-.75||(Math.floor(k/7)+fase)%3===0)continue;R(SX(x),SY(y),3,1,'#eef2ff');R(SX(x),SY(y)+1,3,1,'#5a7df2')}}}
+  for(const e of estela){const x=SX(e.x),y=SY(e.y);if(e.t>1&&((x+y)&1))continue;R(x,y,e.t<.25?2:1,1,e.t<.5?'#eef2ff':e.t<1.1?'#a6bcff':'#5a7df2')}
+  for(const i of ISLAS){const x=SX(i.x),y=SY(i.y);if(x<-140||x>W+140||y<-120||y>H+120)continue;
+    ox=x;oy=y;
+    const my=Math.round(i.ry)-6;                                // muelle de atraque
+    if(aparece>=1){R(x-1,y+my,3,26,'#8a5a2b');R(x-2,y+my+8,1,3,'#5b3b1c');R(x+2,y+my+20,1,3,'#5b3b1c');
+      if(cerca===i&&!visitadas.has(i.id)&&Math.floor(reloj*3)&1)R(x-3,y+my+27,7,2,'#ffd23f')}
+    ADORNO[i.id](P,0,0);
+    i.tr.forEach((n,k)=>{if(ganados.has(n))return;const tx=x-i.tr.length*5+k*10,ty=y+Math.round(i.ry*.62),b=Math.floor(reloj*4+k)&3; // trofeos por recoger
+      if(aparece<1)return;R(tx,ty-1,5,1,'#ffd23f');R(tx+2,ty-3,1,5,'#ffd23f');R(tx+2,ty-1,1,1,'#fff6c2');if(b===0){R(tx-1,ty-3,1,1,'#fff');R(tx+5,ty+1,1,1,'#fff')}});
+    if(i.id==='proyectos'&&aparece>=1){const on=Math.floor(reloj*2)&1;                // baliza «en directo»
+      R(x-30,y-52,1,14,'#eef2ff');R(x-32,y-56,5,4,on?'#58e08a':'#1f6b3f');if(on){R(x-34,y-54,1,1,'#58e08a');R(x-26,y-54,1,1,'#58e08a');R(x-30,y-58,1,1,'#58e08a')}}
+  }
+  for(const i of ISLOTES){ox=SX(i.x);oy=SY(i.y);P.arbol(-2,1);P.bandera(2,0,'#ffd23f')}
+  if(destino&&Math.floor(reloj*5)&1){const x=SX(destino.x),y=SY(destino.y);R(x-3,y,2,1,'#ffd23f');R(x+2,y,2,1,'#ffd23f');R(x,y-3,1,2,'#ffd23f');R(x,y+2,1,2,'#ffd23f')}
+  pintarBarco(SX(barco.x),SY(barco.y),barco.a);
+  for(const g of gaviotas){const x=SX(g.x),y=SY(g.y),al=Math.floor(reloj*4+g.f)&1;
+    R(x,y+al,2,1,'#fff');R(x+3,y+al,2,1,'#fff');R(x+2,y+1-al,1,1,'#fff');R(x+1,y+9,3,1,'#12228f')}
+}
+function gaviotear(dt){for(const g of gaviotas){
+  const dx=g.x-barco.x,dy=g.y-barco.y,d=Math.hypot(dx,dy)||1;
+  if(d<46){g.x+=dx/d*90*dt;g.y+=dy/d*90*dt}                    // se apartan al paso del barco
+  else{g.f+=dt*.4;g.x+=(g.ox+Math.cos(g.f)*40-g.x)*dt*.6;g.y+=(g.oy+Math.sin(g.f*1.3)*18-g.y)*dt*.6}}}
+
+/* ============================== ETIQUETAS, MINIMAPA, BRÚJULA ============================== */
+const capa=document.getElementById('etiquetas'),ETQ=[];
+for(const i of ISLAS){const e=document.createElement('span');e.className='etq'+(i.futuro?' niebla':'');capa.appendChild(e);ETQ.push({e,o:i,x:i.x,y:i.y-i.ry-i.alto,r:i.futuro?420:250})}
+for(const i of ISLOTES){const e=document.createElement('span');e.className='etq menor';e.textContent=i.n;capa.appendChild(e);ETQ.push({e,o:i,x:i.x,y:i.y-16,r:130})}
+for(const n of NIEBLA){const e=document.createElement('span');e.className='etq niebla'+(n.mayor?'':' menor');e.textContent=n.n;capa.appendChild(e);ETQ.push({e,o:n,x:n.x,y:n.y-n.ry-6,r:n.mayor?520:240})}
+function rotular(){for(const q of ETQ){if(q.o.id){const t=q.o.tr.length,g=q.o.tr.filter(n=>ganados.has(n)).length;
+  q.e.innerHTML=(q.o.año?'<b>'+L(q.o.año)+'</b>':'')+L(q.o.n)+(t?'<i>'+'★'.repeat(g)+'☆'.repeat(t-g)+'</i>':'');q.e.classList.toggle('hecha',visitadas.has(q.o.id))}}}
+function etiquetar(rx,ry,ax,ay){for(const q of ETQ){
+  const x=(q.x-rx+ax)*S,y=(q.y-ry+ay)*S,ve=estado==='mar'&&aparece>=1&&Math.hypot(q.x-barco.x,q.y-barco.y)<q.r&&x>-80&&x<innerWidth+80&&y>60&&y<innerHeight+20;
+  q.e.style.display=ve?'block':'none';if(!ve)continue;
+  q.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
+  q.e.classList.toggle('sel',q.o===cerca)}}
+const mini=document.getElementById('mini'),mc=mini.getContext('2d'),ME=mini.width/MUNDO.w;
+function pintarMini(){
+  mc.fillStyle='#0a1560';mc.fillRect(0,0,mini.width,mini.height);
+  mc.fillStyle='#a6bcff';for(const [a,b] of TRAMOS)for(let t=.1;t<.92;t+=.12)mc.fillRect(Math.round((a.x+(b.x-a.x)*t)*ME),Math.round((a.y+(b.y-a.y)*t)*ME),1,1);   // la ruta
+  for(const i of ISLAS){mc.fillStyle=visitadas.has(i.id)?i.a:'#3a56d8';for(const b of i.bl)mc.fillRect(Math.round((b[0]-b[2])*ME),Math.round((b[1]-b[3])*ME),Math.max(2,Math.round(b[2]*2*ME)),Math.max(2,Math.round(b[3]*2*ME)))}
+  const on=Math.floor(reloj*3)&1,as=ISLAS.find(i=>i.id==='proyectos');
+  if(!visitadas.has(FUTURO.id))for(let y=0;y<mini.height;y++)for(let x=0;x<mini.width;x++)if(((x+y)&1)&&Math.hypot((x-FUTURO.x*ME)/8,(y-FUTURO.y*ME)/6)<1){mc.fillStyle='#c3d0ff';mc.fillRect(x,y,1,1)}
+  if(on){mc.fillStyle='#58e08a';mc.fillRect(Math.round(as.x*ME),Math.round(as.y*ME)-4,1,2)}
+  mc.strokeStyle='#ffd23f';mc.strokeRect(Math.round((cam.x-cam.ax)*ME)+.5,Math.round((cam.y-cam.ay)*ME)+.5,Math.round(W*ME),Math.round(H*ME));
+  mc.fillStyle=on?'#fff':'#ffd23f';mc.fillRect(Math.round(barco.x*ME)-1,Math.round(barco.y*ME)-1,2,2);
+}
+mini.addEventListener('click',ev=>{const r=mini.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*MUNDO.w,y=(ev.clientY-r.top)/r.height*MUNDO.h;
+  let m=null,md=260;for(const i of ISLAS){const d=Math.hypot(i.x-x,i.y-y);if(d<md){md=d;m=i}}if(m)viajar(m)});
+function viajar(i){const f=document.getElementById('fundido');f.classList.add('on');descartada=null;
+  setTimeout(()=>{barco.x=i.muelle.x;barco.y=i.muelle.y;barco.vx=barco.vy=0;barco.a=-Math.PI/2;destino=null;estela.length=0;cam.x=i.x;cam.y=i.y;f.classList.remove('on')},QUIETO?0:260)}
+const aguja=document.getElementById('aguja');
+
+/* ============================== PANEL: FICHA Y VITRINA ============================== */
+const COPA='<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#ffd23f" d="M2 0h5v1h2v3H7v1H6v2h1v1H2V7h1V5H2V4H0V1h2z"/><path fill="#070b2e" d="M1 2h1v1H1zM7 2h1v1H7z"/></svg>';
+const pn=document.getElementById('panel');
+function ficha(i){
+  const k=ISLAS.indexOf(i)+1,v=visitadas.has(i.id);
+  const una=f=>`<figure class="instax"><div class="f"><img src="${f[0]}" alt="${L(f[1])}" loading="lazy" style="${f[2]||''}" onerror="quitarFoto(this)"></div><figcaption>${L(f[1])}</figcaption></figure>`;
+  const n=(i.fotos||[]).length;   // dos o tres por isla, montadas en collage; la que no carga se quita sola
+  const foto=n?`<div class="collage" data-n="${n}" role="button" tabindex="0" aria-label="${L('Open the photos')}">${i.fotos.map(una).join('')}</div><small class="pista">${n} ${L(n>1?'PHOTOS · TAP TO OPEN':'PHOTO · TAP TO OPEN')}</small>`:'';
+  pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button>
+   <div class="fase">${L('ISLAND')} ${String(k).padStart(2,'0')} · ${L(i.fase)}</div><h3>${L(i.nombre)}</h3><p class="sub">${L(i.sub)}</p>${foto}`
+   +i.h.map(h=>`<div class="hito">${h[2]?COPA:'<span class="p"></span>'}<div>${L(h[0])}<small>${L(h[1])}${h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${L('OPEN ↗')}</a>`:''}</small></div></div>`).join('')
+   +`<div class="pie-ficha"><button class="btn a" id="bAtracar" ${v?'disabled':''}>${L(v?'✓ VISITED':'E · GO TO ISLAND')}</button><small>${L(v?(i.tr.length?'Its trophies are in the trophy case':'Visited'):'Reach the shore and the island counts as visited')}</small></div>`;
+  panel={tipo:'ficha',isla:i};
+}
+function vitrina(){
+  pn.className='abierto records';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button><h3>${L('★ TROPHIES ★')}</h3><p class="lema">${L('WHAT I’M PROUD OF')} · ${ganados.size} ${L('OF')} ${TROFEOS.length}</p>`
+   +TROFEOS.map((t,k)=>`<div class="fila ${ganados.has(k+1)?'':'falta'}"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${L(t[0])}</span><span class="i">${L(ISLAS.find(i=>i.id===t[1]).n)}</span></div>`).join('');
+  panel={tipo:'vitrina'};
+}
+function cerrarPanel(){if(panel&&panel.tipo==='ficha')descartada=panel.isla;pn.className=pn.className.replace('abierto','').trim();panel=null}
+pn.addEventListener('click',ev=>{if(ev.target.closest('.cerrar'))cerrarPanel();if(ev.target.closest('#bAtracar'))irAAtracar();
+  const col=ev.target.closest('.collage');if(col)explotar(col)});
+
+/* ============================== FOTOS: COLLAGE QUE EXPLOTA ==============================
+   Al pulsar el collage, sus instantáneas salen volando a pantalla completa, grandes y en color, con un chisporroteo
+   de píxeles. Al pulsar otra vez (o Esc) vuelven a su sitio. Técnica FLIP: cada copia se coloca en su sitio final y
+   se le aplica la transformación inversa desde donde estaba en el collage; luego se suelta.                      */
+const exp=document.getElementById('explota');let explotado=null;
+function quitarFoto(img){const col=img.closest('.collage');img.closest('.instax').remove();if(!col)return;
+  const n=col.querySelectorAll('.instax').length;col.dataset.n=n;
+  if(!n){col.nextElementSibling&&col.nextElementSibling.classList.contains('pista')&&col.nextElementSibling.remove();col.remove()}
+  else if(col.nextElementSibling)col.nextElementSibling.textContent=n+' '+L(n>1?'PHOTOS · TAP TO OPEN':'PHOTO · TAP TO OPEN')}
+const giro=el=>{const m=getComputedStyle(el).transform;if(!m||m==='none')return 0;const v=m.match(/-?[\d.e]+/g).map(Number);return Math.atan2(v[1],v[0])*180/Math.PI};
+function explotar(col){
+  if(explotado)return;
+  const cartas=[...col.querySelectorAll('.instax')],n=cartas.length;if(!n)return;
+  const vw=innerWidth,vh=innerHeight,m=movil?14:44,g=movil?16:30,arriba=movil?54:64;
+  const enFila=vw>vh*.9;                                  // apaisado: en fila; en vertical: en columna
+  const alto=w=>(w-16)*.75+8+42;                         // foto 4:3 + marco + pie
+  let w=enFila?Math.min((vw-2*m-(n-1)*g)/n,((vh-arriba-m)-50)/.75+16,560)
+              :Math.min(vw-2*m,(((vh-arriba-m)-(n-1)*g)/n-50)/.75+16,520);
+  w=Math.max(120,Math.floor(w));
+  const h=alto(w),giros=[-3,2,-1.5];
+  const destinos=cartas.map((c,k)=>enFila
+    ?{cx:(vw-(n*w+(n-1)*g))/2+k*(w+g)+w/2,cy:arriba+(vh-arriba-m)/2}
+    :{cx:vw/2,cy:arriba+((vh-arriba-m)-(n*h+(n-1)*g))/2+k*(h+g)+h/2});
+  exp.innerHTML=`<div class="velo"></div><button class="chip cierra">X ${L('CLOSE')}</button>`;exp.classList.add('on');
+  const r0=col.getBoundingClientRect(),ox=r0.left+r0.width/2,oy=r0.top+r0.height/2;
+  const copias=cartas.map((c,k)=>{
+    const r=c.getBoundingClientRect(),d=destinos[k],cp=c.cloneNode(true);
+    cp.style.cssText=`left:${Math.round(d.cx-w/2)}px;top:${Math.round(d.cy-h/2)}px;width:${w}px;transition:none;`
+      +`transform:translate(${r.left+r.width/2-d.cx}px,${r.top+r.height/2-d.cy}px) scale(${c.offsetWidth/w}) rotate(${giro(c)}deg)`;
+    cp.dataset.giro=giros[k%3];exp.appendChild(cp);return cp});
+  const chispas=QUIETO?[]:Array.from({length:22},(_,k)=>{const e=document.createElement('i');e.className='chispa';
+    e.style.cssText=`left:${ox-3}px;top:${oy-3}px;background:${['#ffd23f','#3df2ff','#ff4fd8','#eef2ff'][k%4]}`;exp.appendChild(e);return e});
+  cartas.forEach(c=>c.style.visibility='hidden');
+  void exp.offsetWidth;
+  requestAnimationFrame(()=>{exp.classList.add('abierta');
+    copias.forEach((cp,k)=>{cp.style.transition=QUIETO?'none':'';cp.style.transitionDelay=QUIETO?'':k*45+'ms';cp.style.transform=`rotate(${cp.dataset.giro}deg)`});
+    chispas.forEach((e,k)=>{const a=k/chispas.length*Math.PI*2+azar(k,7),d=90+azar(k,3)*200;
+      e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${azar(k,5)*180}deg)`;e.style.opacity=0})});
+  setTimeout(()=>chispas.forEach(e=>e.remove()),700);
+  explotado={cartas,copias,w,destinos};
+}
+function recoger(){
+  if(!explotado)return;const {cartas,copias,w,destinos}=explotado;explotado=null;
+  exp.classList.remove('abierta');
+  copias.forEach((cp,k)=>{const o=cartas[k],d=destinos[k];cp.style.transitionDelay='';cp.style.transition=QUIETO?'none':'';
+    if(o&&o.isConnected){const r=o.getBoundingClientRect();
+      cp.style.transform=`translate(${r.left+r.width/2-d.cx}px,${r.top+r.height/2-d.cy}px) scale(${o.offsetWidth/w}) rotate(${giro(o)}deg)`}
+    else{cp.style.transform='scale(.4)';cp.style.opacity=0}});      // la ficha cambió mientras tanto: se desvanecen
+  setTimeout(()=>{exp.classList.remove('on');exp.innerHTML='';cartas.forEach(c=>c.style.visibility='')},QUIETO?0:430);
+}
+exp.addEventListener('click',recoger);
+function avisar(t){const a=document.createElement('div');a.className='aviso';a.textContent=t;document.getElementById('avisos').appendChild(a);setTimeout(()=>a.remove(),3100)}
+function marcar(){const t=document.getElementById('nT'),i=document.getElementById('nI');
+  t.textContent=String(ganados.size).padStart(2,'0')+'/'+String(TROFEOS.length).padStart(2,'0');i.textContent=String(visitadas.size).padStart(2,'0')+'/'+String(ISLAS.length).padStart(2,'0');
+  for(const e of[t,i]){e.classList.remove('sube');void e.offsetWidth;e.classList.add('sube')}rotular()}
+function irAAtracar(){if(cerca)destino={x:cerca.x,y:cerca.y}}   // el botón y la E ponen rumbo a la isla; al llegar a la orilla queda visitada
+function atracar(){
+  if(!cerca||visitadas.has(cerca.id))return;
+  visitadas.add(cerca.id);let k=0;
+  for(const n of cerca.tr)if(!ganados.has(n)){ganados.add(n);setTimeout(()=>avisar(L('★ TROPHY ')+String(n).padStart(2,'0')+' · '+L(TROFEOS[n-1][0])),k++*700)}
+  if(!k)avisar(L('ISLAND VISITED · ')+L(cerca.nombre));
+  if(ganados.size===TROFEOS.length)setTimeout(()=>avisar(L('ALL TROPHIES · A SECRET ISLAND HAS APPEARED')),k*700+400);
+  marcar();ficha(cerca);
+}
+function proximidad(){
+  let m=null,md=1;for(const i of ISLAS){const d=Math.hypot((barco.x-i.x)/(i.rx+72),(barco.y-i.y)/(i.ry+72));if(d<md){md=d;m=i}}
+  if(m!==cerca){cerca=m;
+    if(m&&m!==descartada){if(!panel||panel.tipo==='ficha')ficha(m)}
+    else if(!m){descartada=null;if(panel&&panel.tipo==='ficha'){pn.className='';panel=null}}}
+}
+
+/* ============================== BITÁCORA ============================== */
+function bitacora(){
+  const li=h=>`<li class="${h[2]?'oro':''}">${L(h[0])} <small>${L(h[1])}${h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${h[3].replace('https://','')}</a>`:''}</small></li>`;
+  const fila=(t,k)=>`<div class="fila"><span class="n">${String(k+1).padStart(2,'0')}</span><span>${L(t[0])}</span><span class="i">${L(ISLAS.find(i=>i.id===t[1]).n)}</span></div>`;
+  const hago=[['Finishing the MSc in Industrial Engineering and a BBA at ICAI.','2025 — 2027'],['Founder’s Associate at Laborai, a startup that simplifies paperwork with AI.','Since Sep 2026'],['Community Lead at baby vc in Madrid.','Since Aug 2026'],['Building my own things: Daro, Finales ICAI, Black Swan and this archipelago.','Always']];
+  document.getElementById('bitacora').innerHTML=`<div class="hoja">
+  <header><div><span class="pendiente no-imp">${L('LOGBOOK · EVERYTHING ON ONE PAGE')}</span>
+    <h1>Álvaro Casado</h1>
+    <p class="entrada">${L('An industrial engineer who ended up between consulting, startups and vibe coding. <strong>I want to start a company</strong>; everything on this page is the preparation.')}</p></div>
+    <div class="contacto"><a class="chip" href="https://x.com/alvarocasadog" target="_blank" rel="noopener">X · @alvarocasadog</a><a class="chip" href="https://github.com/cgalvaro" target="_blank" rel="noopener">GitHub · cgalvaro</a><a class="chip" href="https://www.linkedin.com/in/alvaro-casado-guzman/" target="_blank" rel="noopener">LinkedIn</a><button class="chip no-imp" id="bVolver">${L('▶ BACK TO SEA')}</button></div></header>
+  <h2><span>01</span>${L('What I do')}</h2>
+  <ul class="lista">${hago.map(h=>`<li>${L(h[0])} <small>${L(h[1])}</small></li>`).join('')}</ul>
+  <h2><span>02</span>${L('What I’m proud of')}</h2>
+  <div class="records grande">${TROFEOS.map(fila).join('')}</div>
+  <h2><span>03</span>${L('What I’m like')}</h2>
+  <div class="dos"><div class="caja"><b style="font:700 10px var(--pixel);color:var(--cian)">${L('I READ A LOT')}</b><p>${L('Mostly historical fiction: Santiago Posteguillo’s Rome, Arturo Pérez-Reverte, Paloma Sánchez-Garnica, Marcos Chicot.')}</p><p>${L('Reading now, on technology and business: <em>Nexus</em> (Yuval Noah Harari) and <em>No One Works Here</em> (Paul Cheek).')}</p></div>
+  <div class="caja"><div class="gustos">${['MARATHON','GYM','READING','HOUSE MUSIC','TV SERIES','BBQ PIZZA'].map(g=>`<span>${L(g)}</span>`).join('')}</div></div></div>
+  <h2><span>04</span>${L('The archipelago, island by island')}</h2>
+  <div class="rejilla">`+ISLAS.map(i=>`<article class="caja"><h3><u style="background:${i.a}"></u>${L(i.nombre)}</h3><ul class="lista">${i.h.map(li).join('')}</ul></article>`).join('')+`</div></div>`;
+}
+function ponerIdioma(cual){                                   // el botón EN · ES: cambia todo lo que hay en pantalla, sin recargar
+  idioma=cual;try{localStorage.setItem('idioma',cual)}catch(e){}
+  document.documentElement.lang=cual;
+  document.getElementById('bIdioma').innerHTML=cual==='es'?'EN · <b>ES</b>':'<b>EN</b> · ES';
+  for(const e of document.querySelectorAll('.l')){e.dataset.en=e.dataset.en||e.innerHTML;e.innerHTML=L(e.dataset.en)}
+  rotular();bitacora();
+  if(panel)panel.tipo==='vitrina'?vitrina():ficha(panel.isla);
+}
+function abrirBitacora(v){document.getElementById('bitacora').classList.toggle('abierta',v);if(v)document.getElementById('bitacora').scrollTop=0}
+document.getElementById('bitacora').addEventListener('click',ev=>{if(ev.target.closest('#bVolver'))abrirBitacora(false)});
+
+/* ============================== ENTRADA ============================== */
+const MAPA={ArrowLeft:'i',a:'i',A:'i',ArrowRight:'d',d:'d',D:'d',ArrowUp:'a',w:'a',W:'a',ArrowDown:'b',s:'b',S:'b'};
+addEventListener('keydown',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
+  const bit=document.getElementById('bitacora').classList.contains('abierta');
+  if(explotado){if(ev.key==='Escape'||ev.key==='Enter'||ev.key===' '){ev.preventDefault();recoger()}return}
+  if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.classList.contains('collage')){ev.preventDefault();explotar(document.activeElement);return}
+  if(ev.key==='Escape'){if(bit)abrirBitacora(false);else if(panel)cerrarPanel();return}
+  if(ev.key==='b'||ev.key==='B'){abrirBitacora(!bit);return}
+  if(bit)return;
+  if(estado==='inicio'){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();zarpar()}return}
+  if(MAPA[ev.key]){tecla[MAPA[ev.key]]=1;ev.preventDefault()}
+  if(ev.key==='e'||ev.key==='E')irAAtracar();
+  if(ev.key==='t'||ev.key==='T')panel&&panel.tipo==='vitrina'?cerrarPanel():vitrina();
+});
+addEventListener('keyup',ev=>{if(MAPA[ev.key])tecla[MAPA[ev.key]]=0});
+addEventListener('blur',()=>{for(const k in tecla)tecla[k]=0});
+let pulsado=false;
+const aMundo=ev=>({x:lim(ev.clientX/S-Math.round(cam.ax)+Math.round(cam.x),14,MUNDO.w-14),y:lim(ev.clientY/S-Math.round(cam.ay)+Math.round(cam.y),14,MUNDO.h-14)});
+cvS.addEventListener('pointerdown',ev=>{if(estado!=='mar')return;pulsado=true;destino=aMundo(ev);cvS.setPointerCapture(ev.pointerId)});
+cvS.addEventListener('pointermove',ev=>{if(pulsado&&estado==='mar')destino=aMundo(ev)});
+cvS.addEventListener('pointerup',()=>pulsado=false);
+function zarpar(){if(estado!=='inicio')return;estado='bajando';tGiro=0;document.getElementById('inicio').classList.add('fuera');juego.classList.add('en-mar')}
+document.getElementById('bZarpar').onclick=zarpar;
+document.getElementById('bLeer').onclick=()=>abrirBitacora(true);
+document.getElementById('bBit').onclick=()=>abrirBitacora(true);
+document.getElementById('bTrofeos').onclick=()=>{if(estado==='inicio')return abrirBitacora(true);panel&&panel.tipo==='vitrina'?cerrarPanel():vitrina()};
+document.getElementById('bPc').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+document.getElementById('bIdioma').onclick=()=>ponerIdioma(idioma==='es'?'en':'es');
+document.getElementById('bSon').onclick=ev=>avisar(L('Sound comes in phase 4: waves and a tune for each island'));
+
+/* ============================== BUCLE ============================== */
+let antes=performance.now();
+function cuadro(ahora){
+  const dt=Math.min(.05,(ahora-antes)/1000);antes=ahora;reloj+=dt;
+  let tilt=0,par=null;
+  if(estado==='inicio')par=girando(0);
+  else if(estado==='bajando'){tGiro+=dt/(QUIETO?.01:2.6);const e=suave(Math.min(1,tGiro));
+    if(e>=.985){estado='mar';cam.x=barco.x;cam.y=barco.y;cam.ax=W/2;cam.ay=H/2;barco.vx=38}else par=girando(e)}
+  if(estado==='mar'){mover(dt);proximidad();seguir(dt);gaviotear(dt);aparece=Math.min(1,aparece+dt*2.2);rayas=Math.min(1,rayas+dt*1.5)}
+  const rx=Math.round(cam.x),ry=Math.round(cam.y),ax=par?par.ax:Math.round(cam.ax),ay=par?par.ay:Math.round(cam.ay);
+  if(gl){
+    gl.uniform1f(U.uT,reloj);gl.uniform1f(U.uTilt,par?1:0);gl.uniform1f(U.uRayas,rayas);
+    gl.uniform2f(U.uCam,par?barco.x:rx,par?barco.y:ry);gl.uniform2f(U.uAnc,ax,ay);gl.uniform2f(U.uBarco,barco.x,barco.y);
+    if(par){gl.uniform1f(U.uH,par.h);gl.uniform1f(U.uG,par.g);gl.uniform1f(U.uRot,par.rot)}
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  ctx.clearRect(0,0,W,H);
+  if(par)pintarBarco(Math.round(par.ax),Math.round(par.ay),barco.a-par.rot);
+  else pintarMundo(rx,ry,ax,ay);
+  etiquetar(rx,ry,ax,ay);
+  if(estado==='mar'){pintarMini();
+    const m=FUTURO;aguja.style.transform=`rotate(${Math.round((Math.atan2(m.y-barco.y,m.x-barco.x)+Math.PI/2)/(Math.PI/8))*22.5}deg)`}
+  requestAnimationFrame(cuadro);
+}
+medir();ponerIdioma(idioma);
+if(location.hash==='#mar'){estado='mar';aparece=rayas=1;document.getElementById('inicio').classList.add('fuera');juego.classList.add('en-mar')}
+if(location.hash==='#bitacora')abrirBitacora(true);
+requestAnimationFrame(cuadro);
+</script>
+</body>
 </html>

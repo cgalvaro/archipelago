@@ -1,6 +1,6 @@
 # El Archipiélago · guía de interfaz
 
-La referencia viva es `diseno/prototipo.html` (hay que servir la carpeta: `python -m http.server 4173`). Esta guía
+La referencia viva es `index.html`, en la raíz (hay que servir la carpeta: `python -m http.server 4173`). Esta guía
 dice qué de ese fichero es norma. Si la guía y el prototipo no coinciden, manda el prototipo y se corrige la guía.
 
 ## 1. Principio
