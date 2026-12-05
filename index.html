@@ -173,6 +173,54 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 .fila.falta{color:var(--tenue)}
 .fila.falta .n,.fila.falta .i{color:var(--tenue)}
 
+/* ---------- charla: el habitante de cada isla cuenta sus hitos ---------- */
+.etq.habla{background:var(--oro);color:#1a1400;border:2px solid #000;box-shadow:2px 2px 0 #000;pointer-events:auto;cursor:pointer;animation:parpadeo 1.1s steps(1) infinite}
+#juego canvas.m{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#charla{position:absolute;z-index:7;left:50%;bottom:calc(var(--hueco) + 6px);width:min(640px,calc(100vw - 2*var(--hueco)));transform:translate(-50%,calc(100% + 60px));
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:22px 18px 14px;cursor:pointer;--acento:var(--cian);
+  border:3px solid var(--texto);background:linear-gradient(#111c62,#0a1148);
+  box-shadow:inset 0 0 0 3px #0a1148,inset 0 0 0 5px var(--linea-2),8px 8px 0 #000;transition:transform .32s cubic-bezier(.2,1.3,.4,1)}
+#charla.abierta{transform:translate(-50%,0)}
+#charla .marco{width:84px;height:94px;border:3px solid #000;background:var(--acento);display:grid;place-items:end center;box-shadow:3px 3px 0 #000;overflow:hidden;
+  background-image:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),transparent 60%),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 4px)}
+#retrato{width:80px;height:90px;image-rendering:pixelated;image-rendering:crisp-edges;margin-bottom:-6px}
+#charla .quien{position:absolute;left:14px;top:-17px;display:flex;gap:8px;align-items:center;font:700 11px var(--pixel);letter-spacing:.05em}
+#charla .quien b{background:var(--oro);color:#1a1400;border:2px solid #000;box-shadow:3px 3px 0 #000;padding:6px 9px}
+#charla .quien span{background:var(--noche);color:var(--suave);border:2px solid var(--linea-2);padding:4px 7px;font-weight:400;font-size:9px}
+#charla .cierra-ch{position:absolute;right:10px;top:-15px;width:28px;height:28px;font:700 11px var(--pixel);background:var(--noche);border:2px solid var(--texto);box-shadow:2px 2px 0 #000}
+#charla .cierra-ch:hover{background:var(--linea)}
+#charla .dice{margin:0;min-height:3em;font-size:1.05rem;line-height:1.45;text-wrap:pretty}
+#charla .pie{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;min-height:14px;font:500 11px var(--mono);color:var(--tenue);text-transform:uppercase}
+#charla .pie a{color:var(--cian);font-weight:700}
+#charla .sigue{font:700 9px var(--pixel);letter-spacing:.05em;color:var(--oro);margin-left:auto;white-space:nowrap}
+#charla .sigue.listo{animation:parpadeo 1.1s steps(1) infinite}
+#charla .opc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:8px}
+#charla .opc:empty{display:none}
+#charla .opc small{font:700 9px var(--pixel);letter-spacing:.06em;color:var(--cian);margin-bottom:4px}
+#charla .opc button{font:600 .92rem/1.3 var(--cuerpo);text-align:left;padding:5px 10px 5px 6px;border:2px solid transparent;display:flex;gap:8px;align-items:baseline;color:var(--texto)}
+#charla .opc button span{font:700 9px var(--pixel);color:var(--tenue);min-width:1.2em}
+#charla .opc button.visto{color:var(--suave)}
+#charla .opc button.sel{background:var(--oro);color:#1a1400;border-color:#000;box-shadow:2px 2px 0 #000}
+#charla .opc button.sel span{color:#7a5200}
+#charla .opc button.sel::before{content:"▶";font-size:10px}
+.charla #ayuda,.charla #etiquetas,.charla #rincon{opacity:0;pointer-events:none}
+.charla #panel{transform:translateX(calc(100% + 40px))}
+/* modo cine: franjas arriba y abajo y un foco de luz sobre quien habla */
+#cine{position:absolute;inset:0;z-index:4;pointer-events:none}
+#cine i{position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#cine i:first-child{top:0;transform:translateY(-100%)}#cine i:last-child{bottom:0;transform:translateY(100%)}
+#cine::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(circle at var(--fx,50%) var(--fy,40%),transparent 0 18vmin,rgba(3,5,28,.62) 55vmin)}
+.charla #cine i{transform:none}.charla #cine::after{opacity:1}
+@media (max-width:760px){
+  #charla{grid-template-columns:1fr;padding:20px 12px 12px}
+  #charla .marco{position:absolute;right:10px;top:-78px;width:60px;height:64px}
+  #retrato{width:56px;height:63px;margin-bottom:-4px}
+  #charla .cierra-ch{right:80px}
+  #charla .quien span{display:none}
+  #charla .opc button{padding:3px 8px 3px 4px;font-size:.88rem}
+  .charla #panel{transform:translateY(calc(100% + 40px))}   /* en móvil la charla ocupa el sitio de la ficha */
+}
+
 /* ---------- bitácora: la misma información en HTML plano ---------- */
 #bitacora{position:fixed;inset:0;z-index:20;background:var(--noche);overflow:auto;display:none}
 #bitacora.abierta{display:block}
@@ -272,6 +320,13 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
     <canvas id="mini" width="120" height="67" title="Minimap: click an island to travel"></canvas>
   </div>
   <aside id="panel" aria-live="polite"></aside>
+  <div id="cine"><i></i><i></i></div>
+  <section id="charla" role="dialog" aria-live="polite" aria-label="Conversation">
+    <button class="cierra-ch" id="cCierra" aria-label="Close">✕</button>
+    <div class="marco"><canvas id="retrato" width="8" height="9"></canvas></div>
+    <div><div class="quien"><b id="cQuien"></b><span id="cIsla"></span></div><p class="dice" id="cDice"></p>
+      <div class="opc" id="cOpc"></div><div class="pie"><span id="cPie"></span><span class="sigue" id="cSigue"></span></div></div>
+  </section>
   <div id="explota"></div>
   <div id="fundido"></div>
 </div>
@@ -367,6 +422,9 @@ const ES={
  'Reach the shore and the island counts as visited':'Llega a la orilla y la isla queda visitada','OPEN ↗':'ABRIR ↗',
  '★ TROPHIES ★':'★ TROFEOS ★','WHAT I’M PROUD OF':'DE QUÉ ESTOY ORGULLOSO','OF':'DE','★ TROPHY ':'★ TROFEO ','ISLAND VISITED · ':'ISLA VISITADA · ',
  'ALL TROPHIES · A SECRET ISLAND HAS APPEARED':'TODOS LOS TROFEOS · HA APARECIDO UNA ISLA SECRETA','Sound comes in phase 4: waves and a tune for each island':'El sonido llega en la fase 4: olas y una melodía por isla',
+ // charla
+ 'E · TALK':'E · HABLAR','TAP TO TALK':'TOCA PARA HABLAR','E · NEXT ▼':'E · SIGUE ▼','E · CLOSE ■':'E · CERRAR ■','TAP · NEXT ▼':'TOCA · SIGUE ▼','TAP · CLOSE ■':'TOCA · CERRAR ■','↑↓ · E':'↑↓ · E',
+ 'east':'este','southeast':'sureste','south':'sur','southwest':'suroeste','west':'oeste','northwest':'noroeste','north':'norte','northeast':'noreste',
  // bitácora
  'LOGBOOK · EVERYTHING ON ONE PAGE':'CUADERNO DE BITÁCORA · TODO EN UNA PÁGINA',
  'An industrial engineer who ended up between consulting, startups and vibe coding. <strong>I want to start a company</strong>; everything on this page is the preparation.':'Ingeniero industrial que acabó entre consultoría, startups y vibe coding. <strong>Quiero fundar una startup</strong>; todo lo de esta página es la preparación.',
@@ -383,6 +441,108 @@ const ES={
 };
 let idioma='en';try{idioma=localStorage.getItem('idioma')==='es'?'es':'en'}catch(e){}
 const L=x=>idioma==='es'&&ES[x]||x;
+const D=t=>t[idioma==='es'?1:0];   // texto doble [inglés, español]
+
+// Álvaro en persona te recibe en cada isla y te lleva andando a cada sitio. Habla en primera persona; lo que cuenta
+// son los hitos de la isla, con los mismos datos. Cada «sitio» es un objeto de la isla (su posición, en FOCOS).
+// [inglés, español]
+const GUIA={
+ estudios:{
+  hola:[['Hey, you made it! I’m Álvaro.','¡Hey, has llegado! Soy Álvaro.'],
+        ['This is where my story starts. Come on, I’ll show you around.','Aquí empieza mi historia. Ven, te enseño la isla.']],
+  temas:[
+   {q:['Show me the campus','Enséñame el campus'],h:0,r:[
+     ['This is ICAI, in Madrid. I started here in 2021.','Esto es ICAI, en Madrid. Empecé aquí en 2021.'],
+     ['I did Industrial Engineering and Business Administration at the same time.','Hice Ingeniería Industrial y ADE a la vez.'],
+     ['Then I stayed on for the MSc in Industrial Engineering. I finish in 2027.','Luego me quedé para el Máster en Ingeniería Industrial. Termino en 2027.']]},
+   {q:['What’s the red brick building?','¿Qué es el edificio de ladrillo rojo?'],h:1,r:[
+     ['This is my little corner of Boston.','Este es mi rincón de Boston.'],
+     ['I spent a full year at Boston University, from 2024 to 2025.','Pasé un año completo en Boston University, de 2024 a 2025.'],
+     ['I joined three consulting and finance clubs there. That year is in my trophy case.','Allí me metí en tres clubes de consultoría y finanzas. Ese año está en mi vitrina.']]},
+   {q:['Why is that flag gold?','¿Por qué esa bandera es dorada?'],h:2,r:[
+     ['That one’s for the Excellence Scholarship from the Madrid regional government.','Esa es por la Beca de Excelencia de la Comunidad de Madrid.'],
+     ['I got it two years running, in 2024 and 2025.','Me la dieron dos años seguidos, en 2024 y 2025.']]},
+   {q:['What’s in that little lab?','¿Qué hay en ese laboratorio?'],h:3,r:[
+     ['My thesis. I worked on 3D-printed porous scaffolds for bone regeneration.','Mi TFG. Trabajé con scaffolds porosos impresos en 3D para regenerar hueso.'],
+     ['We tested them up to one million cycles. You can see the pores in the photos.','Los ensayamos hasta un millón de ciclos. Los poros se ven en las fotos.']]}]},
+ trabajo:{
+  hola:[['Hey, welcome to Work!','¡Hey, bienvenido a Trabajo!'],
+        ['Two towers and a startup office. I’ve worked in all three. Pick one and we’ll walk over.','Dos torres y la oficina de una startup. He trabajado en las tres. Elige una y vamos.']],
+  temas:[
+   {q:['The purple tower','La torre morada'],h:0,r:[
+     ['This is Accenture. I was here in the summer of 2025.','Esto es Accenture. Estuve aquí el verano de 2025.'],
+     ['I worked on digital transformation in shipbuilding. There’s a submarine in the photos.','Trabajé en transformación digital del sector naval. Hay un submarino en las fotos.']]},
+   {q:['The tall green tower','La torre verde, la alta'],h:1,r:[
+     ['BCG. I spent the summer of 2026 here, as a Visiting Associate in Private Equity.','BCG. Pasé aquí el verano de 2026, como Visiting Associate en Private Equity.'],
+     ['I designed a web scraper for 100K+ products, end to end, and helped with the pricing strategy.','Diseñé de principio a fin un web scraper de más de 100.000 productos y ayudé con la estrategia de pricing.'],
+     ['When it ended, they made me a full-time offer.','Al acabar, me ofrecieron incorporarme.']]},
+   {q:['The greenhouse','El invernadero'],h:2,r:[
+     ['This is Laborai, a startup that simplifies paperwork with AI.','Esto es Laborai, una startup que simplifica trámites con IA.'],
+     ['I’ve been their Founder’s Associate since September 2026. It’s where I work right now.','Soy su Founder’s Associate desde septiembre de 2026. Es donde trabajo ahora.']]}]},
+ babyvc:{
+  hola:[['Hey! Welcome to Baby VC.','¡Hey! Bienvenido a Baby VC.'],
+        ['A stage and a half-built rocket. Come, I’ll show you.','Un escenario y un cohete a medias. Ven, te lo enseño.']],
+  temas:[
+   {q:['The rocket','El cohete'],h:0,r:[
+     ['I joined Baby VC as a fellow in March 2026.','Entré en Baby VC como fellow en marzo de 2026.'],
+     ['It was a 10-week venture capital bootcamp. That’s where it all took off.','Era un bootcamp de capital riesgo de 10 semanas. Ahí despegó todo.']]},
+   {q:['The string of lights','Las bombillas'],h:1,r:[
+     ['Six months later I became Community Lead in Madrid. That was August 2026.','Seis meses después pasé a ser Community Lead en Madrid. Fue en agosto de 2026.'],
+     ['Now I run the next bootcamp, with funds such as Kfund, Adara and Enzo Ventures.','Ahora organizo el siguiente bootcamp, con fondos como Kfund, Adara y Enzo Ventures.']]},
+   {q:['The stage','El escenario'],h:2,r:[
+     ['This is where we held Founders Day, on 21 November 2026.','Aquí hicimos el Founders Day, el 21 de noviembre de 2026.'],
+     ['100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.','Más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.'],
+     ['I opened it. There are photos.','Lo abrí yo. Hay fotos.']]}]},
+ startup:{
+  hola:[['You found it, even in this fog.','Lo has encontrado, incluso con esta niebla.'],
+        ['Nothing’s built here yet. This is where I’m heading.','Aquí aún no hay nada construido. Hacia aquí voy.']],
+  temas:[
+   {q:['The blank flag','La bandera en blanco'],h:2,r:[
+     ['I want to start a company.','Quiero fundar una startup.'],
+     ['The flag is still blank. Everything else on this map is the preparation.','La bandera sigue en blanco. Todo lo demás del mapa es la preparación.']]},
+   {q:['The scaffolding','Los andamios'],h:0,r:[
+     ['Next on my list: The Exponential Fellowship. ;)','Lo siguiente en mi lista: la Exponential Fellowship. ;)'],
+     ['And a Stanford MBA.','Y un MBA en Stanford.']]}]},
+ proyectos:{
+  hola:[['Hey! Welcome to my shipyard.','¡Hey! Bienvenido a mi astillero.'],
+        ['Every boat here is something I built. The big slipway is still empty: mine goes there.','Cada barco de aquí lo he construido yo. La grada grande sigue libre: ahí va la mía.']],
+  temas:[
+   {q:['The big boat','El barco grande'],h:0,r:[
+     ['This is Daro, my own personal assistant.','Este es Daro, mi propio asistente personal.'],
+     ['It runs on a mini PC at home, on free models, with 1,400+ tests.','Corre en un mini PC en casa, con modelos gratuitos y más de 1.400 tests.']]},
+   {q:['The green light','La luz verde'],h:1,r:[
+     ['That light means it’s live. It’s Finales ICAI, a study site for the master’s finals.','Esa luz quiere decir que está en marcha. Es Finales ICAI, una web de estudio para los finales del máster.'],
+     ['It’s public and people use it. The link is below.','Es pública y se usa. El enlace está abajo.']]},
+   {q:['The boat with black sails','El barco de velas negras'],h:2,r:[
+     ['That’s Black Swan, a daily word game.','Ese es Black Swan, un juego diario de palabras.'],
+     ['The rarest valid answer wins. Seven prompts a day, the same for everyone.','Gana la respuesta válida más rara. Siete preguntas al día, las mismas para todos.'],
+     ['Give it a try. The link is below.','Pruébalo. El enlace está abajo.']]}]},
+ libre:{
+  hola:[['Hey! This is where I go off the clock.','¡Hey! Aquí vengo cuando no trabajo.'],
+        ['A running track, a gym and a lighthouse full of books. Where to?','Una pista de atletismo, un gimnasio y un faro lleno de libros. ¿Adónde vamos?']],
+  temas:[
+   {q:['The running track','La pista'],h:0,r:[
+     ['I ran my first marathon in Madrid, in 2026.','Corrí mi primer maratón en Madrid, en 2026.'],
+     ['It’s one of my trophies.','Es uno de mis trofeos.']]},
+   {q:['The gym','El gimnasio'],h:1,r:[
+     ['My bench press is at 92 kg.','Estoy en 92 kg en press de banca.'],
+     ['I’m on my way to 100.','Voy camino de los 100.']]},
+   {q:['The lighthouse','El faro'],h:2,r:[
+     ['There’s a library inside. I read mostly historical fiction: Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot.','Dentro hay una biblioteca. Leo sobre todo novela histórica: Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot.'],
+     ['Right now I’m reading Nexus and No One Works Here.','Ahora mismo leo Nexus y No One Works Here.']]}]},
+};
+const CHARLA_COMUN={
+ rol:['ÁLVARO','ÁLVARO'],
+ otra:[['You’re back! Where do you want to go?','¡Has vuelto! ¿Adónde quieres ir?']],
+ camino:[['Come on, it’s this way.','Ven, es por aquí.'],['Follow me.','Sígueme.'],['This way!','¡Por aquí!']],
+ vuelta:['Let’s head back to your boat.','Volvamos a tu barco.'],
+ donde:['Where should I sail next?','¿Adónde navego ahora?'],adios:['Back to the boat','Volver al barco'],
+ chao:['Thanks for stopping by. See you!','Gracias por pasarte. ¡Nos vemos!'],
+ mas:['ANYWHERE ELSE?','¿ALGÚN SITIO MÁS?'],pide:['WHERE TO?','¿ADÓNDE VAMOS?'],
+ sig:['Next on my route is {x}. Head {d} and follow the dotted line.','Lo siguiente en mi ruta es {x}. Ve hacia el {d} y sigue la línea de puntos.'],
+ resto:['You haven’t seen {x} yet. It’s to the {d}.','Aún no has visto {x}. Está hacia el {d}.'],
+ todo:['You’ve seen all my islands. Thanks for coming!','Has visto todas mis islas. ¡Gracias por venir!'],
+};
 
 /* ============================== MUNDO ============================== */
 const MUNDO={w:1440,h:800}, EX=6.25, EY=4.17, EB=2.6, EA=2;   // tres pantallas y media de ancho: de punta a punta, unos 20 s
@@ -527,6 +687,7 @@ function mover(dt){
         if((ex*n.x+ey*n.y)/d>.05){if(!barco.lado)barco.lado=(-n.y*ex+n.x*ey)>=0?1:-1;quiero=Math.atan2(n.x*barco.lado,-n.y*barco.lado);gas=1}else barco.lado=0}
       else barco.lado=0}}
   barco.roce=Math.max(0,(barco.roce||0)-dt);
+  if(charla&&quiero===null){barco.vx*=Math.exp(-3*dt);barco.vy*=Math.exp(-3*dt)}
   const vel=Math.hypot(barco.vx,barco.vy);
   if(quiero!==null){
     const da=((quiero-barco.a+Math.PI*3)%(Math.PI*2))-Math.PI;
@@ -560,10 +721,12 @@ function seguir(dt){
   const la=QUIETO?0:B.adelanto;
   let tx=barco.x+lim(barco.vx*la,-46,46),ty=barco.y+lim(barco.vy*la,-30,30);
   if(cerca){tx+=(cerca.x-tx)*.3;ty+=(cerca.y-ty)*.3}        // al llegar, la cámara se arrima a la isla
-  const k=1-Math.exp(-dt*B.seguir);
+  if(charla){const px=(alvaro.x+(yo.ve?yo.x:alvaro.x))/2,py=(alvaro.y+(yo.ve?yo.y:alvaro.y))/2-8,f=charla.foco;   // en la charla, la cámara os sigue de cerca
+    tx=f?(px+f.x)/2:px;ty=f?(py+f.y)/2:py}
+  const k=1-Math.exp(-dt*(charla?3:B.seguir));
   cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;
-  const abierto=!!panel;                                     // el panel nunca tapa el barco: se corre el ancla
-  const ax=W/2-(abierto&&!movil?180/S:0),ay=H/2-(abierto&&movil?H*.2:0);
+  const abierto=!!panel&&!charla;                            // el panel nunca tapa el barco: se corre el ancla
+  const ax=W/2-(abierto&&!movil?180/S:0),ay=charla?H*(movil?.3:.36):H/2-(abierto&&movil?H*.2:0);
   cam.ax+=(ax-cam.ax)*k;cam.ay+=(ay-cam.ay)*k;
   if(W<MUNDO.w)cam.x=lim(cam.x,cam.ax,MUNDO.w-(W-cam.ax));
   if(H<MUNDO.h)cam.y=lim(cam.y,Math.min(cam.ay,H/2),MUNDO.h-H/2);
@@ -581,7 +744,7 @@ const P={r(x,y,w,h,c){const X=Math.round(ox+x*EA),Y=Math.round(oy+y*EA);if(apare
   arbol(x,y,c='#1f7a3d'){P.r(x,y-4,3,3,c);P.r(x+1,y-5,1,1,c);P.r(x+1,y-1,1,2,'#5b3b1c')},
   casa(x,y,w,h,p,t){P.r(x,y,w,h,p);P.r(x-1,y-2,w+2,2,t);P.r(x+1,y+1,1,1,'#ffe9a6');if(w>4)P.r(x+w-2,y+1,1,1,'#ffe9a6')},
   torre(x,y,w,h,c,l='#ffe9a6'){P.r(x,y,w,h,c);for(let j=1;j<h-1;j+=2)for(let i=1;i<w-1;i+=2)P.r(x+i,y+j,1,1,l)},
-  bandera(x,y,c){P.r(x,y-7,1,7,'#eef2ff');P.r(x+1+(Math.floor(reloj*4)&1?0:0),y-7,3,2,c)}};
+  bandera(x,y,c){P.r(x,y-7,1,7,'#eef2ff');const f=Math.floor(reloj*3+x*.7)&1;P.r(x+1,y-7,f?3:2,1,c);P.r(x+1,y-6,f?2:3,1,c);if(f)P.r(x+3,y-6+0,1,1,c)}};
 const ADORNO={
  puerto(p,x,y){p.r(x-22,y+3,9,2,'#8a5a2b');p.r(x-22,y+5,1,2,'#5b3b1c');p.r(x-16,y+5,1,2,'#5b3b1c');
   p.casa(x-9,y-2,5,4,'#f1dfb8','#e0a94a');p.casa(x-1,y+1,5,4,'#f1dfb8','#c9843a');p.casa(x+9,y+5,4,3,'#f1dfb8','#e0a94a');
@@ -589,7 +752,7 @@ const ADORNO={
  arcade(p,x,y){p.r(x-11,y-6,14,9,'#12123a');p.r(x-11,y-7,14,1,'#ff4fd8');p.r(x-10,y-4,12,1,'#3df2ff');p.r(x-9,y-1,2,3,'#ffd23f');p.r(x-5,y-1,2,3,'#3df2ff');p.r(x-1,y-1,2,3,'#ff4fd8');
   p.r(x+6,y+1,4,6,'#1a1a4a');p.r(x+7,y+2,2,2,'#58e08a');p.r(x+7,y+5,2,1,'#ff5a5f');p.r(x-14,y+6,5,2,'#cfd6ff');p.r(x-13,y+4,3,2,'#ffd23f');p.bandera(x+12,y-2,'#ff4fd8')},
  icai(p,x,y){p.casa(x-14,y-6,9,7,'#c8553d','#7d2f22');p.casa(x-3,y-3,10,8,'#d2654b','#7d2f22');p.torre(x+10,y-17,5,13,'#b04832');p.r(x+9,y-19,7,2,'#7d2f22');p.r(x+12,y-22,1,3,'#eef2ff');
-  p.casa(x-16,y+7,7,5,'#c8553d','#7d2f22');p.arbol(x-21,y+2);p.arbol(x+18,y-3);p.arbol(x+2,y+11);p.arbol(x+22,y-8);p.bandera(x+20,y+4,'#ffd23f')},
+  p.casa(x-16,y+7,7,5,'#c8553d','#7d2f22');p.r(x-20,y+8,1,1,'#cfd6ff');p.r(x-20,y+9,2,1,'#22264f');p.r(x-19,y+10,1,1,'#22264f');p.r(x-21,y+11,3,1,'#22264f');p.arbol(x-21,y+2);p.arbol(x+18,y-3);p.arbol(x+2,y+11);p.arbol(x+22,y-8);p.bandera(x+20,y+4,'#ffd23f')},
  boston(p,x,y){p.casa(x-10,y-4,6,6,'#b3262e','#5a1418');p.casa(x-2,y-6,7,8,'#9c2028','#5a1418');p.torre(x+8,y-9,4,10,'#b3262e');
   p.arbol(x-15,y+6,'#f08a24');p.arbol(x+14,y+2,'#e85d04');p.arbol(x-6,y+8,'#ffba08');p.arbol(x+4,y+6,'#f08a24');p.r(x-14,y+10,7,3,'#cfe8ff');p.bandera(x+16,y-3,'#e0343c')},
  consultoria(p,x,y){p.torre(x-9,y-12,6,14,'#7b3fe4','#e9dcff');p.torre(x+2,y-18,7,21,'#1f9d6b','#c8ffe6');p.r(x-3,y-6,5,1,'#cfd6ff');p.arbol(x-13,y+5);p.arbol(x+12,y+6);p.bandera(x+12,y-2,'#3df2ff')},
@@ -602,7 +765,7 @@ const ADORNO={
   p.r(x-18,y-8,5,4,'#a9774a');p.r(x-19,y-10,7,2,'#5b3b1c')},
  estudios(p,x,y){ADORNO.icai(p,x,y);p.casa(x+25,y+3,6,6,'#b3262e','#5a1418');p.arbol(x+33,y+7,'#f08a24');p.arbol(x+28,y+12,'#e85d04');p.bandera(x+34,y+1,'#e0343c')},   // el campus de ICAI y, al lado, el ladrillo rojo de Boston
  libre(p,x,y){ADORNO.deporte(p,x-4,y);ADORNO.faro(p,x+25,y-3)},   // pista de atletismo y gimnasio; al lado, el faro-biblioteca
- proyectos(p,x,y){ADORNO.astillero(p,x,y)},
+ proyectos(p,x,y){ADORNO.astillero(p,x,y);p.r(x+12,y+3,8,2,'#3b2a20');p.r(x+13,y+5,6,1,'#22264f');p.r(x+15,y-4,1,7,'#5b3b1c');p.r(x+16,y-3,3,5,'#151530');p.r(x+16,y-3,1,1,'#3a3a6a')},   // el astillero y, en seco, el Black Swan
  trabajo(p,x,y){ADORNO.consultoria(p,x+5,y);p.r(x-18,y+3,8,5,'#3b2a7a');p.r(x-17,y+4,6,3,'#b9a4ff');p.r(x-18,y+2,8,1,'#9b5cff');p.r(x-15,y+5,1,2,'#58e08a');p.r(x-13,y+5,1,2,'#58e08a');p.bandera(x-20,y+3,'#9b5cff')},   // las dos torres (Accenture y BCG) y el invernadero de Laborai
  startup(p,x,y){p.r(x-8,y+1,16,1,'#5a7df2');for(let k=0;k<5;k++)p.r(x-8+k*4,y-5,1,6,'#c3d0ff');p.r(x-8,y-5,17,1,'#c3d0ff');p.r(x+1,y-13,1,8,'#eef2ff');p.r(x+2,y-13,4,3,'#ffffff')},   // andamios vacíos y una bandera en blanco
  deporte(p,x,y){for(let a=0;a<360;a+=3)p.r(x+Math.cos(a*Math.PI/180)*19,y+Math.sin(a*Math.PI/180)*9,1,1,'#e85d04');
@@ -614,6 +777,115 @@ const ADORNO={
  faro(p,x,y){p.r(x+1,y-18,5,16,'#eef2ff');p.r(x+1,y-14,5,2,'#e63946');p.r(x+1,y-9,5,2,'#e63946');p.r(x+1,y-4,5,2,'#e63946');p.r(x,y-20,7,2,'#22264f');p.r(x+2,y-22,3,2,'#ffd23f');
   p.r(x-8,y+1,5,4,'#d9c9a3');p.r(x-9,y-1,7,2,'#7a4a22')},
 };
+/* ============================== HABITANTES ==============================
+   8 × 12 píxeles cada uno. k contorno, s piel, m boca; el resto de letras, los colores de cada cual.      */
+const PIEL={k:'#12122a',s:'#e8b98a',m:'#7a3b2e'};
+const FIGURAS={
+ estudios:{c:{h:'#c9ccd6',g:'#22264f',c:'#c8553d',w:'#f1dfb8',p:'#3b2a20',a:'#3df2ff'},px:[   // la profesora, con moño, gafas y un libro
+  '...hh...','..hhhh..','.hssssh.','.gkggkg.','.ssssss.','..smms..','.cwccwc.','sccccaaa','s.cccaaa','..pppp..','..p..p..','.kk..kk.']},
+ trabajo:{c:{h:'#2a1a12',c:'#22264f',w:'#eef2ff',a:'#1f9d6b',p:'#22264f',b:'#7a4a22'},px:[    // el consultor, con traje y maletín
+  '..hhhh..','.hhhhhh.','.hssssh.','.skssks.','.ssssss.','..smms..','.ccwacc.','sccwaccs','s.cccc.s','..pppp.b','..p..pbb','.kk..kk.']},
+ babyvc:{c:{h:'#ffd23f',c:'#ff3fa4',w:'#3a1030',a:'#cfd6ff'},px:[                             // la del cohete: casco y llave inglesa
+  '..hhhh..','.hhhhhh.','hhhhhhhh','.skssks.','.ssssss.','..smms..','.cwccwca','scccccca','s.cccc.a','..cccc..','..c..c..','.kk..kk.']},
+ startup:{c:{h:'#8fa8ff',d:'#5a7df2',a:'#ffd23f'},px:[                                         // el vigía: capa y catalejo
+  '..hhhh..','.hhhhhh.','hhsssshh','hskssksh','hhsssshh','.hsmmsh.','.hdhhdh.','shhhhhaa','shhhhhh.','.hhhhhh.','.dhhhhd.','.kk..kk.']},
+ proyectos:{c:{h:'#2ec4b6',b:'#7a4a22',c:'#d8a15c',p:'#1f4d8f',x:'#cfd6ff',a:'#5b3b1c'},px:[   // el carpintero: pañuelo, barba y martillo
+  '..hhhh..','.hhhhhhh','.hssssh.','.skssks.','.sbbbbs.','..bmmb..','.cpccpcx','scppppca','s.pppp.a','..pppp..','..p..p..','.kk..kk.']},
+ alvaro:{c:{h:'#2a1a12',c:'#1b2a6b',w:'#eef2ff',p:'#3d5a8a'},px:[                                // Álvaro: chaqueta azul y vaqueros
+  '..hhhh..','.hhhhhh.','.hssssh.','.skssks.','.ssssss.','..smms..','.cwwwwc.','scwwwwcs','s.cccc.s','..pppp..','..p..p..','.kk..kk.']},
+ visitante:{c:{w:'#eef2ff',y:'#ffd23f',h:'#7a4a22',c:'#2a3aa8',p:'#22264f'},px:[                   // tú: un marinero con gorra
+  '..wwww..','.wwyyww.','.hssssh.','.skssks.','.ssssss.','..smms..','.cwcwcw.','scwcwcws','s.wcwc.s','..pppp..','..p..p..','.kk..kk.']},
+ libre:{c:{h:'#22264f',w:'#eef2ff',g:'#c9ccd6',c:'#ffd23f',p:'#22264f',a:'#ff9f1c'},px:[      // el farero: gorra, barba blanca y farol
+  '.hhhhhh.','hwwwwwwh','.gssssg.','.skssks.','.swwwws.','..wmmw..','.cccccc.','sccccccs','s.cccc.a','..cccc.a','..p..p..','.kk..kk.']},
+};
+// o.habla: mueve la boca · o.parpadea: cierra los ojos · o.saluda: levanta el brazo · o.paso: anda · o.espejo: mira a la izquierda
+function pintarFigura(c2,id,x,y,o={}){
+  const f=FIGURAS[id];
+  for(let r=0;r<(o.filas||12);r++)for(let q=0;q<8;q++){
+    let ch=r===11&&o.paso?'.kk...k.'[q]:f.px[r][q];
+    if(o.saluda&&q===0){if(r===7||r===8)ch='.';if(r===5)ch='s';if(r===6)ch=f.px[6][1]}
+    if(ch==='.')continue;
+    if(ch==='k'&&r===3&&o.parpadea)ch='s';
+    if(ch==='m'&&o.habla)ch='k';
+    c2.fillStyle=f.c[ch]||PIEL[ch]||'#f0f';c2.fillRect(x+(o.espejo?7-q:q),y+r-(o.paso&&r<11?1:0),1,1);
+  }
+}
+const sitio=i=>({x:i.x+18,y:i.y+i.ry-8});   // dónde está el habitante: en la orilla, a la derecha del muelle (los pies)
+
+/* ============================== VIDA EN LAS ISLAS ==============================
+   Lo que hace que una isla parezca habitada: hierba y flores, guijarros en la playa, un camino de arena hasta el
+   muelle, humo en las chimeneas, gente paseando, el haz del faro y las bombillas del escenario. Todo se calcula una
+   vez (lo fijo) o sale del reloj (lo que se mueve); nada de esto es contenido.                                    */
+const cercana=(x,y)=>ISLAS.reduce((a,b)=>Math.hypot((x-a.x)/a.rx,(y-a.y)/a.ry)<Math.hypot((x-b.x)/b.rx,(y-b.y)/b.ry)?a:b);
+for(const i of ISLAS){
+  const verde=i.g[0]===V,arena=i.id==='proyectos'||i.id==='libre';
+  i.deco=[];
+  for(let k=0;k<160;k++){
+    const x=Math.round(i.x+(azar(k,i.x*3+1)*2-1)*i.rx*1.25),y=Math.round(i.y+(azar(k,i.y*7+2)*2-1)*i.ry*1.25),f=campo(x,y);
+    if(cercana(x,y)!==i)continue;
+    const t=azar(k,99);
+    if(f>.32){
+      if(verde)i.deco.push(t<.55?[x,y,1,2,'#2f8a4a']:t<.8?[x,y,1,1,['#ff4fd8','#ffd23f','#eef2ff','#ff5a5f'][k%4]]:[x,y,2,1,'#7fdc8c']);
+      else if(arena)i.deco.push(t<.5?[x,y,1,1,'#b8955a']:t<.75?[x,y,1,2,'#6fae5c']:[x,y,2,1,'#e9d29b']);
+      else i.deco.push(t<.6?[x,y,1,1,'#c3d0ff']:[x,y,1,1,'#eef2ff']);
+    }else if(f>.04&&f<.16&&t<.5)i.deco.push(t<.25?[x,y,2,2,'#8c93a8']:[x,y,1,1,'#f4f1e8']);   // guijarros y conchas en la orilla
+  }
+}
+const CHIMENEAS={estudios:[[-19,-14],[3,-8],[-28,10]],proyectos:[[-33,-20]],libre:[[37,-6]]};
+function pintarVida(i,x,y){
+  // humo: tres bocanadas por chimenea, que suben, se ensanchan y se deshacen
+  for(const [cx,cy] of CHIMENEAS[i.id]||[])for(let k=0;k<3;k++){const t=(reloj*.32+k/3+cx*.013)%1,
+    px=x+cx+Math.round(t*7+Math.sin(t*7)*1.5),py=y+cy-Math.round(t*18),s=t<.35?1:2;
+    if(t>.7&&((px+py)&1))continue;R(px,py,s,s,t<.45?'#eef2ff':'#a9b6f5')}
+  // gente paseando por la isla
+  if(i.id!=='startup')for(let k=0;k<2;k++){
+    const v=.22+k*.09,fase=reloj*v+i.x*.01+k*2.1,px=Math.round(i.x+(k?-1:1)*i.rx*.12+Math.sin(fase)*i.rx*.36),py=Math.round(i.y+i.ry*(.38+.16*k));
+    if(campo(px,py)<.06)continue;
+    const sx=px-i.x+x,sy=py-i.y+y,paso=Math.floor(reloj*6+k)&1,ropa=['#3df2ff','#ff4fd8','#ffd23f','#58e08a'][(k+i.x)%4];
+    R(sx-1,sy,4,1,'#0a1560');R(sx,sy-6,2,1,k?'#2a1a12':'#7a4a22');R(sx,sy-5,2,1,'#e8b98a');R(sx,sy-4,2,2,ropa);
+    R(sx+(paso?0:1),sy-2,1,2,'#22264f');R(sx+(paso?1:0),sy-2,1,1,'#22264f')}
+  if(i.id==='libre'){                                         // el haz del faro barre el mar
+    const lx=x+57,ly=y-48,a=reloj*.9,ca=Math.cos(a),sa=Math.sin(a);
+    for(let d=3;d<90;d++){const w=Math.round(1+d*.13);for(let s=-w;s<=w;s++){const px=Math.round(lx+ca*d-sa*s),py=Math.round(ly+(sa*d+ca*s)*.6);
+      if((d>22&&((px+py)&1))||(d>55&&((px*3+py)&2)))continue;R(px,py,1,1,d<22?'#fff6c2':'#ffe9a6')}}
+    if(Math.floor(reloj*4)&1)R(lx-1,ly-1,3,2,'#fff6c2')}
+  if(i.id==='babyvc')for(let k=0;k<6;k++){const on=(Math.floor(reloj*3)+k)%3===0;   // las bombillas del escenario se encienden por turnos
+    if(on){const bx=x+(-12+k*2+(k%2))*EA,by=y+(-6+(k%2))*EA;R(bx-1,by-1,4,1,'#fff6c2');R(bx,by,2,4,'#fff')}}
+  if(i.id==='babyvc'){const t=reloj*2%1;R(x+19-Math.round(t*6),y-4+Math.round(t*3),2,2,t<.6?'#eef2ff':'#a9b6f5');R(x+21+Math.round(t*6),y-4+Math.round(t*3),2,2,t<.6?'#eef2ff':'#a9b6f5')}   // vapor del cohete
+}
+function pintarMuelle(i,x,y){                                 // tablones, pilotes, un farol y una barca amarrada
+  const my=y+Math.round(i.ry)-6,bote=QUIETO?0:Math.round(Math.sin(reloj*2+i.x)*.7);
+  for(let k=0;k<26;k++)R(x-2,my+k,5,1,k%3===2?'#6b4423':(k%3?'#a9774a':'#b98a5a'));
+  for(let k=6;k<26;k+=7){R(x-3,my+k,1,4,'#4a2e14');R(x+3,my+k,1,4,'#4a2e14');R(x-3,my+k+4,1,1,'#0a1560');R(x+3,my+k+4,1,1,'#0a1560')}
+  R(x+3,my+18,1,7,'#3b2a20');const luz=Math.floor(reloj*5+i.x)%7?'#ffd23f':'#ff9f1c';R(x+2,my+16,3,2,luz);
+  if(!((Math.floor(reloj*2))&1)){R(x+1,my+15,1,1,'#fff6c2');R(x+5,my+17,1,1,'#fff6c2')}
+  R(x+6,my+14+bote,7,1,'#5b3b1c');R(x+6,my+15+bote,7,2,'#8a5a2b');R(x+7,my+15+bote,5,1,'#c9a06c');R(x+6,my+17+bote,7,1,'#0a1560');R(x+4,my+15,2,1,'#d9c9a3');
+}
+function pintarCamino(i,x,y){                                 // de la cabeza del muelle hacia el centro de la isla
+  if(i.futuro)return;
+  const y0=y+Math.round(i.ry)-6,y1=y+Math.round(i.ry*.25);
+  for(let py=y1;py<y0;py++){const ox2=Math.round(Math.sin(py*.15)*2);R(x-2+ox2,py,4,1,(py&3)?'#e6d19a':'#d9bf7f')}
+}
+// adónde mira la cámara cuando el habitante habla de un tema: el objeto de la isla que representa ese hito
+const FOCOS={estudios:[[-6,-4],[56,10],[42,-6],[-25,18]],trabajo:[[-2,-10],[21,-15],[-28,10]],babyvc:[[19,-18],[-11,-11],[-11,0]],
+  startup:[[6,-20],[0,-4]],proyectos:[[-1,-12],[-30,-48],[32,2]],libre:[[-8,4],[10,-10],[57,-28]]};
+// el habitante: vive en su sitio, da algún paseíto y, cuando llegas, baja a la orilla a recibirte
+for(const i of ISLAS){const s=sitio(i);i.npc={x:s.x,y:s.y,casa:s,t:null,dir:-1,anda:0,espera:2+azar(i.x,3)*4}}
+function puntoDeEncuentro(i){                                 // el punto de la orilla más cerca de tu barco
+  const h=esperaEn(i),dx=barco.x-h.x,dy=barco.y-h.y,d=Math.hypot(dx,dy)||1;let m={x:h.x,y:h.y};
+  for(let s=0;s<Math.min(d,160);s+=2){const p={x:h.x+dx/d*s,y:h.y+dy/d*s};if(campo(p.x,p.y)>.18)m=p;else if(s>10)break}
+  return{x:Math.round(m.x),y:Math.round(m.y)};
+}
+function andarHabitantes(dt){
+  for(const i of ISLAS){const n=i.npc;                       // los vecinos dan paseítos cerca de su casa
+    if(!n.t){n.espera-=dt;if(n.espera<0){n.espera=3+Math.random()*5;n.t={x:n.casa.x+Math.round((Math.random()*2-1)*8),y:n.casa.y+Math.round(Math.random()*2-1)}}}
+    if(n.t){const dx=n.t.x-n.x,dy=n.t.y-n.y,d=Math.hypot(dx,dy),v=12*dt;
+      if(d<=v){n.x=n.t.x;n.y=n.t.y;n.t=null;n.anda=0}else{n.x+=dx/d*v;n.y+=dy/d*v;n.anda+=dt;if(Math.abs(dx)>.5)n.dir=dx>0?1:-1}}}
+  caminar(alvaro,dt,30);caminar(yo,dt,30);
+  if(charla&&!charla.andando&&!alvaro.ruta.length){alvaro.dir=yo.x>alvaro.x?1:-1;yo.dir=alvaro.x>yo.x?1:-1}   // parados, os miráis
+  else if(!charla&&cerca&&alvaro.isla===cerca&&!alvaro.ruta.length)alvaro.dir=barco.x>alvaro.x?1:-1;
+}
+
 function pintarBarco(cx,cy,ang){
   const co=Math.cos(ang),si=Math.sin(ang),bote=QUIETO?0:Math.round(Math.sin(reloj*2.2)*.8);cy+=bote;
   for(let j=-9;j<=9;j++)for(let i=-10;i<=10;i++){
@@ -636,14 +908,31 @@ function pintarMundo(rx,ry,ax,ay){
   for(const i of ISLAS){const x=SX(i.x),y=SY(i.y);if(x<-140||x>W+140||y<-120||y>H+120)continue;
     ox=x;oy=y;
     const my=Math.round(i.ry)-6;                                // muelle de atraque
-    if(aparece>=1){R(x-1,y+my,3,26,'#8a5a2b');R(x-2,y+my+8,1,3,'#5b3b1c');R(x+2,y+my+20,1,3,'#5b3b1c');
+    if(aparece>=1){pintarCamino(i,x,y);for(const d of i.deco)R(d[0]-i.x+x,d[1]-i.y+y,d[2],d[3],d[4]);pintarMuelle(i,x,y);
       if(cerca===i&&!visitadas.has(i.id)&&Math.floor(reloj*3)&1)R(x-3,y+my+27,7,2,'#ffd23f')}
     ADORNO[i.id](P,0,0);
+    if(aparece>=1)pintarVida(i,x,y);
     i.tr.forEach((n,k)=>{if(ganados.has(n))return;const tx=x-i.tr.length*5+k*10,ty=y+Math.round(i.ry*.62),b=Math.floor(reloj*4+k)&3; // trofeos por recoger
       if(aparece<1)return;R(tx,ty-1,5,1,'#ffd23f');R(tx+2,ty-3,1,5,'#ffd23f');R(tx+2,ty-1,1,1,'#fff6c2');if(b===0){R(tx-1,ty-3,1,1,'#fff');R(tx+5,ty+1,1,1,'#fff')}});
     if(i.id==='proyectos'&&aparece>=1){const on=Math.floor(reloj*2)&1;                // baliza «en directo»
       R(x-30,y-52,1,14,'#eef2ff');R(x-32,y-56,5,4,on?'#58e08a':'#1f6b3f');if(on){R(x-34,y-54,1,1,'#58e08a');R(x-26,y-54,1,1,'#58e08a');R(x-30,y-58,1,1,'#58e08a')}}
   }
+  if(aparece>=1)for(const i of ISLAS){const n=i.npc,x=SX(n.x),y=SY(n.y);if(x<-20||x>W+20||y<-30||y>H+20)continue;   // los vecinos
+    R(x-4,y,8,1,'#0a1560');pintarFigura(ctx,i.id,x-4,y-12,{paso:n.t&&Math.floor(n.anda*8)&1,espejo:n.dir<0,parpadea:(reloj+i.x/97)%3.7<.12})}
+  if(aparece>=1&&alvaro.isla){                                  // Álvaro y tú, el de más abajo delante
+    const gente=[[alvaro,'alvaro'],...(yo.ve?[[yo,'visitante']]:[])].sort((a,b)=>a[0].y-b[0].y);
+    for(const [e,id] of gente){const x=SX(e.x),y=SY(e.y);R(x-4,y,8,1,'#0a1560');
+      const habla=e===alvaro&&charla&&charla.escribiendo&&!charla.andando&&Math.floor(reloj*10)&1;
+      pintarFigura(ctx,id,x-4,y-12,{paso:e.ruta.length&&Math.floor(e.anda*8)&1,espejo:e.dir<0,habla,parpadea:(reloj+(e===yo?1.3:0))%3.4<.12,
+        saluda:e===alvaro&&!charla&&cerca===alvaro.isla&&!e.ruta.length&&Math.floor(reloj*3)&1})}
+    const x=SX(alvaro.x),y=SY(alvaro.y),i=alvaro.isla;
+    if(charla&&!charla.andando&&!alvaro.ruta.length){const by=y-21;R(x-5,by,11,7,'#12122a');R(x-4,by+1,9,5,'#eef2ff');R(x-1,by+7,2,1,'#12122a');R(x,by+6,1,1,'#eef2ff');   // bocadillo: «…» mientras habla, «?» en el menú
+      if(charla.menu){R(x,by+2,2,1,'#22264f');R(x+1,by+3,1,1,'#22264f');R(x,by+4,1,1,'#22264f')}
+      else for(let k=0;k<3;k++)if(!charla.escribiendo||(Math.floor(reloj*6)%4)>k)R(x-3+k*3,by+3,1,1,'#22264f')}
+    else if(!charla&&!oidos.has(i.id)&&Math.floor(reloj*2)%3){R(x-3,y-22,5,7,'#000');R(x-2,y-23,5,7,'#ffd23f');R(x,y-22,1,3,'#1a1400');R(x,y-18,1,1,'#1a1400');R(x-1,y-16,1,1,'#ffd23f')}}
+  if(charla&&charla.foco&&aparece>=1){const x=SX(charla.foco.x),y=SY(charla.foco.y),b=QUIETO?0:Math.round(Math.abs(Math.sin(reloj*4))*3),e=Math.floor(reloj*3)&1?12:13;   // señala de qué habla
+    for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){R(x+sx*e-(sx>0?2:0),y+sy*e-(sy>0?0:0),3,1,'#ffd23f');R(x+sx*e-(sx>0?0:0),y+sy*e-(sy>0?2:0),1,3,'#ffd23f')}
+    const ay2=y-e-9-b;R(x-3,ay2,7,1,'#000');R(x-3,ay2-1,7,1,'#ffd23f');R(x-2,ay2+1,5,1,'#ffd23f');R(x-1,ay2+2,3,1,'#ffd23f');R(x,ay2+3,1,1,'#ffd23f')}
   for(const i of ISLOTES){ox=SX(i.x);oy=SY(i.y);P.arbol(-2,1);P.bandera(2,0,'#ffd23f')}
   if(destino&&Math.floor(reloj*5)&1){const x=SX(destino.x),y=SY(destino.y);R(x-3,y,2,1,'#ffd23f');R(x+2,y,2,1,'#ffd23f');R(x,y-3,1,2,'#ffd23f');R(x,y+2,1,2,'#ffd23f')}
   pintarBarco(SX(barco.x),SY(barco.y),barco.a);
@@ -666,7 +955,13 @@ function etiquetar(rx,ry,ax,ay){for(const q of ETQ){
   const x=(q.x-rx+ax)*S,y=(q.y-ry+ay)*S,ve=estado==='mar'&&aparece>=1&&Math.hypot(q.x-barco.x,q.y-barco.y)<q.r&&x>-80&&x<innerWidth+80&&y>60&&y<innerHeight+20;
   q.e.style.display=ve?'block':'none';if(!ve)continue;
   q.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
-  q.e.classList.toggle('sel',q.o===cerca)}}
+  q.e.classList.toggle('sel',q.o===cerca)}
+  const ve=estado==='mar'&&aparece>=1&&!!cerca&&visitadas.has(cerca.id)&&!charla&&alvaro.isla===cerca;   // «E · HABLAR» sobre el habitante de la isla donde estás
+  etqHabla.style.display=ve?'block':'none';
+  if(ve){const s=alvaro;etqHabla.textContent=L(movil?'TAP TO TALK':'E · TALK');
+    etqHabla.style.transform=`translate(${Math.round((s.x-rx+ax)*S)}px,${Math.round((s.y-15-ry+ay)*S)}px) translate(-50%,-100%)`}}
+const etqHabla=document.createElement('button');etqHabla.className='etq habla';capa.appendChild(etqHabla);
+etqHabla.addEventListener('click',()=>hablar(cerca));
 const mini=document.getElementById('mini'),mc=mini.getContext('2d'),ME=mini.width/MUNDO.w;
 function pintarMini(){
   mc.fillStyle='#0a1560';mc.fillRect(0,0,mini.width,mini.height);
@@ -695,7 +990,7 @@ function ficha(i){
   pn.className='abierto';pn.innerHTML=`<button class="cerrar" aria-label="Close">X</button>
    <div class="fase">${L('ISLAND')} ${String(k).padStart(2,'0')} · ${L(i.fase)}</div><h3>${L(i.nombre)}</h3><p class="sub">${L(i.sub)}</p>${foto}`
    +i.h.map(h=>`<div class="hito">${h[2]?COPA:'<span class="p"></span>'}<div>${L(h[0])}<small>${L(h[1])}${h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${L('OPEN ↗')}</a>`:''}</small></div></div>`).join('')
-   +`<div class="pie-ficha"><button class="btn a" id="bAtracar" ${v?'disabled':''}>${L(v?'✓ VISITED':'E · GO TO ISLAND')}</button><small>${L(v?(i.tr.length?'Its trophies are in the trophy case':'Visited'):'Reach the shore and the island counts as visited')}</small></div>`;
+   +`<div class="pie-ficha">${v?`<button class="btn a" id="bHablar">${L('E · TALK')}</button>`:`<button class="btn a" id="bAtracar">${L('E · GO TO ISLAND')}</button>`}<small>${v?L('✓ VISITED')+' · '+L(i.tr.length?'Its trophies are in the trophy case':'Visited'):L('Reach the shore and the island counts as visited')}</small></div>`;
   panel={tipo:'ficha',isla:i};
 }
 function vitrina(){
@@ -704,7 +999,7 @@ function vitrina(){
   panel={tipo:'vitrina'};
 }
 function cerrarPanel(){if(panel&&panel.tipo==='ficha')descartada=panel.isla;pn.className=pn.className.replace('abierto','').trim();panel=null}
-pn.addEventListener('click',ev=>{if(ev.target.closest('.cerrar'))cerrarPanel();if(ev.target.closest('#bAtracar'))irAAtracar();
+pn.addEventListener('click',ev=>{if(ev.target.closest('.cerrar'))cerrarPanel();if(ev.target.closest('#bAtracar'))irAAtracar();if(ev.target.closest('#bHablar'))hablar(panel&&panel.isla);
   const col=ev.target.closest('.collage');if(col)explotar(col)});
 
 /* ============================== FOTOS: COLLAGE QUE EXPLOTA ==============================
@@ -770,13 +1065,129 @@ function atracar(){
   if(!k)avisar(L('ISLAND VISITED · ')+L(cerca.nombre));
   if(ganados.size===TROFEOS.length)setTimeout(()=>avisar(L('ALL TROPHIES · A SECRET ISLAND HAS APPEARED')),k*700+400);
   marcar();ficha(cerca);
+  const i=cerca;setTimeout(()=>{if(cerca===i&&!charla)hablar(i)},QUIETO?0:700);   // el habitante sale a recibirte
 }
 function proximidad(){
   let m=null,md=1;for(const i of ISLAS){const d=Math.hypot((barco.x-i.x)/(i.rx+72),(barco.y-i.y)/(i.ry+72));if(d<md){md=d;m=i}}
-  if(m!==cerca){cerca=m;
+  if(m!==cerca){cerca=m;callar();if(m){const e=esperaEn(m);alvaro.x=e.x;alvaro.y=e.y;alvaro.ruta=[];alvaro.isla=m}else alvaro.isla=null;
     if(m&&m!==descartada){if(!panel||panel.tipo==='ficha')ficha(m)}
     else if(!m){descartada=null;if(panel&&panel.tipo==='ficha'){pn.className='';panel=null}}}
 }
+
+/* ============================== CHARLA: PASEO CON ÁLVARO ==============================
+   Al llegar a una isla bajas del barco (tu marinero) y Álvaro sale a recibirte a la orilla. Te habla en primera
+   persona y te pregunta adónde ir; eliges un sitio y vais los dos andando hasta él, con la cámara pegada a vosotros.
+   Allí te lo cuenta. «Volver al barco» os lleva de vuelta a la orilla y subes a bordo.
+   Contra el «pulsar a ciegas»: el primer toque solo termina la frase; el siguiente no cuenta hasta que la frase
+   lleva un momento entera, el menú recién salido tampoco, y mientras andáis no se puede pasar de frase.          */
+let charla=null;const oidos=new Set(),hablados={};   // hablados: a qué sitios de cada isla ya has ido
+const cEl=document.getElementById('charla'),cDice=document.getElementById('cDice'),cOpc=document.getElementById('cOpc'),retrato=document.getElementById('retrato').getContext('2d');
+const RUMBOS=['east','southeast','south','southwest','west','northwest','north','northeast'];
+const alvaro={x:0,y:0,ruta:[],dir:1,anda:0,isla:null},yo={x:0,y:0,ruta:[],dir:1,anda:0,ve:false};
+const esperaEn=i=>({x:i.x-12,y:i.y+Math.round(i.ry)-9});   // donde te espera Álvaro: junto al muelle
+function rutaA(e,b,i){                                     // en línea recta si se puede ir por tierra; si no, pasando por el centro
+  const d=Math.hypot(b.x-e.x,b.y-e.y);let ok=true;
+  for(let s=4;s<d;s+=3)if(campo(e.x+(b.x-e.x)*s/d,e.y+(b.y-e.y)*s/d)<.08){ok=false;break}
+  e.ruta=ok?[b]:[{x:i.x,y:i.y+i.ry*.3},b];
+}
+function sitioJunto(f,i){                                  // dónde ponerse para mirar un objeto: justo delante, en tierra
+  const p={x:f.x,y:f.y+24};
+  for(let k=0;k<40&&campo(p.x,p.y)<.25;k++){p.x+=(i.x-p.x)*.12;p.y+=(i.y-p.y)*.12}
+  return{x:Math.round(p.x),y:Math.round(p.y)};
+}
+function caminar(e,dt,v){
+  if(!e.ruta.length){e.anda=0;return}
+  const t=e.ruta[0],dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy),p=v*dt;
+  if(d<=p){e.x=t.x;e.y=t.y;e.ruta.shift()}else{e.x+=dx/d*p;e.y+=dy/d*p;e.anda+=dt;if(Math.abs(dx)>.3)e.dir=dx>0?1:-1}
+}
+function despedida(i){
+  const queda=ISLAS.filter(o=>o!==i&&!visitadas.has(o.id));
+  if(!queda.length)return D(CHARLA_COMUN.todo);
+  const k=RUTA.indexOf(i.id),sig=k>=0&&RUTA[k+1]&&!visitadas.has(RUTA[k+1])?ISLAS.find(o=>o.id===RUTA[k+1]):null;
+  const o=sig||queda.reduce((a,b)=>Math.hypot(a.x-i.x,a.y-i.y)<Math.hypot(b.x-i.x,b.y-i.y)?a:b);
+  const d=RUMBOS[(Math.round(Math.atan2(o.y-i.y,o.x-i.x)/(Math.PI/4))+8)%8];
+  return D(sig?CHARLA_COMUN.sig:CHARLA_COMUN.resto).replace('{x}',L(o.n)).replace('{d}',L(d));
+}
+// una frase: t() da el texto en el idioma de ahora; h, el hito del que sale (su fecha y enlace van al pie)
+const frase=(t,h,fin)=>({t,h,fin});
+function hablar(i){
+  if(!i||!visitadas.has(i.id)||estado!=='mar')return;
+  if(charla&&charla.isla===i)return;
+  const g=GUIA[i.id],ya=oidos.has(i.id);oidos.add(i.id);destino=null;
+  if(alvaro.isla!==i){const e=esperaEn(i);alvaro.x=e.x;alvaro.y=e.y;alvaro.isla=i}
+  const orilla=puntoDeEncuentro(i);                         // bajas del barco a la orilla, y Álvaro viene a tu lado
+  yo.x=orilla.x;yo.y=orilla.y;yo.ruta=[];yo.ve=true;
+  const lado=alvaro.x<orilla.x?-9:9;rutaA(alvaro,{x:orilla.x+lado,y:orilla.y},i);
+  charla={isla:i,orilla,lado,cola:(ya?CHARLA_COMUN.otra:g.hola).map(x=>frase(()=>D(x))),vistos:hablados[i.id]||(hablados[i.id]=new Set()),sel:0,foco:null,andando:false};
+  document.getElementById('cQuien').textContent=D(CHARLA_COMUN.rol);cEl.style.setProperty('--acento',i.a);
+  cEl.classList.add('abierta');juego.classList.add('charla');decir();
+}
+function decir(){                                         // empieza a escribir la primera frase de la cola
+  const c=charla,f=c.cola[0];c.texto=f.t();c.pausa=0;c.n=QUIETO?c.texto.length:0;c.escribiendo=!QUIETO;c.listo=QUIETO?reloj:0;c.menu=false;
+  document.getElementById('cIsla').textContent=L(c.isla.n).toUpperCase();
+  const h=f.h!=null?c.isla.h[f.h]:null;
+  document.getElementById('cPie').innerHTML=h&&c.cola.length===1?L(h[1])+(h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${L('OPEN ↗')}</a>`:''):'';
+  cOpc.innerHTML='';escribir(0);
+}
+function opciones(){                                      // adónde vamos: los sitios de la isla, adónde navegar y volver al barco
+  const c=charla,g=GUIA[c.isla.id];c.menu=true;c.menuEn=reloj;
+  const ops=[...g.temas.map((t,k)=>({q:D(t.q),visto:c.vistos.has(k),k})),{q:D(CHARLA_COMUN.donde),k:'donde'},{q:D(CHARLA_COMUN.adios),k:'adios'}];
+  c.ops=ops;c.sel=Math.max(0,ops.findIndex(o=>!o.visto));
+  cOpc.innerHTML=`<small>${D(c.vistos.size?CHARLA_COMUN.mas:CHARLA_COMUN.pide)}</small>`+ops.map((o,j)=>`<button data-j="${j}" class="${o.visto?'visto':''}"><span>${j+1}</span>${o.q}${o.visto?' ✓':''}</button>`).join('');
+  marcarSel();
+}
+function marcarSel(){[...cOpc.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('sel',j===charla.sel))}
+function irJuntos(c,a,b,dicho,luego,foco){                 // Álvaro y tú vais andando; al llegar, se cuenta «luego»
+  rutaA(alvaro,a,c.isla);rutaA(yo,b,c.isla);c.andando=true;c.foco=null;c.focoAlLlegar=foco||null;c.luego=luego;
+  c.cola=[frase(()=>D(dicho))];decir();
+}
+function elegir(j){
+  const c=charla,o=c&&c.ops&&c.ops[j],g=c&&GUIA[c.isla.id];if(!c||!c.menu||!o)return;
+  const vuelta=[{x:c.orilla.x+c.lado,y:c.orilla.y},{x:c.orilla.x,y:c.orilla.y}];
+  if(o.k==='adios')irJuntos(c,vuelta[0],vuelta[1],CHARLA_COMUN.vuelta,[frase(()=>D(CHARLA_COMUN.chao),null,1)]);
+  else if(o.k==='donde')irJuntos(c,vuelta[0],vuelta[1],CHARLA_COMUN.vuelta,[frase(()=>despedida(c.isla))]);
+  else{const t=g.temas[o.k],f=(FOCOS[c.isla.id]||[])[o.k],foco=f?{x:c.isla.x+f[0],y:c.isla.y+f[1]}:{x:c.isla.x,y:c.isla.y},s=sitioJunto(foco,c.isla);
+    c.vistos.add(o.k);
+    irJuntos(c,{x:s.x-6,y:s.y},{x:s.x+6,y:s.y+2},CHARLA_COMUN.camino[(c.vistos.size+o.k)%CHARLA_COMUN.camino.length],t.r.map(x=>frase(()=>D(x),t.h)),foco)}
+}
+function llegar(){                                         // habéis llegado: Álvaro se gira hacia ti y lo cuenta
+  const c=charla;c.andando=false;c.foco=c.focoAlLlegar;c.cola=c.luego;decir();
+}
+function escribir(dt){
+  const c=charla;if(!c)return;
+  if(c.escribiendo){                                       // a máquina, con pausas donde se respira: tras un punto, una coma…
+    if(c.pausa>0)c.pausa-=dt;
+    else{const a=Math.floor(c.n);c.n=Math.min(c.texto.length,c.n+dt*46);const b=Math.floor(c.n);
+      if(b>a&&b<c.texto.length&&c.texto[b]===' '){const ch=c.texto[b-1];c.pausa=/[.!?…]/.test(ch)?.32:/[,:;]/.test(ch)?.12:0;if(c.pausa)c.n=b}}
+    if(c.n>=c.texto.length){c.escribiendo=false;c.listo=reloj}}
+  if(c.andando&&!alvaro.ruta.length&&!yo.ruta.length&&!c.escribiendo&&reloj-c.listo>.3)return llegar();
+  cDice.textContent=c.texto.slice(0,Math.floor(c.n));
+  const ultima=c.cola.length===1,f=c.cola[0];
+  if(!c.escribiendo&&!c.andando&&ultima&&!f.fin&&!c.menu)opciones();   // la última frase se queda en pantalla con el menú debajo
+  const s=document.getElementById('cSigue');
+  s.textContent=c.escribiendo?'':c.andando?'···':c.menu?(movil?'':L('↑↓ · E')):L((movil?'TAP · ':'E · ')+(f.fin?'CLOSE ■':'NEXT ▼'));
+  s.classList.toggle('listo',!c.escribiendo&&!c.menu);
+}
+function seguirCharla(){
+  const c=charla;if(!c)return;
+  if(c.escribiendo){c.n=c.texto.length;c.escribiendo=false;c.listo=reloj;escribir(0);return}
+  if(c.andando)return;                                    // mientras andáis, no hay nada que pasar
+  if(c.menu){if(reloj-c.menuEn>.5)elegir(c.sel);return}   // el menú recién salido no se elige sin querer
+  if(reloj-c.listo<.35)return;                            // la frase acaba de completarse: este toque no la salta
+  if(c.cola[0].fin)return callar();
+  c.cola.shift();decir();
+}
+function moverSel(d){const c=charla;c.sel=(c.sel+d+c.ops.length)%c.ops.length;marcarSel()}
+function callar(){                                         // subes al barco; Álvaro vuelve a su sitio
+  if(!charla)return;const i=charla.isla;yo.ve=false;yo.ruta=[];rutaA(alvaro,esperaEn(i),i);
+  charla=null;cEl.classList.remove('abierta');juego.classList.remove('charla')}
+function pintarRetrato(){
+  retrato.clearRect(0,0,8,9);
+  if(charla)pintarFigura(retrato,'alvaro',0,0,{filas:9,habla:charla.escribiendo&&Math.floor(reloj*10)&1,parpadea:reloj%3.1<.12});
+}
+cEl.addEventListener('click',ev=>{if(ev.target.closest('a'))return;if(ev.target.closest('#cCierra'))return callar();const b=ev.target.closest('#cOpc button');
+  if(b){if(charla)elegir(+b.dataset.j);return}if(!charla||!charla.menu)seguirCharla()});
+cOpc.addEventListener('pointermove',ev=>{const b=ev.target.closest('button');if(b&&charla&&charla.menu&&charla.sel!==+b.dataset.j){charla.sel=+b.dataset.j;marcarSel()}});
 
 /* ============================== BITÁCORA ============================== */
 function bitacora(){
@@ -804,6 +1215,7 @@ function ponerIdioma(cual){                                   // el botón EN ·
   document.getElementById('bIdioma').innerHTML=cual==='es'?'EN · <b>ES</b>':'<b>EN</b> · ES';
   for(const e of document.querySelectorAll('.l')){e.dataset.en=e.dataset.en||e.innerHTML;e.innerHTML=L(e.dataset.en)}
   rotular();bitacora();
+  if(charla){document.getElementById('cQuien').textContent=D(CHARLA_COMUN.rol);const m=charla.menu,n=charla.n;decir();charla.n=Math.min(n,charla.texto.length);charla.escribiendo=charla.n<charla.texto.length;escribir(0);if(m&&!charla.menu)opciones()}
   if(panel)panel.tipo==='vitrina'?vitrina():ficha(panel.isla);
 }
 function abrirBitacora(v){document.getElementById('bitacora').classList.toggle('abierta',v);if(v)document.getElementById('bitacora').scrollTop=0}
@@ -816,19 +1228,25 @@ addEventListener('keydown',ev=>{
   const bit=document.getElementById('bitacora').classList.contains('abierta');
   if(explotado){if(ev.key==='Escape'||ev.key==='Enter'||ev.key===' '){ev.preventDefault();recoger()}return}
   if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.classList.contains('collage')){ev.preventDefault();explotar(document.activeElement);return}
-  if(ev.key==='Escape'){if(bit)abrirBitacora(false);else if(panel)cerrarPanel();return}
+  if(ev.key==='Escape'){if(bit)abrirBitacora(false);else if(charla)callar();else if(panel)cerrarPanel();return}
   if(ev.key==='b'||ev.key==='B'){abrirBitacora(!bit);return}
   if(bit)return;
   if(estado==='inicio'){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();zarpar()}return}
-  if(MAPA[ev.key]){tecla[MAPA[ev.key]]=1;ev.preventDefault()}
-  if(ev.key==='e'||ev.key==='E')irAAtracar();
+  if(charla&&(ev.key==='e'||ev.key==='E'||ev.key==='Enter'||ev.key===' ')){ev.preventDefault();if(!ev.repeat)seguirCharla();return}
+  if(charla&&charla.menu){const a={ArrowUp:-1,w:-1,W:-1,ArrowDown:1,s:1,S:1}[ev.key];if(a){ev.preventDefault();moverSel(a);return}
+    if(/^[1-9]$/.test(ev.key)&&reloj-charla.menuEn>.5){elegir(+ev.key-1);return}}
+  if(MAPA[ev.key]){if(charla)callar();tecla[MAPA[ev.key]]=1;ev.preventDefault()}
+  if(ev.key==='e'||ev.key==='E'){if(cerca&&visitadas.has(cerca.id))hablar(cerca);else irAAtracar()}
   if(ev.key==='t'||ev.key==='T')panel&&panel.tipo==='vitrina'?cerrarPanel():vitrina();
 });
 addEventListener('keyup',ev=>{if(MAPA[ev.key])tecla[MAPA[ev.key]]=0});
 addEventListener('blur',()=>{for(const k in tecla)tecla[k]=0});
 let pulsado=false;
 const aMundo=ev=>({x:lim(ev.clientX/S-Math.round(cam.ax)+Math.round(cam.x),14,MUNDO.w-14),y:lim(ev.clientY/S-Math.round(cam.ay)+Math.round(cam.y),14,MUNDO.h-14)});
-cvS.addEventListener('pointerdown',ev=>{if(estado!=='mar')return;pulsado=true;destino=aMundo(ev);cvS.setPointerCapture(ev.pointerId)});
+cvS.addEventListener('pointerdown',ev=>{if(estado!=='mar')return;
+  if(charla){callar();return}                                                       // tocar el mar durante la charla, la cierra
+  if(cerca&&visitadas.has(cerca.id)){const s=alvaro,m=aMundo(ev);if(Math.abs(m.x-s.x)<12&&m.y>s.y-30&&m.y<s.y+6){hablar(cerca);return}}   // tocar al habitante es hablarle
+  pulsado=true;destino=aMundo(ev);cvS.setPointerCapture(ev.pointerId)});
 cvS.addEventListener('pointermove',ev=>{if(pulsado&&estado==='mar')destino=aMundo(ev)});
 cvS.addEventListener('pointerup',()=>pulsado=false);
 function zarpar(){if(estado!=='inicio')return;estado='bajando';tGiro=0;document.getElementById('inicio').classList.add('fuera');juego.classList.add('en-mar')}
@@ -841,14 +1259,14 @@ document.getElementById('bIdioma').onclick=()=>ponerIdioma(idioma==='es'?'en':'e
 document.getElementById('bSon').onclick=ev=>avisar(L('Sound comes in phase 4: waves and a tune for each island'));
 
 /* ============================== BUCLE ============================== */
-let antes=performance.now();
+let antes=performance.now(),zoom=1;
 function cuadro(ahora){
   const dt=Math.min(.05,(ahora-antes)/1000);antes=ahora;reloj+=dt;
   let tilt=0,par=null;
   if(estado==='inicio')par=girando(0);
   else if(estado==='bajando'){tGiro+=dt/(QUIETO?.01:2.6);const e=suave(Math.min(1,tGiro));
     if(e>=.985){estado='mar';cam.x=barco.x;cam.y=barco.y;cam.ax=W/2;cam.ay=H/2;barco.vx=38}else par=girando(e)}
-  if(estado==='mar'){mover(dt);proximidad();seguir(dt);gaviotear(dt);aparece=Math.min(1,aparece+dt*2.2);rayas=Math.min(1,rayas+dt*1.5)}
+  if(estado==='mar'){mover(dt);proximidad();andarHabitantes(dt);seguir(dt);gaviotear(dt);aparece=Math.min(1,aparece+dt*2.2);rayas=Math.min(1,rayas+dt*1.5)}
   const rx=Math.round(cam.x),ry=Math.round(cam.y),ax=par?par.ax:Math.round(cam.ax),ay=par?par.ay:Math.round(cam.ay);
   if(gl){
     gl.uniform1f(U.uT,reloj);gl.uniform1f(U.uTilt,par?1:0);gl.uniform1f(U.uRayas,rayas);
@@ -860,6 +1278,11 @@ function cuadro(ahora){
   if(par)pintarBarco(Math.round(par.ax),Math.round(par.ay),barco.a-par.rot);
   else pintarMundo(rx,ry,ax,ay);
   etiquetar(rx,ry,ax,ay);
+  if(charla)escribir(dt);pintarRetrato();
+  const z=charla&&!QUIETO?(movil?1.8:2.1):1;                 // modo cine: la cámara se acerca sobre el ancla
+  if(z!==zoom||charla){zoom=z;const o=`${Math.round(cam.ax*S)}px ${Math.round(cam.ay*S)}px`;
+    for(const c of[cvG,cvS]){c.style.transformOrigin=o;c.style.transform=z===1?'':`scale(${z})`}
+    juego.style.setProperty('--fx',Math.round(cam.ax*S)+'px');juego.style.setProperty('--fy',Math.round(cam.ay*S)+'px')}
   if(estado==='mar'){pintarMini();
     const m=FUTURO;aguja.style.transform=`rotate(${Math.round((Math.atan2(m.y-barco.y,m.x-barco.x)+Math.PI/2)/(Math.PI/8))*22.5}deg)`}
   requestAnimationFrame(cuadro);
