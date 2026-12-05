@@ -399,7 +399,7 @@ const ES={
  "Laborai · Founder's Associate at a startup that simplifies paperwork with AI.":"Laborai · Founder's Associate en una startup que simplifica trámites con IA.",'Since Sep 2026':'Desde sep 2026',
  'MAR 2026 — TODAY':'MAR 2026 — HOY','A square with a stage and a half-built rocket.':'Una plaza con escenario y un cohete a medias.',
  'Founders Day · 21 Nov 2026':'Founders Day · 21 nov 2026','A bootcamp session':'Una sesión del bootcamp','Opening Founders Day':'Abriendo el Founders Day',
- 'Fellow: a 10-week venture capital bootcamp.':'Fellow: bootcamp de capital riesgo de 10 semanas.',
+ 'Fellow: a 10-week venture capital bootcamp.':'Fellow: bootcamp de venture capital de 10 semanas.',
  'Community Lead in Madrid: running the next bootcamp with funds such as Kfund, Adara and Enzo Ventures.':'Community Lead en Madrid: organizo el bootcamp siguiente con fondos como Kfund, Adara y Enzo Ventures.','Since Aug 2026':'Desde ago 2026',
  'Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.':'Founders Day: más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.','21 Nov 2026':'21 nov 2026',
  'My startup':'Mi startup','WHAT COMES NEXT':'LO QUE VIENE','I want to start a company.':'Quiero fundar una startup.',
@@ -443,105 +443,108 @@ let idioma='en';try{idioma=localStorage.getItem('idioma')==='es'?'es':'en'}catch
 const L=x=>idioma==='es'&&ES[x]||x;
 const D=t=>t[idioma==='es'?1:0];   // texto doble [inglés, español]
 
-// Álvaro en persona te recibe en cada isla y te lleva andando a cada sitio. Habla en primera persona; lo que cuenta
-// son los hitos de la isla, con los mismos datos. Cada «sitio» es un objeto de la isla (su posición, en FOCOS).
+// Álvaro en persona te recibe en cada isla y te lleva andando a cada sitio. Habla en primera persona, con frases
+// llanas, y explica lo que alguien de fuera no tiene por qué saber (qué es ICAI, BCG, private equity…). Lo que cuenta
+// de sí mismo son los hitos de la isla, con los mismos datos. Cada «sitio» es un objeto de la isla (FOCOS).
 // [inglés, español]
 const GUIA={
  estudios:{
-  hola:[['Hey, you made it! I’m Álvaro.','¡Hey, has llegado! Soy Álvaro.'],
-        ['This is where my story starts. Come on, I’ll show you around.','Aquí empieza mi historia. Ven, te enseño la isla.']],
+  hola:[['Hey, welcome! I’m Álvaro.','¡Hola, bienvenido! Soy Álvaro.'],
+        ['This is where I studied. Where do you want to start?','Aquí es donde he estudiado. ¿Por dónde empezamos?']],
   temas:[
-   {q:['Show me the campus','Enséñame el campus'],h:0,r:[
-     ['This is ICAI, in Madrid. I started here in 2021.','Esto es ICAI, en Madrid. Empecé aquí en 2021.'],
-     ['I did Industrial Engineering and Business Administration at the same time.','Hice Ingeniería Industrial y ADE a la vez.'],
-     ['Then I stayed on for the MSc in Industrial Engineering. I finish in 2027.','Luego me quedé para el Máster en Ingeniería Industrial. Termino en 2027.']]},
-   {q:['What’s the red brick building?','¿Qué es el edificio de ladrillo rojo?'],h:1,r:[
-     ['This is my little corner of Boston.','Este es mi rincón de Boston.'],
-     ['I spent a full year at Boston University, from 2024 to 2025.','Pasé un año completo en Boston University, de 2024 a 2025.'],
-     ['I joined three consulting and finance clubs there. That year is in my trophy case.','Allí me metí en tres clubes de consultoría y finanzas. Ese año está en mi vitrina.']]},
-   {q:['Why is that flag gold?','¿Por qué esa bandera es dorada?'],h:2,r:[
-     ['That one’s for the Excellence Scholarship from the Madrid regional government.','Esa es por la Beca de Excelencia de la Comunidad de Madrid.'],
-     ['I got it two years running, in 2024 and 2025.','Me la dieron dos años seguidos, en 2024 y 2025.']]},
-   {q:['What’s in that little lab?','¿Qué hay en ese laboratorio?'],h:3,r:[
-     ['My thesis. I worked on 3D-printed porous scaffolds for bone regeneration.','Mi TFG. Trabajé con scaffolds porosos impresos en 3D para regenerar hueso.'],
-     ['We tested them up to one million cycles. You can see the pores in the photos.','Los ensayamos hasta un millón de ciclos. Los poros se ven en las fotos.']]}]},
+   {q:['The campus','El campus'],h:0,r:[
+     ['This is ICAI, the engineering school of Comillas Pontifical University, in Madrid.','Esto es ICAI, la escuela de ingeniería de la Universidad Pontificia Comillas, en Madrid.'],
+     ['I started here in 2021, doing Industrial Engineering and Business Administration at the same time.','Empecé aquí en 2021, con Ingeniería Industrial y ADE a la vez.'],
+     ['Now I’m finishing the master’s in Industrial Engineering. I’ll be done in 2027.','Ahora estoy terminando el Máster en Ingeniería Industrial. Acabo en 2027.']]},
+   {q:['The red brick building','El edificio de ladrillo rojo'],h:1,r:[
+     ['This one is Boston University. I spent the 2024–2025 academic year there.','Esto es Boston University. Pasé allí el curso 2024-2025.'],
+     ['While I was there I joined three student clubs about consulting and finance.','Mientras estuve allí me apunté a tres clubes de estudiantes de consultoría y finanzas.']]},
+   {q:['The gold flag','La bandera dorada'],h:2,r:[
+     ['The Madrid regional government gave me its Excellence Scholarship, which goes to students with the best grades.','La Comunidad de Madrid me dio su Beca de Excelencia, que se da a los alumnos con mejores notas.'],
+     ['I got it in 2024 and again in 2025.','Me la dieron en 2024 y otra vez en 2025.']]},
+   {q:['The little lab','El laboratorio'],h:3,r:[
+     ['Here’s where I did my bachelor’s thesis.','Aquí hice mi TFG.'],
+     ['I worked on 3D-printed scaffolds, small porous structures that help bone grow back.','Trabajé con scaffolds impresos en 3D, unas estructuras porosas que ayudan a que el hueso vuelva a crecer.'],
+     ['We tested them up to a million load cycles. There are photos of the pores if you’re curious.','Los ensayamos hasta un millón de ciclos de carga. Hay fotos de los poros, por si te pica la curiosidad.']]}]},
  trabajo:{
-  hola:[['Hey, welcome to Work!','¡Hey, bienvenido a Trabajo!'],
-        ['Two towers and a startup office. I’ve worked in all three. Pick one and we’ll walk over.','Dos torres y la oficina de una startup. He trabajado en las tres. Elige una y vamos.']],
+  hola:[['Welcome to the work island.','Bienvenido a la isla del trabajo.'],
+        ['Each building is a place I’ve worked. Which one do you want to see?','Cada edificio es un sitio donde he trabajado. ¿Cuál quieres ver?']],
   temas:[
    {q:['The purple tower','La torre morada'],h:0,r:[
-     ['This is Accenture. I was here in the summer of 2025.','Esto es Accenture. Estuve aquí el verano de 2025.'],
-     ['I worked on digital transformation in shipbuilding. There’s a submarine in the photos.','Trabajé en transformación digital del sector naval. Hay un submarino en las fotos.']]},
-   {q:['The tall green tower','La torre verde, la alta'],h:1,r:[
-     ['BCG. I spent the summer of 2026 here, as a Visiting Associate in Private Equity.','BCG. Pasé aquí el verano de 2026, como Visiting Associate en Private Equity.'],
-     ['I designed a web scraper for 100K+ products, end to end, and helped with the pricing strategy.','Diseñé de principio a fin un web scraper de más de 100.000 productos y ayudé con la estrategia de pricing.'],
-     ['When it ended, they made me a full-time offer.','Al acabar, me ofrecieron incorporarme.']]},
+     ['This is Accenture, a large consulting and technology company.','Esto es Accenture, una consultora grande de tecnología.'],
+     ['I worked here in the summer of 2025, on digital transformation for the shipbuilding industry.','Trabajé aquí el verano de 2025, en transformación digital para el sector naval.'],
+     ['One of the photos is of the S-81 submarine.','Una de las fotos es del submarino S-81.']]},
+   {q:['The tall green tower','La torre verde'],h:1,r:[
+     ['This is BCG, a strategy consulting firm.','Esto es BCG, una consultora de estrategia.'],
+     ['I did my internship here in the summer of 2026, in the Private Equity team, which works with investment funds that buy companies.','Hice aquí mis prácticas el verano de 2026, en el equipo de Private Equity, que trabaja con fondos de inversión que compran empresas.'],
+     ['I built a tool that collected data on more than 100,000 products online, and I helped with the pricing strategy.','Hice una herramienta que recogía datos de más de 100.000 productos en internet, y ayudé con la estrategia de precios.'],
+     ['When the summer ended they offered me a full-time job.','Al acabar el verano me ofrecieron quedarme.']]},
    {q:['The greenhouse','El invernadero'],h:2,r:[
-     ['This is Laborai, a startup that simplifies paperwork with AI.','Esto es Laborai, una startup que simplifica trámites con IA.'],
-     ['I’ve been their Founder’s Associate since September 2026. It’s where I work right now.','Soy su Founder’s Associate desde septiembre de 2026. Es donde trabajo ahora.']]}]},
+     ['This is Laborai, a startup that uses AI to make paperwork easier.','Esto es Laborai, una startup que usa IA para hacer más fáciles los trámites.'],
+     ['I joined in September 2026 as Founder’s Associate, working directly with the founders. It’s where I work now.','Entré en septiembre de 2026 como Founder’s Associate, trabajando directamente con los fundadores. Es donde trabajo ahora.']]}]},
  babyvc:{
-  hola:[['Hey! Welcome to Baby VC.','¡Hey! Bienvenido a Baby VC.'],
-        ['A stage and a half-built rocket. Come, I’ll show you.','Un escenario y un cohete a medias. Ven, te lo enseño.']],
+  hola:[['This is Baby VC.','Esto es Baby VC.'],
+        ['It’s a community for young people who want to learn how startups and venture capital work. Have a look around.','Es una comunidad para gente joven que quiere aprender cómo funcionan las startups y el venture capital. Echa un vistazo.']],
   temas:[
    {q:['The rocket','El cohete'],h:0,r:[
-     ['I joined Baby VC as a fellow in March 2026.','Entré en Baby VC como fellow en marzo de 2026.'],
-     ['It was a 10-week venture capital bootcamp. That’s where it all took off.','Era un bootcamp de capital riesgo de 10 semanas. Ahí despegó todo.']]},
+     ['I joined in March 2026 as a fellow.','Entré en marzo de 2026 como fellow.'],
+     ['It was a 10-week bootcamp to learn about venture capital, the funds that invest in startups.','Era un bootcamp de 10 semanas para aprender sobre venture capital, los fondos que invierten en startups.']]},
    {q:['The string of lights','Las bombillas'],h:1,r:[
-     ['Six months later I became Community Lead in Madrid. That was August 2026.','Seis meses después pasé a ser Community Lead en Madrid. Fue en agosto de 2026.'],
-     ['Now I run the next bootcamp, with funds such as Kfund, Adara and Enzo Ventures.','Ahora organizo el siguiente bootcamp, con fondos como Kfund, Adara y Enzo Ventures.']]},
+     ['Since August 2026 I’ve been Community Lead in Madrid.','Desde agosto de 2026 soy Community Lead en Madrid.'],
+     ['I help with the next bootcamp, which has funds like Kfund, Adara and Enzo Ventures taking part.','Echo una mano con el siguiente bootcamp, en el que participan fondos como Kfund, Adara y Enzo Ventures.']]},
    {q:['The stage','El escenario'],h:2,r:[
-     ['This is where we held Founders Day, on 21 November 2026.','Aquí hicimos el Founders Day, el 21 de noviembre de 2026.'],
-     ['100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.','Más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.'],
-     ['I opened it. There are photos.','Lo abrí yo. Hay fotos.']]}]},
+     ['This stage is for Founders Day, which was on 21 November 2026.','Este escenario es del Founders Day, que fue el 21 de noviembre de 2026.'],
+     ['Over 100 young builders, founders and investors came, with fellows from Madrid, Barcelona and Lisbon.','Vinieron más de 100 jóvenes, founders e inversores, con fellows de Madrid, Barcelona y Lisboa.']]}]},
  startup:{
-  hola:[['You found it, even in this fog.','Lo has encontrado, incluso con esta niebla.'],
-        ['Nothing’s built here yet. This is where I’m heading.','Aquí aún no hay nada construido. Hacia aquí voy.']],
+  hola:[['You made it through the fog.','Has conseguido cruzar la niebla.'],
+        ['Nothing has been built on this island yet. It’s for the company I want to start.','En esta isla todavía no hay nada construido. Es para la empresa que quiero montar.']],
   temas:[
    {q:['The blank flag','La bandera en blanco'],h:2,r:[
-     ['I want to start a company.','Quiero fundar una startup.'],
-     ['The flag is still blank. Everything else on this map is the preparation.','La bandera sigue en blanco. Todo lo demás del mapa es la preparación.']]},
+     ['I want to start my own company.','Quiero fundar mi propia empresa.'],
+     ['That’s why the flag is still blank. It doesn’t have a name yet.','Por eso la bandera sigue en blanco. Todavía no tiene nombre.']]},
    {q:['The scaffolding','Los andamios'],h:0,r:[
-     ['Next on my list: The Exponential Fellowship. ;)','Lo siguiente en mi lista: la Exponential Fellowship. ;)'],
-     ['And a Stanford MBA.','Y un MBA en Stanford.']]}]},
+     ['Before that, I’d like to do The Exponential Fellowship.','Antes me gustaría hacer The Exponential Fellowship.'],
+     ['A Stanford MBA is also on my list.','Un MBA en Stanford también está en mi lista.']]}]},
  proyectos:{
-  hola:[['Hey! Welcome to my shipyard.','¡Hey! Bienvenido a mi astillero.'],
-        ['Every boat here is something I built. The big slipway is still empty: mine goes there.','Cada barco de aquí lo he construido yo. La grada grande sigue libre: ahí va la mía.']],
+  hola:[['This is my shipyard.','Este es mi astillero.'],
+        ['Each boat is a project I’ve built on my own, and I’m keeping the big empty slipway for my company.','Cada barco es un proyecto que he hecho por mi cuenta, y la grada grande que está vacía la guardo para mi empresa.'],
+        ['Which one do you want to see?','¿Cuál quieres ver?']],
   temas:[
    {q:['The big boat','El barco grande'],h:0,r:[
-     ['This is Daro, my own personal assistant.','Este es Daro, mi propio asistente personal.'],
-     ['It runs on a mini PC at home, on free models, with 1,400+ tests.','Corre en un mini PC en casa, con modelos gratuitos y más de 1.400 tests.']]},
+     ['This is Daro, a personal AI assistant I built for myself.','Este es Daro, un asistente personal con IA que me he hecho para mí.'],
+     ['It runs on a small computer at home with free AI models, and it has over 1,400 automated tests.','Funciona en un ordenador pequeño que tengo en casa, con modelos de IA gratuitos, y tiene más de 1.400 tests automáticos.']]},
    {q:['The green light','La luz verde'],h:1,r:[
-     ['That light means it’s live. It’s Finales ICAI, a study site for the master’s finals.','Esa luz quiere decir que está en marcha. Es Finales ICAI, una web de estudio para los finales del máster.'],
-     ['It’s public and people use it. The link is below.','Es pública y se usa. El enlace está abajo.']]},
+     ['The green light means this one is live.','La luz verde quiere decir que este está en marcha.'],
+     ['It’s Finales ICAI, a website for studying for the master’s final exams. It’s public and students use it. The link is below.','Es Finales ICAI, una web para estudiar los exámenes finales del máster. Es pública y la usan estudiantes. El enlace está abajo.']]},
    {q:['The boat with black sails','El barco de velas negras'],h:2,r:[
-     ['That’s Black Swan, a daily word game.','Ese es Black Swan, un juego diario de palabras.'],
-     ['The rarest valid answer wins. Seven prompts a day, the same for everyone.','Gana la respuesta válida más rara. Siete preguntas al día, las mismas para todos.'],
-     ['Give it a try. The link is below.','Pruébalo. El enlace está abajo.']]}]},
+     ['This is Black Swan, a word game you can play once a day.','Este es Black Swan, un juego de palabras al que se juega una vez al día.'],
+     ['There are seven prompts each day, the same for everyone, and the rarest valid answer wins. You can play it from the link below.','Cada día hay siete preguntas, las mismas para todos, y gana la respuesta válida más rara. Puedes jugar desde el enlace de abajo.']]}]},
  libre:{
-  hola:[['Hey! This is where I go off the clock.','¡Hey! Aquí vengo cuando no trabajo.'],
-        ['A running track, a gym and a lighthouse full of books. Where to?','Una pista de atletismo, un gimnasio y un faro lleno de libros. ¿Adónde vamos?']],
+  hola:[['This is where I spend my free time.','Aquí es donde paso mi tiempo libre.'],
+        ['What do you want to see?','¿Qué quieres ver?']],
   temas:[
    {q:['The running track','La pista'],h:0,r:[
-     ['I ran my first marathon in Madrid, in 2026.','Corrí mi primer maratón en Madrid, en 2026.'],
-     ['It’s one of my trophies.','Es uno de mis trofeos.']]},
+     ['I ran my first marathon in Madrid in 2026.','Corrí mi primer maratón en Madrid, en 2026.'],
+     ['It’s one of the trophies in the case.','Está entre los trofeos de la vitrina.']]},
    {q:['The gym','El gimnasio'],h:1,r:[
-     ['My bench press is at 92 kg.','Estoy en 92 kg en press de banca.'],
-     ['I’m on my way to 100.','Voy camino de los 100.']]},
+     ['I train here.','Aquí entreno.'],
+     ['My bench press is at 92 kg and I’m working towards 100.','Estoy en 92 kg en press de banca y voy a por los 100.']]},
    {q:['The lighthouse','El faro'],h:2,r:[
-     ['There’s a library inside. I read mostly historical fiction: Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot.','Dentro hay una biblioteca. Leo sobre todo novela histórica: Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot.'],
-     ['Right now I’m reading Nexus and No One Works Here.','Ahora mismo leo Nexus y No One Works Here.']]}]},
+     ['The lighthouse has a library inside.','El faro tiene una biblioteca dentro.'],
+     ['I mostly read historical fiction, like Posteguillo, Pérez-Reverte, Sánchez-Garnica and Chicot.','Leo sobre todo novela histórica, como Posteguillo, Pérez-Reverte, Sánchez-Garnica y Chicot.'],
+     ['At the moment I’m reading Nexus and No One Works Here.','Ahora mismo estoy leyendo Nexus y No One Works Here.']]}]},
 };
 const CHARLA_COMUN={
  rol:['ÁLVARO','ÁLVARO'],
  otra:[['You’re back! Where do you want to go?','¡Has vuelto! ¿Adónde quieres ir?']],
- camino:[['Come on, it’s this way.','Ven, es por aquí.'],['Follow me.','Sígueme.'],['This way!','¡Por aquí!']],
- vuelta:['Let’s head back to your boat.','Volvamos a tu barco.'],
- donde:['Where should I sail next?','¿Adónde navego ahora?'],adios:['Back to the boat','Volver al barco'],
- chao:['Thanks for stopping by. See you!','Gracias por pasarte. ¡Nos vemos!'],
+ camino:[['Come, it’s over here.','Ven, es por aquí.'],['Follow me.','Sígueme.'],['It’s this way.','Es por aquí.']],
+ vuelta:['I’ll walk you back to the boat.','Te acompaño al barco.'],
+ adios:['Back to the boat','Volver al barco'],
+ chao:['Thanks for coming. See you!','Gracias por venir. ¡Hasta luego!'],
  mas:['ANYWHERE ELSE?','¿ALGÚN SITIO MÁS?'],pide:['WHERE TO?','¿ADÓNDE VAMOS?'],
- sig:['Next on my route is {x}. Head {d} and follow the dotted line.','Lo siguiente en mi ruta es {x}. Ve hacia el {d} y sigue la línea de puntos.'],
- resto:['You haven’t seen {x} yet. It’s to the {d}.','Aún no has visto {x}. Está hacia el {d}.'],
- todo:['You’ve seen all my islands. Thanks for coming!','Has visto todas mis islas. ¡Gracias por venir!'],
+ sig:['Next on my route is {x}, to the {d}. Just follow the dotted line.','Lo siguiente en mi ruta es {x}, hacia el {d}. Sigue la línea de puntos.'],
+ resto:['You still haven’t been to {x}. It’s to the {d}.','Todavía no has ido a {x}. Está hacia el {d}.'],
+ todo:['You’ve seen all the islands. Thanks for visiting!','Ya has visto todas las islas. ¡Gracias por la visita!'],
 };
 
 /* ============================== MUNDO ============================== */
@@ -1129,9 +1132,9 @@ function decir(){                                         // empieza a escribir 
   document.getElementById('cPie').innerHTML=h&&c.cola.length===1?L(h[1])+(h[3]?` · <a href="${h[3]}" target="_blank" rel="noopener">${L('OPEN ↗')}</a>`:''):'';
   cOpc.innerHTML='';escribir(0);
 }
-function opciones(){                                      // adónde vamos: los sitios de la isla, adónde navegar y volver al barco
+function opciones(){                                      // adónde vamos: los sitios de la isla, y volver al barco (que también te dice adónde ir)
   const c=charla,g=GUIA[c.isla.id];c.menu=true;c.menuEn=reloj;
-  const ops=[...g.temas.map((t,k)=>({q:D(t.q),visto:c.vistos.has(k),k})),{q:D(CHARLA_COMUN.donde),k:'donde'},{q:D(CHARLA_COMUN.adios),k:'adios'}];
+  const ops=[...g.temas.map((t,k)=>({q:D(t.q),visto:c.vistos.has(k),k})),{q:D(CHARLA_COMUN.adios),k:'adios'}];
   c.ops=ops;c.sel=Math.max(0,ops.findIndex(o=>!o.visto));
   cOpc.innerHTML=`<small>${D(c.vistos.size?CHARLA_COMUN.mas:CHARLA_COMUN.pide)}</small>`+ops.map((o,j)=>`<button data-j="${j}" class="${o.visto?'visto':''}"><span>${j+1}</span>${o.q}${o.visto?' ✓':''}</button>`).join('');
   marcarSel();
@@ -1144,8 +1147,7 @@ function irJuntos(c,a,b,dicho,luego,foco){                 // Álvaro y tú vais
 function elegir(j){
   const c=charla,o=c&&c.ops&&c.ops[j],g=c&&GUIA[c.isla.id];if(!c||!c.menu||!o)return;
   const vuelta=[{x:c.orilla.x+c.lado,y:c.orilla.y},{x:c.orilla.x,y:c.orilla.y}];
-  if(o.k==='adios')irJuntos(c,vuelta[0],vuelta[1],CHARLA_COMUN.vuelta,[frase(()=>D(CHARLA_COMUN.chao),null,1)]);
-  else if(o.k==='donde')irJuntos(c,vuelta[0],vuelta[1],CHARLA_COMUN.vuelta,[frase(()=>despedida(c.isla))]);
+  if(o.k==='adios')irJuntos(c,vuelta[0],vuelta[1],CHARLA_COMUN.vuelta,[frase(()=>despedida(c.isla)),frase(()=>D(CHARLA_COMUN.chao),null,1)]);
   else{const t=g.temas[o.k],f=(FOCOS[c.isla.id]||[])[o.k],foco=f?{x:c.isla.x+f[0],y:c.isla.y+f[1]}:{x:c.isla.x,y:c.isla.y},s=sitioJunto(foco,c.isla);
     c.vistos.add(o.k);
     irJuntos(c,{x:s.x-6,y:s.y},{x:s.x+6,y:s.y+2},CHARLA_COMUN.camino[(c.vistos.size+o.k)%CHARLA_COMUN.camino.length],t.r.map(x=>frase(()=>D(x),t.h)),foco)}
