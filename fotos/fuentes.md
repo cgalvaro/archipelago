@@ -12,7 +12,7 @@ genérica de banco libre, y el pie lo dice («imagen de recurso»). Nada de logo
 | `babyvc/babyvc_evento_1.jpg` | Foto de grupo del evento del 21-nov-2026 (la que usa la isla Baby VC) | Su publicación de LinkedIn | **Salen más de 80 personas reconocibles** |
 | `babyvc/babyvc_evento_2.jpg`, `_3.jpg` | Ponencia en el evento | Su publicación de LinkedIn | Salen otras personas reconocibles |
 | `babyvc/babyvc_bootcamp_1`–`3.jpg` | Sesión 3 del bootcamp (Early Stage Investing) | Su publicación de LinkedIn | Salen otras personas reconocibles |
-| `proyectos/finales_icai.png` | Captura de la web Finales ICAI | cgalvaro.github.io/Finales_ICAI | — |
+| `proyectos/nomad.png` | Captura de la web Nomad | cgalvaro.github.io/nomad | — |
 | `proyectos/black_swan.png` | Captura de la web Black Swan | cgalvaro.github.io/black-swan | — |
 
 Las fotos de baby vc son de sus publicaciones públicas y salen más personas. Álvaro las mandó expresamente para la

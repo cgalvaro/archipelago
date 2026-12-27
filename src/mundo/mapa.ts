@@ -40,7 +40,7 @@ export function cerrar(id: IslaId, X: number) {
 export const medioAncho = (id: IslaId) => Math.max(...FORMA[id].lob.flatMap(l => [Math.abs(abrir(id, l[0] - l[2])), Math.abs(abrir(id, l[0] + l[2]))]));
 
 /** Amarres: x relativa de los barcos de Projects, y otros cascos en el agua que el barco tiene que rodear. */
-export const AMARRES = [-140, -72, 50, 105, 160];
+export const AMARRES = [-140, -72, 72, 140];
 export const Z_AMARRE = 100;
 const OBSTACULOS: [number, number, number, number][] = [
   ...AMARRES.map(x => [FORMA.proyectos.x + x, FORMA.proyectos.z + Z_AMARRE, 21, 30] as [number, number, number, number]),

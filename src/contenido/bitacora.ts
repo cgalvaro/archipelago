@@ -1,6 +1,6 @@
 // La bitácora: todo en una página de HTML. La pinta el navegador y también la compilación, para que funcione sin JavaScript.
 import { ISLAS, L, TROFEOS } from './contenido';
-const HAGO: [string, string][]=[['Finishing the MSc in Industrial Engineering and a BBA at ICAI.','2025 — 2027'],['Founder’s Associate at Laborai, a startup that simplifies paperwork with AI. I’m helping with Laia, an agentic system that gives savings recommendations and useful advice based on tax data.','Since Sep 2026'],['Community Lead at baby vc in Madrid.','Since Aug 2026'],['Building my own things: Finales ICAI, Black Swan, Nomad, Open Chess and this archipelago.','Always']];
+const HAGO: [string, string][]=[['Finishing the MSc in Industrial Engineering and a BBA at ICAI.','2025 — 2027'],['Founder’s Associate at Laborai, a startup that simplifies paperwork with AI. I’m helping with Laia, an agentic system that gives savings recommendations and useful advice based on tax data.','Since Sep 2026'],['Community Lead at baby vc in Madrid.','Since Aug 2026'],['Building my own things: Black Swan, Fowl Play, Nomad, Open Chess and this archipelago.','Always']];
 const REDES: [string, string][]=[['X @alvarocasadog','https://x.com/alvarocasadog'],['GitHub cgalvaro','https://github.com/cgalvaro'],['LinkedIn','https://www.linkedin.com/in/alvaro-casado-guzman/']];
 const GUSTOS=['MARATHON','GYM','READING','HOUSE MUSIC','TV SERIES','BBQ PIZZA'];
 export function htmlBitacora() {

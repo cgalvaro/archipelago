@@ -28,10 +28,9 @@ export const ISLAS: Isla[]=[
  {id:'startup',n:'My startup',nombre:'Next',fase:'WHAT COMES NEXT',año:'NEXT',sub:'',a:'#eef2ff',futuro:1,
   h:[['The Exponential Fellowship ;)','Next',0],['Stanford MBA','Next',0],['A startup in SF.','Next',0]]},
  {id:'proyectos',n:'Projects',nombre:'Projects',fase:'WHAT I BUILD',sub:'Every boat is a project. The big slipway is empty: “MINE GOES HERE”.',a:'#2ec4b6',
-  fotos:[['fotos/proyectos/black_swan.png','Black Swan'],['fotos/proyectos/finales_icai.png','Finales ICAI']],
+  fotos:[['fotos/proyectos/black_swan.png','Black Swan'],['fotos/proyectos/nomad.png','Nomad']],
   // El orden es el de los amarres, de izquierda a derecha: del más antiguo al más nuevo. Solo la fecha, sin estado.
-  h:[['Finales ICAI: a study site for the master’s finals, with notes, interactive guides, tests and exercises.','Nov 2026',0,'https://cgalvaro.github.io/Finales_ICAI/'],
-     ['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Nov 2026',0,'https://cgalvaro.github.io/black-swan/'],
+  h:[['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Nov 2026',0,'https://cgalvaro.github.io/black-swan/'],
      ['Fowl Play: a daily puzzle. A chicken is loose, and you have to fence it in before it escapes.','Nov 2026',0,'https://cgalvaro.github.io/fowl-play/'],
      ['Nomad: a prototype of an AI agent that takes care of the paperwork of moving to another country.','Dec 2026',0,'https://cgalvaro.github.io/nomad/'],
      ['Open Chess: a chess trainer that works offline, with bots, puzzles, lessons and game review.','Dec 2026',0,'https://cgalvaro.github.io/open-chess/']]},
@@ -72,7 +71,6 @@ export const ES: Record<string,string>={
  'Founders Day: 100+ young builders, founders and investors in one day, with fellows from Madrid, Barcelona and Lisbon.':'Founders Day: más de 100 jóvenes, founders e inversores en un día, con fellows de Madrid, Barcelona y Lisboa.','21 Nov 2026':'21 nov 2026',
  'My startup':'Mi startup','WHAT COMES NEXT':'LO QUE VIENE','A startup in SF.':'Una startup en SF.',
  'WHAT I BUILD':'LO QUE CONSTRUYO','Every boat is a project. The big slipway is empty: “MINE GOES HERE”.':'Cada barco es un proyecto. La grada grande está libre: «AQUÍ VA LA MÍA».',
- 'Finales ICAI: a study site for the master’s finals, with notes, interactive guides, tests and exercises.':'Finales ICAI: web de estudio para los finales del máster, con apuntes, guías interactivas, tests y ejercicios.',
  'Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.':'Black Swan: juego diario de palabras en el que gana la respuesta válida más rara. Siete preguntas al día, las mismas para todos.',
  'Fowl Play: a daily puzzle. A chicken is loose, and you have to fence it in before it escapes.':'Fowl Play: un puzle diario. Se ha escapado una gallina y hay que encerrarla antes de que se vaya.',
  'Nomad: a prototype of an AI agent that takes care of the paperwork of moving to another country.':'Nomad: prototipo de un agente de IA que se encarga del papeleo de mudarse a otro país.',
@@ -105,7 +103,7 @@ export const ES: Record<string,string>={
  'Finishing the MSc in Industrial Engineering and a BBA at ICAI.':'Termino el Máster en Ingeniería Industrial y ADE en ICAI.',
  'Founder’s Associate at Laborai, a startup that simplifies paperwork with AI. I’m helping with Laia, an agentic system that gives savings recommendations and useful advice based on tax data.':'Founder’s Associate en Laborai, una startup que simplifica trámites con IA. Ayudo con Laia, un sistema agéntico que da recomendaciones de ahorro y consejos útiles a partir de datos fiscales.',
  'Community Lead at baby vc in Madrid.':'Community Lead de baby vc en Madrid.',
- 'Building my own things: Finales ICAI, Black Swan, Nomad, Open Chess and this archipelago.':'Construyo lo mío: Finales ICAI, Black Swan, Nomad, Open Chess y este archipiélago.','Always':'Siempre',
+ 'Building my own things: Black Swan, Fowl Play, Nomad, Open Chess and this archipelago.':'Construyo lo mío: Black Swan, Fowl Play, Nomad, Open Chess y este archipiélago.','Always':'Siempre',
  'I READ A LOT':'LEO MUCHO','Mostly historical fiction: Santiago Posteguillo’s Rome, Arturo Pérez-Reverte, Paloma Sánchez-Garnica, Marcos Chicot.':'Sobre todo novela histórica: la Roma de Santiago Posteguillo, Arturo Pérez-Reverte, Paloma Sánchez-Garnica, Marcos Chicot.',
  'Reading now, on technology and business: <em>Nexus</em> (Yuval Noah Harari) and <em>No One Works Here</em> (Paul Cheek).':'Ahora leo, sobre tecnología y empresa: <em>Nexus</em> (Yuval Noah Harari) y <em>No One Works Here</em> (Paul Cheek).',
  'MARATHON':'MARATÓN','GYM':'GIMNASIO','READING':'LECTURA','HOUSE MUSIC':'MÚSICA HOUSE','TV SERIES':'SERIES','BBQ PIZZA':'PIZZA BARBACOA',
@@ -183,19 +181,16 @@ export const GUIA: Record<string,Guion>={
         ['Each boat is a project I’ve built on my own, and I’m keeping the big empty slipway for my company.','Cada barco es un proyecto que he hecho por mi cuenta, y la grada grande que está vacía la guardo para mi empresa.'],
         ['Which one do you want to see?','¿Cuál quieres ver?']],
   temas:[
-   {q:['Finales ICAI','Finales ICAI'],h:0,r:[
-     ['This is Finales ICAI, a website for studying for the master’s final exams.','Este es Finales ICAI, una web para estudiar los exámenes finales del máster.'],
-     ['Each subject has notes, an interactive guide, a test and worked exercises.','Cada asignatura tiene apuntes, guía interactiva, test y ejercicios resueltos.']]},
-   {q:['Black Swan','Black Swan'],h:1,r:[
+   {q:['Black Swan','Black Swan'],h:0,r:[
      ['The one with black sails is Black Swan, a word game you can play once a day.','El de las velas negras es Black Swan, un juego de palabras al que se juega una vez al día.'],
      ['There are seven prompts each day, the same for everyone, and the rarest valid answer wins.','Cada día hay siete preguntas, las mismas para todos, y gana la respuesta válida más rara.']]},
-   {q:['Fowl Play','Fowl Play'],h:2,r:[
+   {q:['Fowl Play','Fowl Play'],h:1,r:[
      ['This is Fowl Play. A chicken has got loose.','Este es Fowl Play. Se ha escapado una gallina.'],
      ['You put down one fence per turn and try to trap her before she reaches the edge. There’s a new puzzle every day.','Pones una valla por turno e intentas encerrarla antes de que llegue al borde. Hay un puzle nuevo cada día.']]},
-   {q:['Nomad','Nomad'],h:3,r:[
+   {q:['Nomad','Nomad'],h:2,r:[
      ['This is Nomad, a prototype of an AI agent for people who move to another country.','Este es Nomad, un prototipo de agente de IA para quien se muda a otro país.'],
      ['It puts the paperwork in order and prepares the forms. Nothing is sent until you say so.','Ordena los trámites y prepara los formularios. No se envía nada hasta que tú lo dices.']]},
-   {q:['Open Chess','Open Chess'],h:4,r:[
+   {q:['Open Chess','Open Chess'],h:3,r:[
      ['This is Open Chess, a chess trainer that works without an internet connection.','Este es Open Chess, un entrenador de ajedrez que funciona sin conexión.'],
      ['It has bots to play against, puzzles, lessons and a tool to review your games.','Tiene bots para jugar, puzles, lecciones y una herramienta para repasar tus partidas.']]}]},
  libre:{

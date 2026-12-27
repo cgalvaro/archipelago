@@ -5,7 +5,7 @@ import { M, Obra } from '../motor/obra';
 import { matMundo } from '../motor/materiales';
 import { AMARRES, Z_AMARRE, azar } from '../mundo/mapa';
 import { ponerGente } from '../mundo/gente';
-import { barril, birrete, cajon, cuerda, flota, letras, libro, malla, maleta, rollo, torno } from './barcos';
+import { barril, cajon, cuerda, flota, letras, malla, maleta, rollo, torno } from './barcos';
 import type { Foco, IslaHecha } from './tipos';
 
 type P3 = [number, number, number];
@@ -35,11 +35,10 @@ function muelle(o: Obra) {
 /** Lo que espera en el muelle para subir a cada barco. */
 function carga(o: Obra) {
   const en = (i: number, dx: number, z: number, r: number, fn: () => void) => o.en(AMARRES[i] + dx, YM, z, r, fn);
-  en(0, 31, 66, 0, () => { libro(o, 0, 0, 0, 6.4, 1.7, 5, '#2f73c9', .1); libro(o, .2, 1.7, 0, 5.8, 1.5, 4.6, '#d8483e', -.15); libro(o, 0, 3.2, 0, 5, 1.6, 4, ORO, .2); birrete(o, 0, 4.8, 0, 1.9, '#20253f'); o.caja(5, 0, .6, 3, 3.2, 3, '#4aa36a'); });
-  en(1, 19, 66, 0, () => { barril(o, -2, 0, 0, '#2d2a40'); barril(o, 2.4, 0, .8, '#2d2a40'); o.caja(.4, 4, .2, 4, .4, 3, PAPEL, { rot: .2 }); o.caja(.4, 4.4, .2, 3.8, .4, 3, '#e4dfd0', { rot: -.1 }); o.girado(6, 1.1, 0, PI / 2, 0, .3, () => o.cil(0, -2.4, 0, 1.1, 5, PAPEL, { n: 8 })); });
-  en(2, 17.5, 68.4, 0, () => { cajon(o, 0, 0, 0, 4.4, 2, 3.4, '#d9a563'); for (let k = 0; k < 6; k++) o.bola(-1.3 + (k % 3) * 1.3, 2.3, -.7 + floor(k / 3) * 1.4, .75, k % 2 ? '#fff4e0' : '#e8b98a', { n: 6, ey: 1.25 }); });
-  en(3, 31, 66, 0, () => { maleta(o, 0, 0, 0, 7, 4.6, 3.4, '#e0536b', .1, ['#ffd23f', '#58c08a']); maleta(o, .4, 5, 0, 5, 3.2, 3, '#12807f', -.1); maleta(o, 5.8, 0, .6, 3.6, 4, 2.8, '#ff8a3c', .4); });
-  en(4, 31, 66, 0, () => { cajon(o, 0, 0, 0, 6, 3.6, 4.4, '#7a4622'); for (const [x, c] of [[-1.6, '#fff6e0'], [1.4, '#2b2230']] as [number, string][]) torno(o, x, 3.6, 0, [[1.3, 0], [1.3, .6], [.8, 1], [.6, 2.4], [1, 2.6], [.7, 2.9], [1, 3.6], [.7, 4.3], [0, 4.6]], c, 8); o.caja(5.2, 0, .8, 3, 1.4, 3, '#fff6e0'); o.caja(5.2, 1.4, .8, 1.5, .1, 1.5, '#2b2230'); });
+  en(0, 19, 66, 0, () => { barril(o, -2, 0, 0, '#2d2a40'); barril(o, 2.4, 0, .8, '#2d2a40'); o.caja(.4, 4, .2, 4, .4, 3, PAPEL, { rot: .2 }); o.caja(.4, 4.4, .2, 3.8, .4, 3, '#e4dfd0', { rot: -.1 }); o.girado(6, 1.1, 0, PI / 2, 0, .3, () => o.cil(0, -2.4, 0, 1.1, 5, PAPEL, { n: 8 })); });
+  en(1, 17.5, 68.4, 0, () => { cajon(o, 0, 0, 0, 4.4, 2, 3.4, '#d9a563'); for (let k = 0; k < 6; k++) o.bola(-1.3 + (k % 3) * 1.3, 2.3, -.7 + floor(k / 3) * 1.4, .75, k % 2 ? '#fff4e0' : '#e8b98a', { n: 6, ey: 1.25 }); });
+  en(2, 31, 66, 0, () => { maleta(o, 0, 0, 0, 7, 4.6, 3.4, '#e0536b', .1, ['#ffd23f', '#58c08a']); maleta(o, .4, 5, 0, 5, 3.2, 3, '#12807f', -.1); maleta(o, 5.8, 0, .6, 3.6, 4, 2.8, '#ff8a3c', .4); });
+  en(3, 31, 66, 0, () => { cajon(o, 0, 0, 0, 6, 3.6, 4.4, '#7a4622'); for (const [x, c] of [[-1.6, '#fff6e0'], [1.4, '#2b2230']] as [number, string][]) torno(o, x, 3.6, 0, [[1.3, 0], [1.3, .6], [.8, 1], [.6, 2.4], [1, 2.6], [.7, 2.9], [1, 3.6], [.7, 4.3], [0, 4.6]], c, 8); o.caja(5.2, 0, .8, 3, 1.4, 3, '#fff6e0'); o.caja(5.2, 1.4, .8, 1.5, .1, 1.5, '#2b2230'); });
   // pertrechos: redes, nasas, barriles y anclas, a lo largo del borde de atrás
   for (const [x, k] of [[-196, 0], [-120, 1], [-70, 2], [36, 0], [92, 1], [148, 2], [197, 0]] as [number, number][]) o.en(x, YM, 53, azar(x, 3) * .5 - .25, () => {
     if (k === 0) { barril(o, 0, 0, 0); barril(o, 4.2, 0, .6, '#8a5325'); barril(o, 2, 4, .2, '#b67c3f'); cajon(o, -5, 0, 0, 4.6, 3.8, 4); }
@@ -208,7 +207,7 @@ function pancarta() {
 export function construir(): IslaHecha {
   const o = new Obra(), halos: IslaHecha['halos'] = [], sueltos: THREE.Object3D[] = [];
   muelle(o); carga(o); astillero(o, halos); patio(o); descanso(o); grada(o, halos);
-  const barcos = flota(); barcos.forEach((b, i) => { b.grupo.position.set(AMARRES[i], -9, Z_AMARRE); sueltos.push(b.grupo); placa(o, AMARRES[i], b.nombre, b.fondo, b.tinta, [10.5, 7, 8, 10, 9][i]); for (const h of b.halos) halos.push([AMARRES[i] + h[0], h[1] - 9, Z_AMARRE + h[2], h[3], h[4]]); });
+  const barcos = flota(); barcos.forEach((b, i) => { b.grupo.position.set(AMARRES[i], -9, Z_AMARRE); sueltos.push(b.grupo); placa(o, AMARRES[i], b.nombre, b.fondo, b.tinta, [7, 8, 10, 9][i]); for (const h of b.halos) halos.push([AMARRES[i] + h[0], h[1] - 9, Z_AMARRE + h[2], h[3], h[4]]); });
   const g = grua(), pan = pancarta(); sueltos.push(g.g, pan);
   // el humo de la fragua y las gaviotas
   const hu = new Obra(); hu.bola(0, 0, 0, 2.6, '#e6e2ee', { n: 7 }); const humo = new THREE.InstancedMesh(hu.geometria(), matMundo, 9); humo.frustumCulled = false; sueltos.push(humo);
@@ -222,7 +221,7 @@ export function construir(): IslaHecha {
     for (let i = 0; i < G; i++) { const a = t * (.16 + i * .012) * (i % 2 ? 1 : -1) + i * 1.9, r = 42 + i * 9, cx = -110 + i * 46; D.position.set(cx + cos(a) * r, 74 + i * 4 + sin(t * .6 + i) * 3, 62 + sin(a) * r * .55); D.rotation.set(0, Math.atan2(-sin(a), cos(a) * .55) + (i % 2 ? 0 : PI), 0); const al = sin(t * 5 + i * 2) * (sin(t * .5 + i) > -.2 ? .55 : .08) + .12; for (let k = 0; k < 3; k++) { E.scale.setScalar(.8); E.rotation.z = k === 0 ? 0 : k === 1 ? al : -al; D.updateMatrixWorld(true); gav[k].setMatrixAt(i, E.matrixWorld); } } for (const m of gav) m.instanceMatrix.needsUpdate = true;
   };
   animar(0, 0, 0);
-  const alto = [65, 68, 67, 66, 71], focos: Foco[] = AMARRES.map((x, i) => ({ o: [x, alto[i], 88] as P3, pie: [x + 17, 57] as [number, number], vista: 122, giro: 0, caida: .6, sube: .13 }));
+  const alto = [68, 67, 66, 71], focos: Foco[] = AMARRES.map((x, i) => ({ o: [x, alto[i], 88] as P3, pie: [x + 17, 57] as [number, number], vista: 122, giro: 0, caida: .6, sube: .13 }));
   return {
     obra: o, halos, sueltos, animar, focos,
     zonas: [[-114, -20, 98, 82], [-166, -33, 24, 38], [-21, -16, 80, 66], [40, 8, 34, 22], [125, -24, 82, 66], [-114, 60, 192, 30], [114, 60, 192, 30], [0, 60, 50, 50]],

@@ -36,9 +36,6 @@ export function cajon(o: Obra, x: number, y: number, z: number, w: number, h: nu
   o.en(x, y, z, rot, () => { o.caja(0, 0, 0, w, h, d, c, { mat: M.tabla }); const m = '#8a5a2b', g = .5; for (const s of [-1, 1]) { o.caja(s * (w / 2 - g / 2), 0, d / 2 + .15, g, h, .4, m); o.caja(0, s > 0 ? h - g : 0, d / 2 + .15, w, g, .5, m); o.caja(s * (w / 2 - .4), h, 0, .8, .3, d, m); } o.barra([-w / 2 + .5, .4, d / 2 + .2], [w / 2 - .5, h - .4, d / 2 + .2], .45, m); });
 }
 export function rollo(o: Obra, x: number, y: number, z: number, r = 1.8, c = CUERDA) { torno(o, x, y, z, [[r, 0], [r * 1.05, .5], [r * .95, .55], [r, 1.1], [r * .6, 1.2], [r * .55, .3]], c, 9); }
-export function libro(o: Obra, x: number, y: number, z: number, w: number, h: number, d: number, c: string, rot = 0) {
-  o.en(x, y, z, rot, () => { const g = h * .16; o.caja(0, 0, 0, w, g, d, c); o.caja(0, h - g, 0, w, g, d, c); o.caja(.2, g, 0, w - .8, h - 2 * g, d - .8, PAPEL); o.caja(-w / 2 + .3, 0, 0, .6, h, d, c); o.caja(w * .12, g * .8, d / 2 - .1, w * .3, h - g * 1.6, .5, ORO); });
-}
 export function maleta(o: Obra, x: number, y: number, z: number, w: number, h: number, d: number, c: string, rot = 0, pegas: string[] = []) {
   o.en(x, y, z, rot, () => {
     o.caja(0, 0, 0, w, h, d, c); o.caja(0, h * .62, 0, w + .3, .5, d + .3, '#4a2c18'); const cinta = '#4a2c18';
@@ -46,10 +43,6 @@ export function maleta(o: Obra, x: number, y: number, z: number, w: number, h: n
     o.caja(-w * .1, h, 0, .6, 1, .8, cinta); o.caja(w * .1, h, 0, .6, 1, .8, cinta); o.caja(0, h + .8, 0, w * .2 + .6, .6, .8, cinta);
     pegas.forEach((p, i) => o.caja((i % 3 - 1) * w * .16 + (i > 2 ? w * .4 : 0), h * (.12 + (i % 2) * .26), d / 2 + .1, w * .13, h * .2, .3, p, { rot: 0 }));
   });
-}
-/** Birrete visto desde abajo: casquete, tabla y borla. e = medio lado de la tabla. */
-export function birrete(o: Obra, x: number, y: number, z: number, e: number, c: string, borla = ORO, rot = .5) {
-  o.en(x, y, z, rot, () => { torno(o, 0, 0, 0, [[e * .55, 0], [e * .6, e * .5]], c, 8); o.caja(0, e * .5, 0, e * 2, e * .16, e * 2, c); o.caja(0, e * .66, 0, e * .3, e * .12, e * .3, borla); o.barra([0, e * .7, 0], [e * .95, e * .68, e * .95], e * .1, borla); o.barra([e * .95, e * .7, e * .97], [e * .95, -e * .25, e * 1.02], e * .1, borla); o.caja(e * .95, -e * .55, e * 1.02, e * .24, e * .4, e * .24, borla); });
 }
 export function gallina(o: Obra, c = '#fbf7ee', som = '#e2d8c4') {                      // 8 de alto, mira a +z
   o.caja(0, 1.6, 0, 4.4, 3.4, 5.6, c); o.caja(0, 2.4, 0, 5.2, 2, 4.4, c); o.caja(0, 1.1, 0, 3.4, .8, 4.2, som);
@@ -123,38 +116,7 @@ class Nave {
   fin(nombre: string[], fondo: string, tinta: string, animar?: Barco['animar']): Barco { const g = new THREE.Group(); g.add(malla(this.o), ...this.piezas); return { nombre, grupo: g, fondo, tinta, halos: this.halos, L: this.L, W: this.W, H: this.H, animar }; }
 }
 
-/* ───────────── 0 · FINALES ICAI: biblioteca flotante ───────────── */
-function finales(): Barco {
-  const n = new Nave(48, 17.5, 13.5), o = n.o, V = '#2f6b4f', C = ['#d8483e', '#2f73c9', '#f2b632', '#4aa36a', '#8a4fb8', '#e8794a', '#3aa6b0'];
-  n.casco('#9a5b2c', V, '#d9a563', '#4a2c18'); n.cinta(.7, .7, PAPEL); n.cinta(.35, .7, '#4a2c18'); n.ojos([-14, -6, 2, 10], .52, '#4a2c18'); n.ancla(17);
-  // la biblioteca: estanterías abiertas a proa, con tejadillo
-  n.castillo(-24, -8, 11.4, '#6d3f1e', '#b67c3f'); o.caja(0, 11.9, -20.6, 13, 13, 1, '#5a3216', { mat: M.tabla }); for (const s of [1, -1]) { o.caja(s * 6.6, 11.9, -14.4, 1, 13, 12.6, '#7a4622', { mat: M.tabla }); o.caja(s * 6.6, 11.9, -8, 1.5, 13, 1.5, V); }
-  for (let e = 0; e < 3; e++) { const y = 12 + e * 4.2; o.caja(0, y, -18.4, 12.2, .6, 3.6, '#8a5528'); let x = -5.7; for (let i = 0; x < 5.4; i++) { const w = .8 + ((i * 7 + e * 3) % 4) * .22, h = 2.5 + ((i * 5 + e) % 3) * .4; o.caja(x + w / 2, y + .6, -17.6, w - .12, h, 2, C[(i * 3 + e * 2) % 7], { luz: 1.4 }); x += w; } }
-  for (const s of [1, -1]) for (let e = 0; e < 3; e++) for (let i = 0; i < 6; i++) o.caja(s * 5.4, 12.6 + e * 4.2, -15.6 + i * 1.15, 1.5, 2.7 + ((i + e) % 2) * .5, .95, C[(i * 2 + e + (s > 0 ? 3 : 0)) % 7], { luz: 1.4 });
-  o.caja(0, 12, -12.6, 5, 3, 2.6, '#a5682f'); o.caja(0, 15, -12.6, 6, .5, 3.2, '#c98f52', { luz: 1.3 }); libro(o, -1, 15.5, -12.6, 2.6, .7, 2, C[0], .3); o.caja(2, 15.5, -12.6, .5, 1.6, .5, V); o.caja(2, 17, -12.4, 1.8, .7, 1.3, '#7dff9a', { luz: -.7 });
-  o.tejado(0, 24.9, -14.6, 17, 5, 15.4, '#2f6b4f', { hastial: '#7a4622', matHastial: M.tabla }); o.cil(0, 26.2, -6.9, 1.5, .1, ORO, { n: 8 }); o.girado(0, 27, -7, PI / 2, 0, 0, () => { o.cil(0, 0, 0, 1.6, .5, ORO, { n: 8 }); o.cil(0, .4, 0, 1.2, .3, PAPEL, { n: 8 }); }); o.barra([0, 27, -6.3], [0, 27.9, -6.3], .3, '#2a2233'); o.barra([0, 27, -6.3], [.7, 27, -6.3], .3, '#2a2233');
-  // velas: papel cuadriculado con una función dibujada, y arriba papel de rayas
-  n.mastil(-15, 63, 1.1, '#7a4622', V); n.obenques(-15, 54, '#3b2c22', 3, 3.2, -13); n.verga(49.4, -14.6, 25); n.verga(31.2, -14.6, 29); n.verga(61, -14.6, 17);
-  const N = 21, F = 15, cuad = Array.from({ length: F }, (_, j) => Array.from({ length: N }, (_, i) => { const y = F - 1 - j, f = Math.round(6.4 + 4.6 * sin((i - 2) * .42)); return i === 3 || y === 2 ? 'k' : i > 3 && (f === y || (abs(4.6 * .42 * cos((i - 2) * .42)) > 1.1 && f === y + 1)) ? 'r' : i % 3 === 0 || y % 3 === 2 ? 'a' : 'b'; }).join(''));
-  n.vela(31.6, -14.4, 27.5, 17.4, cuad, { a: '#a9cdf0', b: '#fdfbf2', k: '#33406b', r: '#e2362f' });
-  n.vela(50, -14.4, 18, 10.4, Array.from({ length: 9 }, (_, j) => Array.from({ length: 12 }, (_, i) => i === 2 ? 'r' : j % 2 ? 'a' : 'b').join('')), { a: '#a9cdf0', b: '#fdfbf2', r: '#f0808a' });
-  birrete(o, 0, 63, -15, 5.6, '#20253f', ORO, .45);
-  // pilas de libros gigantes en cubierta
-  const pila = (x: number, z: number, l: [number, number, number, number, number][]) => { let y = n.cub(z) - .2; for (const [w, h, d, c, r] of l) { libro(o, x, y, z, w, h, d, C[c], r); y += h; } return y; };
-  pila(-4.6, 1.5, [[6.4, 2, 8, 0, .08], [6, 1.7, 7.4, 1, -.1], [5.6, 2.2, 7, 2, .12], [5, 1.6, 6.4, 3, -.2], [4.4, 1.5, 5.4, 4, .15], [3.6, 1.2, 4.6, 5, -.1]]);
-  const y2 = pila(4.8, 3.5, [[6, 1.8, 7.6, 4, -.1], [5.8, 2.1, 7, 5, .1], [5.2, 1.5, 6.4, 6, -.15], [4.6, 1.8, 5.6, 0, .2]]);
-  o.en(4.8, y2, 3.5, .3, () => { o.cil(0, 0, 0, 1.2, .3, '#4a2c18', { n: 8 }); torno(o, 0, .3, 0, [[.4, 0], [.4, 2.4], [1.7, 3], [1.7, 5.6], [0, 5.9]], '#5fb4e8', 9); o.caja(.6, 3.6, 1.2, 1, 1.2, .9, '#4aa36a'); });
-  const y3 = pila(-1.6, 11.4, [[7, 1.6, 6, 6, 1.5], [6, 1.5, 5.4, 2, 1.7]]); o.en(-1.6, y3, 11.4, .2, () => { const b = o;                       // el búho de guardia
-    b.caja(0, 0, 0, 3.4, 4.6, 3, '#9a6a3c'); b.caja(0, .4, 1.4, 2.2, 3, .6, '#e8cf9d'); b.caja(0, 4.2, .1, 3.8, 3, 3.2, '#8a5a30'); for (const s of [1, -1]) { b.caja(s * .95, 4.9, 1.7, 1.6, 1.6, .5, '#fff3c9'); b.caja(s * .95, 5.2, 2, .8, .9, .4, '#1b1a26'); b.caja(s * 1.5, 7.1, .1, .8, 1, .9, '#6d4522'); b.caja(s * 1.9, .8, 0, .6, 3, 2.2, '#6d4522'); b.caja(s * .7, -.1, 1.6, .9, .5, .9, '#ffae1f'); } b.caja(0, 4.6, 2, .7, .9, .6, '#ffae1f'); birrete(b, 0, 7, .1, 2, '#20253f', ORO, .2); });
-  // el lápiz por bauprés y un libro abierto por mascarón
-  o.girado(0, 16.5, 14, 1.27, 0, 0, () => { const g = 1.25; o.cil(0, -4, 0, g, 1.6, '#ff8fa5', { n: 6 }); o.cil(0, -2.4, 0, g * 1.05, 1.2, '#c9d2e8', { n: 6 }); o.cil(0, -1.2, 0, g, 17, '#ffc62e', { n: 6 }); o.cil(0, 15.8, 0, g, 2.8, '#f0cf9a', { n: 6, r2: .5 }); o.cil(0, 18.6, 0, .5, 1.2, '#2a2233', { n: 6, r2: 0 }); });
-  o.en(0, 9.4, 25, 0, () => { for (const s of [1, -1]) o.girado(0, 0, 0, .62, s * .32, s * .16, () => { o.caja(s * 4, 0, -.5, 8, 10, .9, '#d8483e'); o.caja(s * 3.8, .6, .2, 7.2, 8.9, .9, PAPEL); for (let i = 0; i < 5; i++) o.caja(s * 3.9, 1.8 + i * 1.5, .7, i % 2 ? 4.2 : 5.4, .5, .15, i === 4 ? '#d8483e' : '#7a86b8'); }); o.caja(0, -.6, .2, 1.4, 10.6, 1.4, '#a83028'); });
-  for (const s of [1, -1]) { farol(o, s * 6.6, 22.4, -6.6);} n.engalanar(63, 49.4, 25, 31, 29, -14.6, C);
-  n.halos.push([0, 20, -6, 34, '#ffc870']); ponerGente(o, { x: 1.4, y: n.cub(8) + .1, z: 8.6, ropa: '#eef2ff', pelo: '#7a4a22', rot: -.5 });
-  return n.fin(['FINALES', 'ICAI'], V, PAPEL);
-}
-
-/* ───────────── 1 · BLACK SWAN: tinta y papel ───────────── */
+/* ───────────── 0 · BLACK SWAN: tinta y papel ───────────── */
 function cisne(): Barco {
   const n = new Nave(50, 16.5, 13.5, .66), o = n.o, N = '#1a1826', N2 = '#2d2a40', B = '#f7f4ec', R = '#e5322d';
   n.casco(N, N2, '#bdb6cc', '#0f0e17'); n.cinta(.7, .6, B); n.cinta(.96, .5, B); n.ojos([-15, -8.5, -2, 4.5], .5, B, '#ffe9b8'); 
@@ -181,7 +143,7 @@ function cisne(): Barco {
   return n.fin(['BLACK', 'SWAN'], N, B);
 }
 
-/* ───────────── 2 · FOWL PLAY: granja flotante ───────────── */
+/* ───────────── 1 · FOWL PLAY: granja flotante ───────────── */
 function corral(): Barco {
   const n = new Nave(47, 18, 13, .84), o = n.o, R = '#c23b2e', B = '#fbf7ee', V = '#69bd4c';
   n.casco('#b97a3e', R, V, '#8a5325'); n.cinta(.7, .7, B); n.cinta(.36, .7, '#8a5325'); n.ojos([-13, -5, 3], .52, B); n.ancla(16.4);
@@ -211,7 +173,7 @@ function corral(): Barco {
   return n.fin(['FOWL', 'PLAY'], R, B, t => { const T = 7.2, p = t % T, k = floor(p / .6), f = (p % .6) / .6, pts = [[-3, 9], [-1, 11], [1.6, 9.4], [3.4, 7], [1.4, 4.4], [-1, 5.6], [-3, 9]], quieta = k >= 6, a = pts[min(k, 6)], b = pts[min(k + 1, 6)], u = quieta ? 0 : f; const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u; mS.position.set(x, n.cub(z) + (quieta ? (floor(t * 5) % 7 === 0 ? .5 : 0) : sin(f * PI) * 3.6), z); mS.rotation.y = quieta ? sin(t * 1.6) * .8 : Math.atan2(b[0] - a[0], b[1] - a[1]); mS.rotation.x = quieta && floor(t * 3) % 4 === 0 ? .35 : 0; });
 }
 
-/* ───────────── 3 · NOMAD: la mudanza ───────────── */
+/* ───────────── 2 · NOMAD: la mudanza ───────────── */
 function nomada(): Barco {
   const n = new Nave(48, 17.5, 13.5), o = n.o, T = '#12807f', NA = '#ff8a3c', C = ['#ff8a3c', '#ffd23f', '#e0536b', '#3d8be0', '#58c08a', '#f7f1de', '#8a5fd0'];
   n.casco(T, NA, '#d9a563', '#5b3b1c'); n.cinta(.7, .7, PAPEL); n.cinta(.35, .6, '#0b5556'); n.ojos([-14, -6.5, 1, 8.5], .52, PAPEL); n.ancla(16.6);
@@ -237,7 +199,7 @@ function nomada(): Barco {
   return n.fin(['NOMAD'], T, '#ffe9b8', t => { mG.rotation.y = t * .5; });
 }
 
-/* ───────────── 4 · OPEN CHESS: el tablero ───────────── */
+/* ───────────── 3 · OPEN CHESS: el tablero ───────────── */
 const PIEZA: Record<string, [number, number][]> = {
   peon: [[1.9, 0], [1.9, .8], [1.2, 1.4], [.8, 3.4], [1.4, 3.7], [1, 4.1], [1.35, 5], [1, 6.1], [0, 6.5]],
   torre: [[2.2, 0], [2.2, 1], [1.5, 1.7], [1.3, 5], [2, 5.6], [2, 7.6], [1.2, 7.6], [1.2, 6.8], [0, 6.8]],
@@ -268,5 +230,5 @@ function ajedrez(): Barco {
   return n.fin(['OPEN', 'CHESS'], N, B);
 }
 
-/** Los cinco, de oeste a este, en el orden de AMARRES. */
-export const flota = (): Barco[] => [finales(), cisne(), corral(), nomada(), ajedrez()];
+/** Los cuatro, de oeste a este, en el orden de AMARRES. */
+export const flota = (): Barco[] => [cisne(), corral(), nomada(), ajedrez()];

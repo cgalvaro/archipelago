@@ -267,5 +267,6 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
   contenido llega de `cuaderno()` en `src/contenido/bitacora.ts`. El boli escribe y descansa a la izquierda: es de zurdo.
 - **Música** (Álvaro, 27-dic-2026: la anterior, de notas al azar, sonaba mal): vals lento de piano con sordina y olas, escrito nota a
   nota en `src/interfaz/sonido.ts`. Lleva su propio reloj y no acumula notas si la pestaña se para.
+- **Finales ICAI, fuera** de la página, con su barco y su foto (Álvaro, 27-dic-2026): quedan cuatro barcos.
 - **Rumbo**: «A startup in SF» sustituye a «I want to start a company» en toda la página (Álvaro, 27-dic-2026).
 - **Detalles**: ni cuadro «AC» ni puntos «·» en pantalla; las teclas van entre corchetes, «TALK [E]» (Álvaro, 27-dic-2026).
