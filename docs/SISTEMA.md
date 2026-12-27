@@ -215,13 +215,13 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 | 2 | **Work** · 2025 | Accenture · BCG, Visiting Associate en Private Equity · Laborai, Founder's Associate |
 | 3 | **Baby VC** · 2026 | Fellow · Community Lead · Founders Day |
 | 4 | **My startup** · NEXT | Tres líneas, en este orden y sin más detalle: «The Exponential Fellowship ;)» (el guiño va tal cual), «Stanford MBA» y «I want to start a company.». Entre la niebla, visitable |
-| — | **Projects** | Daro · Finales ICAI · Black Swan |
+| — | **Projects** | Finales ICAI · Black Swan (ampliado en §12) |
 | — | **Fun** | Maratón de Madrid · gimnasio · lectura |
 
 - **Fuera**: notas y medias, la fecha de graduación, el «proyecto de pricing» de BCG, el detalle de lo que hace en
   Laborai, tenis, idiomas (ninguno), Lola, el Manual («cómo pienso y cómo trabajo»), y todo lo retirado en §10.
 - **Vocabulario**: «scaffolds», no «andamios». El evento de baby vc se llama «Founders Day».
-- **Seis trofeos**: oferta de BCG, baby vc, maratón, año en Boston University, Excellence Scholarship, Daro.
+- **Cinco trofeos**: oferta de BCG, baby vc, maratón, año en Boston University, Excellence Scholarship.
 - **Dos o tres fotos por isla, en collage**: instantáneas montadas una sobre otra en la ficha, sin scroll. Al pulsarlo
   (o Intro), **explotan**: salen volando a pantalla completa, grandes y en color, con chispas de píxel; al pulsar otra
   vez (o Esc) vuelven a su sitio. En el esquema, `fotos: Foto[]`. Una foto que no carga se quita sola.
@@ -229,7 +229,7 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 - **Black Swan** es un repositorio público suyo (`cgalvaro/black-swan`): juego diario de palabras.
 - **Sin datos de actividad de ejemplo**: fuera de la bitácora «Right now», «This week» (con su tira de cuadraditos)
   y «Updated», y fuera del mapa el chip «NOW · FINALES ICAI · 3 H AGO». Lo de §1 y §6 bis sobre el bloque «Ahora mismo» de la bitácora queda sin efecto.
-- **Enlaces**: Finales ICAI y Black Swan llevan enlace a su web (`enlace` del hito). Daro no, porque es privado.
+- **Enlaces**: Finales ICAI y Black Swan llevan enlace a su web (`enlace` del hito).
 - **BCG**: «designed a 100K+ product web scraper end to end and helped with the pricing strategy». El scraper lo hizo él
   entero; en la estrategia ayudó. Work lleva dos fotos: el submarino y la oficina de BCG.
 - **Lectura**: novela histórica (Posteguillo, Pérez-Reverte, Sánchez-Garnica, Chicot); ahora lee *Nexus* y *No One
@@ -241,3 +241,25 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 
 - Canal de arte (propio, pack con licencia o generado y retocado): decisión de Álvaro (`spec.md` §11.8).
 - Bajar a tierra y andar por la isla (`spec.md` §6): el prototipo se queda en el amarre.
+
+## 12. Versión en 3D (decisión de Álvaro, 27-dic-2026)
+
+**Manda sobre todo lo anterior en lo técnico.** La página pasa a Three.js con TypeScript y Vite; ni Phaser ni Astro.
+
+| Carpeta | Qué hace |
+|---|---|
+| `src/contenido/` | Los textos en los dos idiomas y la bitácora. La compilación escribe la bitácora en el HTML: se lee sin JavaScript |
+| `src/motor/` | `obra.ts` (piezas para construir), `materiales.ts` (luz a escalones y texturas de píxel), `pixelado.ts` (contornos, resplandor, tramado), `mar.ts`, `cielo.ts` (hora del día) |
+| `src/mundo/` | `mapa.ts` (forma y altura de las islas), terreno, flora, gente, barco y vida |
+| `src/islas/` | Una por fichero. Contrato en `tipos.ts`, guía en `docs/EDIFICIOS.md` |
+| `src/interfaz/` | Ficha, charla, fotos, minimapa y sonido, en HTML sobre el lienzo |
+| `src/principal.ts` | Cámara, controles y bucle |
+
+- **Pixelado**: el mundo se pinta a 1/2–1/4 de la pantalla y se amplía sin suavizar. La cámara avanza de píxel en píxel.
+- **Projects** es un puerto con un barco por proyecto, del más antiguo al más nuevo, y solo con su fecha: sin estados.
+- **Mapa**: 2200 × 1300. Controles nuevos: rueda (acercar), botón derecho o Q/R (girar), N (hora del día).
+- **Publicación**: `.github/workflows/publicar.yml` compila y sube `dist/`. En los ajustes del repositorio, Pages > Source
+  tiene que estar en «GitHub Actions».
+- **Daro, fuera** de la página, con su barco y su trofeo (Álvaro, 27-dic-2026): cinco barcos y cinco trofeos.
+- **Rumbo**: «A startup in SF» sustituye a «I want to start a company» en toda la página (Álvaro, 27-dic-2026).
+- **Detalles**: ni cuadro «AC» ni puntos «·» en pantalla; las teclas van entre corchetes, «TALK [E]» (Álvaro, 27-dic-2026).

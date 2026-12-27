@@ -3,7 +3,15 @@
 Página pública «sobre mí» de Álvaro Casado: un mapa de islas en pixel art, estilo máquina recreativa, por el que se
 navega en barco. Cada isla enseña en pocas frases algo que hace o de lo que está orgulloso.
 
-Esta carpeta es todo lo que necesitas para empezar. Léela entera antes de escribir código.
+## Arrancar
+
+```
+npm install
+npm run dev        http://localhost:5178 · taller.html?isla=trabajo para ver una isla suelta
+npm run build      comprueba tipos y deja la web en dist/
+```
+
+Cómo está hecho: `docs/SISTEMA.md` §12. Lo que sigue es el encargo original; en lo técnico manda §12.
 
 ## Qué hay aquí
 
@@ -28,7 +36,7 @@ Esta carpeta es todo lo que necesitas para empezar. Léela entera antes de escri
 3. **Súper arcade con tipografía cuidada**: la letra de píxel solo en rótulos cortos; los textos, en Inter.
 4. **Se entiende sin jugar**: el «Cuaderno de bitácora» da lo mismo en HTML plano y funciona sin JavaScript.
 5. **Un solo fichero de contenido** (`contenido.json`) del que salen el juego y la bitácora, en español e inglés.
-6. **Sitio estático**: Phaser 3, TypeScript y Vite; sin servidor ni base de datos.
+6. **Sitio estático**: Three.js, TypeScript y Vite; sin servidor ni base de datos.
 7. **Proyecto y repositorio propios**, fuera de Daro. La página no lee nada de Daro.
 8. **Navegar es una experiencia inmersiva** (`spec.md` §6): barco con peso, cámara que acompaña, mar vivo, islas que
    se descubren y nada que tape el mar. El mockup es estático y no lo enseña; el spec manda.
@@ -51,7 +59,7 @@ Esta carpeta es todo lo que necesitas para empezar. Léela entera antes de escri
 
 - Solo se publica lo que aparece en `spec.md` §4 y §5.
 - Nunca: familia, pareja, nombres de amigos, salud, horarios, dirección, correo, teléfono, clientes de BCG.
-- El cliente de Accenture y los nombres internos de Laborai no se nombran hasta que Álvaro lo diga.
+- El cliente de Accenture y los nombres internos de Laborai no se nombran hasta que Álvaro lo diga. Laia ya es pública y se nombra.
 - No uses logotipos de empresas; nombre en texto y color. Fotos con más gente, solo con permiso.
 
 ## Qué tienes que hacer
