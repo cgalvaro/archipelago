@@ -261,5 +261,9 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 - **Publicación**: `.github/workflows/publicar.yml` compila y sube `dist/`. En los ajustes del repositorio, Pages > Source
   tiene que estar en «GitHub Actions».
 - **Daro, fuera** de la página, con su barco y su trofeo (Álvaro, 27-dic-2026): cinco barcos y cinco trofeos.
+- **Beca de Excelencia**: 2024, 2025 y 2026. **My startup**, también en la charla: Exponential, Stanford y startup (Álvaro, 27-dic-2026).
+- **Bitácora en cuaderno** (Álvaro, 27-dic-2026): `src/interfaz/letra.ts` saca de cada letra de Mynerve su esqueleto y lo ordena en
+  trazos; `cuaderno.ts` reparte el texto en páginas y le pone tiempo; `libro.ts` es la escena (se carga al abrirla, 37 kB). El
+  contenido llega de `cuaderno()` en `src/contenido/bitacora.ts`. El boli escribe y descansa a la izquierda: es de zurdo.
 - **Rumbo**: «A startup in SF» sustituye a «I want to start a company» en toda la página (Álvaro, 27-dic-2026).
 - **Detalles**: ni cuadro «AC» ni puntos «·» en pantalla; las teclas van entre corchetes, «TALK [E]» (Álvaro, 27-dic-2026).

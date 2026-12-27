@@ -6,7 +6,7 @@
 <title>Álvaro Casado | The Archipelago</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@500;700&family=Mynerve&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="Álvaro Casado: an archipelago you explore by boat. Each island is something I do or something I’m proud of.">
 <meta name="theme-color" content="#070b2e">
 <noscript><style>body{overflow:auto!important}#juego{display:none!important}#bitacora{position:static!important;display:block!important}</style></noscript>
@@ -26,7 +26,7 @@
       <span class="chip"><span class="l">ISLANDS</span> <b id="nI">00/06</b></span>
     </div>
     <nav>
-      <button class="chip" id="bBit" title="Logbook (B)"><span class="l">LOGBOOK</span></button>
+      <button class="chip oro" id="bBit" title="Logbook (B)"><span class="l">LOGBOOK</span></button>
       <button class="chip ext" id="bIdioma" title="English / Español"><b>EN</b> / ES</button>
       <a class="chip ext" href="https://x.com/alvarocasadog" target="_blank" rel="noopener">X</a>
       <a class="chip ext" href="https://github.com/cgalvaro" target="_blank" rel="noopener">GH</a>
@@ -43,7 +43,7 @@
     <p class="rumbo l">HEADING: A STARTUP IN SF</p>
     <div class="botones">
       <button class="btn a" id="bZarpar"><span class="parpadea l">▶ PRESS TO SET SAIL</span></button>
-      <button class="btn b" id="bLeer"><span class="l">READ THE LOGBOOK</span></button>
+      <button id="bLeer"><svg viewBox="0 0 44 29" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1440" d="M1 4h42v24h-42z"/><path fill="#22388f" d="M2 3h40v24h-40z"/><path fill="#14235f" d="M2 26h40v1h-40z"/><path fill="#cdbb90" d="M4 5h18v20h-18z"/><path fill="#f6efdc" d="M4 3h18v21h-18z"/><path fill="#cdbb90" d="M22 5h18v20h-18z"/><path fill="#f6efdc" d="M22 3h18v21h-18z"/><path fill="#d8c9a2" d="M20 3h2v21h-2z"/><path fill="#e6dabb" d="M22 3h2v21h-2z"/><path fill="#a48f62" d="M21 3h1v22h-1z"/><path fill="#c6d3ea" d="M4 9h16v1h-16z"/><path fill="#c6d3ea" d="M24 9h16v1h-16z"/><path fill="#c6d3ea" d="M4 12h16v1h-16z"/><path fill="#c6d3ea" d="M24 12h16v1h-16z"/><path fill="#c6d3ea" d="M4 15h16v1h-16z"/><path fill="#c6d3ea" d="M24 15h16v1h-16z"/><path fill="#c6d3ea" d="M4 18h16v1h-16z"/><path fill="#c6d3ea" d="M24 18h16v1h-16z"/><path fill="#c6d3ea" d="M4 21h16v1h-16z"/><path fill="#c6d3ea" d="M24 21h16v1h-16z"/><path class="tz t0" fill="#1d2f9c" d="M6 5h9v1h-9z"/><path class="tz t1" fill="#1d2f9c" d="M6 8h12v1h-12z"/><path class="tz t2" fill="#1d2f9c" d="M6 11h10v1h-10z"/><path class="tz t3" fill="#1d2f9c" d="M6 14h12v1h-12z"/><path class="tz t4" fill="#1d2f9c" d="M6 17h7v1h-7z"/><path class="tz t5" fill="#1d2f9c" d="M26 5h8v1h-8z"/><path class="tz t6" fill="#1d2f9c" d="M26 8h12v1h-12z"/><g class="bol"><path fill="#000" d="M31 13h1v1h-1z"/><path fill="#d9c48e" d="M32 11h1v1h1v1h-2zM32 12h2v1h-2z"/><path fill="#142f9e" d="M33 10h2v2h-2zM34 9h2v2h-2z"/><path fill="#9fc0ff" d="M35 7h2v2h-2zM36 6h2v2h-2zM38 4h2v2h-2zM39 3h2v2h-2zM37 5h2v2h-2z"/><path fill="#142f9e" d="M41 1h2v2h-2z"/></g></svg><span><b class="l">OPEN THE LOGBOOK</b><small class="l">My whole story in a notebook, handwritten as you read</small></span></button>
     </div>
   </section>
   <div id="pie"><span class="l">MADRID, 2003 — TODAY</span><span class="l">UPDATED DEC 2026</span></div>
@@ -67,6 +67,7 @@
   <div id="fundido"></div>
 </div>
 
+<div id="libro" role="dialog" aria-label="Logbook"></div>
 <main id="bitacora" aria-label="Logbook"><!--bitacora--></main>
 <script type="module" src="/src/principal.ts"></script>
 </body>

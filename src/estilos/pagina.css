@@ -282,3 +282,43 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 }
 #ayuda kbd:not(:first-child){margin-left:12px}.hito small a,.bit li small a,#cPie a{margin-left:8px}
 @media (max-width:760px){.marcador .chip:last-child{display:none}#barra{gap:10px}#inicio p{padding-right:18px}}
+
+/* ---------- la bitácora en la portada: a la misma altura que zarpar ---------- */
+#inicio .botones{align-items:stretch;gap:14px;width:max-content;max-width:calc(100vw - 2*var(--hueco))}
+#bLeer{display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;padding:10px 18px 10px 12px;background:#0d1650;border:3px solid var(--oro);box-shadow:6px 6px 0 #000;color:#fff;max-width:400px;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+#bLeer:hover,#bLeer:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000;background:#14206c}
+#bLeer svg{width:132px;height:87px;flex:0 0 auto;overflow:visible}
+#bLeer b{display:block;font:700 13px/1.25 var(--pixel);color:var(--oro);letter-spacing:.03em;margin-bottom:6px}
+#bLeer small{display:block;font:400 .84rem/1.35 var(--cuerpo);color:#d5dcff}
+#bZarpar{min-height:72px}
+#bBit.oro{border-color:var(--oro);color:var(--oro)}
+#bLeer .tz{transform-box:fill-box;transform-origin:0 0;animation:renglon 5.6s linear infinite both}
+#bLeer .t0{--a:0}#bLeer .t1{animation-name:renglon1}#bLeer .t2{animation-name:renglon2}#bLeer .t3{animation-name:renglon3}#bLeer .t4{animation-name:renglon4}#bLeer .t5{animation-name:renglon5}#bLeer .t6{animation-name:renglon6}
+@keyframes renglon{0%{transform:scaleX(0)}11%,100%{transform:scaleX(1)}}
+@keyframes renglon1{0%,12%{transform:scaleX(0)}24%,100%{transform:scaleX(1)}}
+@keyframes renglon2{0%,25%{transform:scaleX(0)}36%,100%{transform:scaleX(1)}}
+@keyframes renglon3{0%,37%{transform:scaleX(0)}49%,100%{transform:scaleX(1)}}
+@keyframes renglon4{0%,50%{transform:scaleX(0)}58%,100%{transform:scaleX(1)}}
+@keyframes renglon5{0%,60%{transform:scaleX(0)}69%,100%{transform:scaleX(1)}}
+@keyframes renglon6{0%,70%{transform:scaleX(0)}82%,100%{transform:scaleX(1)}}
+#bLeer .bol{animation:bolito 5.6s linear infinite}
+@keyframes bolito{0%{transform:translate(-25px,-8px)}11%{transform:translate(-16px,-8px)}12%{transform:translate(-25px,-5px)}24%{transform:translate(-13px,-5px)}25%{transform:translate(-25px,-2px)}36%{transform:translate(-15px,-2px)}37%{transform:translate(-25px,1px)}49%{transform:translate(-13px,1px)}50%{transform:translate(-25px,4px)}58%{transform:translate(-18px,4px)}60%{transform:translate(-5px,-8px)}69%{transform:translate(3px,-8px)}70%{transform:translate(-5px,-5px)}82%,100%{transform:translate(7px,-5px)}}
+@media (prefers-reduced-motion:reduce){#bLeer .tz,#bLeer .bol{animation:none}}
+@media (max-width:760px){#inicio .botones{flex-direction:column;align-items:stretch;width:auto;max-width:calc(100vw - 2*max(var(--hueco),5vw))}#bLeer{max-width:none;padding:8px 12px 8px 10px;gap:12px}#bLeer svg{width:88px;height:58px}#bLeer small{font-size:.8rem}#bZarpar{min-height:54px}}
+
+/* ---------- el cuaderno ---------- */
+#libro{position:fixed;inset:0;z-index:18;display:none;background:#120b07;overflow:hidden}
+#libro.abierto{display:block}
+#libro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y pinch-zoom}
+#libro.listo canvas{opacity:1}
+#libro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 56% 42%,transparent 50%,rgba(14,7,2,.46) 84%,rgba(8,4,1,.8))}
+.lb-arriba,.lb-abajo{z-index:1}
+.lb-carga{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:700 12px var(--pixel);color:var(--oro)}
+#libro.listo .lb-carga{display:none}
+.lb-arriba,.lb-abajo{position:absolute;left:var(--hueco);right:var(--hueco);display:flex;gap:8px;align-items:center}
+.lb-arriba{top:max(10px,env(safe-area-inset-top))}.lb-arriba>span{flex:1}
+.lb-abajo{bottom:max(10px,env(safe-area-inset-bottom));justify-content:center}
+.lb-abajo .chip:disabled{opacity:.35;cursor:default}
+.lb-salta{position:absolute;right:0}
+@media (max-width:760px){.lb-abajo button{min-height:40px;min-width:44px}.lb-arriba .chip{min-height:36px}}
+@media print{#libro{display:none!important}}

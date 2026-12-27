@@ -191,8 +191,8 @@ export function construir(): IslaHecha {
     arboles: [['pino', -104, -14, 1], ['pino', -100, -30, 1.2], ['pino', 54, -42, 1.1], ['pino', 66, -36, .9], ['pino', 44, -52, 1], ['pino', -70, -58, .9], ['roca', -30, 44, 1.2], ['roca', 24, 66, 1.4], ['roca', -96, 24, 1.1]],
     siembra: { tipos: ['pino', 'roca', 'roca'], n: 9 },
     focos: [
-      { o: [BX + 8, 72, BZ], pie: [BX + 8, 30], vista: 118, giro: -.1, caida: .32 },
       { o: [EX0 + 40, 66, 8], pie: [EX0 + 22, 32], vista: 165, giro: .1, caida: .34 },
+      { o: [BX + 8, 72, BZ], pie: [BX + 8, 30], vista: 118, giro: -.1, caida: .32 },
     ],
     sueltos, animar: (t, dt, noche) => { for (const f of anima) f(t, dt, noche); }, paseos: [],
   };

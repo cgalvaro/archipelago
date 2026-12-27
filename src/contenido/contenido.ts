@@ -9,7 +9,7 @@ export const TROFEOS: [string,string][]=[
  ['baby vc: from fellow to Community Lead in six months; a 100+ person event','babyvc'],
  ['First marathon, Madrid 2026','libre'],
  ['A year at Boston University','estudios'],
- ['Excellence Scholarship from the Madrid region, twice','estudios'],
+ ['Excellence Scholarship from the Madrid region, three times','estudios'],
 ];
 // La página va en inglés. Las cuatro primeras islas van en orden cronológico, de oeste a este, y las une la ruta;
 // la última es lo que viene. Las otras dos no tienen fecha y quedan al sur. Cada isla lleva dos o tres fotos.
@@ -18,7 +18,7 @@ export const ISLAS: Isla[]=[
   fotos:[['fotos/recurso/boston_university.jpg','Boston University'],
          ['fotos/tfg/02_microscopio_poros.jpeg','Scaffold pores under the microscope, thesis, 2025','width:249%;height:auto;max-width:none;margin:-20% 0 0 -7.6%'],   // recorte: el original es una captura con la interfaz del microscopio
          ['fotos/mias/icai.webp','ICAI, Madrid']],
-  h:[['ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.','2021 — 2027',0],['A full year at Boston University, with three consulting and finance clubs.','2024 — 2025',4],['Excellence Scholarship from the Madrid regional government, two years running.','2024 and 2025',5],['Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.','Thesis, Jun 2025',0]]},
+  h:[['ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.','2021 — 2027',0],['A full year at Boston University, with three consulting and finance clubs.','2024 — 2025',4],['Excellence Scholarship from the Madrid regional government, three years running.','2024, 2025 and 2026',5],['Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.','Thesis, Jun 2025',0]]},
  {id:'trabajo',n:'Work',nombre:'Work',fase:'2025 — TODAY',año:'2025',sub:'Two consulting offices and a startup.',a:'#1f9d6b',
   fotos:[['fotos/mias/accenture_submarino.webp','The S-81 submarine, Accenture'],['fotos/mias/bcg_oficina.png','BCG, Madrid']],
   h:[['Accenture: digital transformation in shipbuilding.','Summer 2025',0],['BCG, Visiting Associate in Private Equity: designed a 100K+ product web scraper end to end and helped with the pricing strategy.','Summer 2026',1],["Laborai, Founder's Associate: helping with Laia, an agentic system that gives savings recommendations and useful advice based on tax data.",'Since Sep 2026',0]]},
@@ -48,7 +48,8 @@ export const ES: Record<string,string>={
  'TROPHIES':'TROFEOS','ISLANDS':'ISLAS','LOGBOOK':'BITÁCORA','MY STARTUP':'MI STARTUP',
  'Hi, I’m Álvaro. This is my archipelago.':'Hola, soy Álvaro. Esto es mi archipiélago.',
  'An industrial engineer who ended up between consulting, startups and vibe coding. Each island is something I do or something I’m proud of.':'Ingeniero industrial que acabó entre consultoría, startups y vibe coding. Cada isla es algo que hago o de lo que estoy orgulloso.',
- 'HEADING: A STARTUP IN SF':'RUMBO: UNA STARTUP EN SF','▶ PRESS TO SET SAIL':'▶ PULSA PARA ZARPAR','READ THE LOGBOOK':'LEER LA BITÁCORA',
+ 'HEADING: A STARTUP IN SF':'RUMBO: UNA STARTUP EN SF','▶ PRESS TO SET SAIL':'▶ PULSA PARA ZARPAR','OPEN THE LOGBOOK':'ABRE LA BITÁCORA','My whole story in a notebook, handwritten as you read':'Toda mi historia en un cuaderno que se escribe a mano mientras lo lees',
+ 'PLAIN TEXT':'TEXTO PLANO','SKIP':'SALTAR','SKIP [SPACE]':'SALTAR [ESPACIO]','OPENING THE LOGBOOK...':'ABRIENDO LA BITÁCORA...',
  'MADRID, 2003 — TODAY':'MADRID, 2003 — HOY','UPDATED DEC 2026':'ACTUALIZADO DIC 2026',
  '<kbd>← ↑ ↓ →</kbd> SAIL <kbd>E</kbd> GO TO ISLAND <kbd>B</kbd> LOGBOOK':'<kbd>← ↑ ↓ →</kbd> NAVEGAR <kbd>E</kbd> IR A LA ISLA <kbd>B</kbd> BITÁCORA',
  'TAP THE SEA TO SAIL':'TOCA EL MAR PARA NAVEGAR',
@@ -57,7 +58,7 @@ export const ES: Record<string,string>={
  'Scaffold pores under the microscope, thesis, 2025':'Los poros del scaffold, al microscopio, TFG, 2025',
  'ICAI, Madrid: Industrial Engineering and Business Administration at the same time, then the MSc in Industrial Engineering.':'ICAI, Madrid: Ingeniería Industrial y ADE a la vez, y después el Máster en Ingeniería Industrial.',
  'A full year at Boston University, with three consulting and finance clubs.':'Año completo en Boston University, con tres clubes de consultoría y finanzas.',
- 'Excellence Scholarship from the Madrid regional government, two years running.':'Beca de Excelencia de la Comunidad de Madrid, dos años seguidos.','2024 and 2025':'2024 y 2025',
+ 'Excellence Scholarship from the Madrid regional government, three years running.':'Beca de Excelencia de la Comunidad de Madrid, tres años seguidos.','2024, 2025 and 2026':'2024, 2025 y 2026',
  'Research: 3D-printed porous scaffolds for bone regeneration, tested up to one million cycles.':'Investigación: scaffolds porosos impresos en 3D para regenerar hueso, ensayados hasta un millón de ciclos.','Thesis, Jun 2025':'TFG, jun 2025',
  'Work':'Trabajo','2025 — TODAY':'2025 — HOY','Two consulting offices and a startup.':'Dos oficinas de consultoría y una startup.',
  'The S-81 submarine, Accenture':'El submarino S-81, Accenture','A shared office':'Una oficina compartida',
@@ -85,7 +86,7 @@ export const ES: Record<string,string>={
  'Full-time offer from BCG after the 2026 internship':'Oferta de incorporación en BCG tras las prácticas de 2026',
  'baby vc: from fellow to Community Lead in six months; a 100+ person event':'baby vc: de fellow a Community Lead en seis meses; evento de 100+',
  'First marathon, Madrid 2026':'Primer maratón, Madrid 2026','A year at Boston University':'Año en Boston University',
- 'Excellence Scholarship from the Madrid region, twice':'Beca de Excelencia de la Comunidad de Madrid ×2',
+ 'Excellence Scholarship from the Madrid region, three times':'Beca de Excelencia de la Comunidad de Madrid ×3',
  // interfaz
  'ISLAND':'ISLA','✓ VISITED':'✓ VISITADA','GO TO ISLAND [E]':'IR A LA ISLA [E]','Its trophies are in the trophy case':'Sus trofeos están en la vitrina','Visited':'Visitada',
  'PHOTOS, TAP TO OPEN':'FOTOS, TOCA PARA ABRIR','PHOTO, TAP TO OPEN':'FOTO, TOCA PARA ABRIR','CLOSE':'CERRAR','Open the photos':'Abrir las fotos',
@@ -132,7 +133,7 @@ export const GUIA: Record<string,Guion>={
      ['While I was there I joined three student clubs about consulting and finance.','Mientras estuve allí me apunté a tres clubes de estudiantes de consultoría y finanzas.']]},
    {q:['The gold flag','La bandera dorada'],h:2,r:[
      ['The Madrid regional government gave me its Excellence Scholarship, which goes to students with the best grades.','La Comunidad de Madrid me dio su Beca de Excelencia, que se da a los alumnos con mejores notas.'],
-     ['I got it in 2024 and again in 2025.','Me la dieron en 2024 y otra vez en 2025.']]},
+     ['I got it in 2024, 2025 and 2026.','Me la dieron en 2024, en 2025 y en 2026.']]},
    {q:['The little lab','El laboratorio'],h:3,r:[
      ['Here’s where I did my bachelor’s thesis.','Aquí hice mi TFG.'],
      ['I worked on 3D-printed scaffolds, small porous structures that help bone grow back.','Trabajé con scaffolds impresos en 3D, unas estructuras porosas que ayudan a que el hueso vuelva a crecer.'],
@@ -171,12 +172,12 @@ export const GUIA: Record<string,Guion>={
   hola:[['You made it through the fog.','Has conseguido cruzar la niebla.'],
         ['Nothing has been built on this island yet. It’s for the company I want to start.','En esta isla todavía no hay nada construido. Es para la empresa que quiero montar.']],
   temas:[
+   {q:['The scaffolding','Los andamios'],h:0,r:[
+     ['First, I’d like to do The Exponential Fellowship.','Primero me gustaría hacer The Exponential Fellowship.'],
+     ['Then, a Stanford MBA.','Después, un MBA en Stanford.']]},
    {q:['The blank flag','La bandera en blanco'],h:2,r:[
      ['I want to build a startup in San Francisco.','Quiero montar una startup en San Francisco.'],
-     ['The flag is still blank because it doesn’t have a name yet.','La bandera sigue en blanco porque todavía no tiene nombre.']]},
-   {q:['The scaffolding','Los andamios'],h:0,r:[
-     ['Before that, I’d like to do The Exponential Fellowship.','Antes me gustaría hacer The Exponential Fellowship.'],
-     ['A Stanford MBA is also on my list.','Un MBA en Stanford también está en mi lista.']]}]},
+     ['The flag is still blank because it doesn’t have a name yet.','La bandera sigue en blanco porque todavía no tiene nombre.']]}]},
  proyectos:{
   hola:[['This is my shipyard.','Este es mi astillero.'],
         ['Each boat is a project I’ve built on my own, and I’m keeping the big empty slipway for my company.','Cada barco es un proyecto que he hecho por mi cuenta, y la grada grande que está vacía la guardo para mi empresa.'],

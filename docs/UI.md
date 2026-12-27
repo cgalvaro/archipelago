@@ -88,7 +88,10 @@ En producción las cuatro van alojadas en el propio sitio, con subconjunto latin
 - Todo se alcanza con teclado: flechas o WASD, `E` rumbo a la isla, `T` vitrina, `B` bitácora, `Esc` cierra.
 - Foco siempre visible (contorno oro). Marcador, avisos y ficha anuncian sus cambios (`aria-live="polite"`).
 - Contraste AA en todo el texto; el tenue `#6f7fd6` solo para pies de 11 px o más sobre `--noche`.
-- La bitácora es la versión completa sin JavaScript y lleva hoja de impresión a una página.
+- La bitácora se abre como un cuaderno en 3D a doble página (una en móvil) que se escribe a boli, con la mano izquierda. `←` `→`,
+  deslizar o tocar una página, para pasar; `Espacio` salta la escritura; «Plain text» enseña el texto plano. Con movimiento
+  reducido sale ya escrito. En la portada tiene su propia tarjeta, junto a zarpar.
+- El texto plano de la bitácora es la versión completa sin JavaScript y lleva hoja de impresión a una página.
 
 ## 8. Qué no hacer
 

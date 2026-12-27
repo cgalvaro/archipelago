@@ -370,19 +370,18 @@ function monumento(o: Obra, S: THREE.Object3D[]) {
   const G: Op = { luz: -.16 }; o.en(-8, 0, 7.5, 0, () => {
     o.cil(0, 0, 0, 13, 1.2, '#cdd3ea', { n: 16, mat: M.losa }); o.cil(0, 1.2, 0, 10.4, 1.3, '#e6eafa', { n: 16 }); o.cil(0, 2.5, 0, 8.2, 1.3, '#cdd3ea', { n: 16 });
     o.caja(0, 3.8, 0, 11, 1.6, 9, '#f7f4ff'); o.caja(0, 5.4, 0, 9, 7.6, 7, '#27305f'); o.caja(0, 13, 0, 11, 1.2, 9, OR, G); o.caja(0, 14.2, 0, 7.4, 1.4, 5.8, '#f7f4ff'); for (const s of [-1, 1]) { o.caja(s * 4.4, 5.4, 3.4, 1.2, 7.6, 1, ORo); o.caja(s * 4.4, 5.4, -3.4, 1.2, 7.6, 1, ORo); } o.caja(0, 5.4, 3.5, 9, .7, .6, ORo);
-    o.girado(0, 9.2, 3.6, 0, 0, 0, () => estrella(o, 2.9, .9, ORc, ORo, { luz: -.3 }));
     // corona de laurel
     const yc = 26, R = 8.4; for (const s of [-1, 1]) { let ant: V3 | null = null; for (let k = 0; k <= 13; k++) { const t = -Math.PI / 2 + s * (.1 + k / 13 * 2.55), p: V3 = [Math.cos(t) * R, yc + Math.sin(t) * R, 2]; if (ant) o.barra(ant, p, .8, ORo, G); ant = p; if (k > 0) for (const q of [-1, 1]) { const inc = t + s * (Math.PI / 2 - q * s * .62) , l = 4.3 - k * .1; o.girado(p[0], p[1], 2 + (q > 0 ? .4 : 0), 0, 0, inc, () => { o.cara([[0, 0, 0], [l * .45, -1.05, .2], [l, 0, .1], [l * .45, 0, .8]], k % 2 ? OR : '#ffc42e', G, true); o.cara([[0, 0, 0], [l * .45, 0, .8], [l, 0, .1], [l * .45, 1.05, .2]], ORc, G, true); }); } if (k % 3 === 2) o.bola(p[0] * .86, yc + (p[1] - yc) * .86, 2.8, .7, '#fff6cf', { n: 6, luz: -.4 }); } }
     o.caja(0, yc - R - 1.4, 2.6, 2.4, 2.4, 1.6, '#d8402f'); for (const s of [-1, 1]) o.girado(s * 1.6, yc - R - 1.2, 2.6, 0, 0, s * .6, () => o.caja(0, -3.6, 0, 1.8, 4, .5, '#d8402f'));
     // mástil
     o.cil(0, 15.6, 0, 1.6, 2.4, ORo, { n: 8 }); o.cil(0, 18, 0, .85, 56, '#f7f4ff', { n: 8, r2: .6 }); for (const y of [30, 44]) o.cil(0, y, 0, 1.15, .9, OR, { n: 8 }); o.cil(0, 74, 0, 1.5, .8, ORo, { n: 8 }); o.bola(0, 76.4, 0, 2, OR, { n: 8, luz: -.4 });
     bandera(o, .9, 53, 0);
-    // dos pilares, dos cursos
-    [[-10.6, '2024'], [10.6, '2025']].forEach(([x, t]) => { const q = x as number; o.caja(q, 0, 7.4, 9.6, 1.6, 4.6, '#cdd3ea'); o.caja(q, 1.6, 7.4, 8.6, 5.4, 3.4, '#27305f'); o.caja(q, 7, 7.4, 9.4, .9, 4.2, OR, G); o.texto(t as string, q, 2.9, 9.2, .5, ORc, { luz: -.7, grosor: .4 }); o.cil(q, 7.9, 7.4, .5, 1.4, ORo, { n: 6 }); });
+    // tres pilares, tres cursos: el último, delante
+    ([[-10.6, '2024', 0], [10.6, '2025', 0], [0, '2026', 3.6]] as [number, string, number][]).forEach(([q, t, dz]) => o.en(0, 0, dz, 0, () => { o.caja(q, 0, 7.4, 9.6, 1.6, 4.6, '#cdd3ea'); o.caja(q, 1.6, 7.4, 8.6, 5.4, 3.4, '#27305f'); o.caja(q, 7, 7.4, 9.4, .9, 4.2, OR, G); o.texto(t, q, 2.9, 9.2, .5, ORc, { luz: -.7, grosor: .4 }); o.cil(q, 7.9, 7.4, .5, 1.4, ORo, { n: 6 }); }));
     for (const s of [-1, 1]) { seto(o, s * 7.5, -8.6, 7, 2.4, 2.4); o.caja(s * 5, 3.8, 7, 1.4, 1, 1.4, '#fff0c0', { luz: -.9 }); }
     for (let k = 0; k < 16; k++) { const t = k / 16 * TAU; if (Math.sin(t) > .5) continue; o.caja(Math.cos(t) * 11.7, 1.2, Math.sin(t) * 11.7, 1.7, 1.5, 1.7, k % 2 ? '#ffd23f' : '#ff9f3a', { mat: M.hoja }); }
   });
-  for (const q of [-10.6, 10.6]) { const e = suelto(r => estrella(r, 4, 1.1, ORc, ORo, { luz: -.35 }), -8 + q, 13, 14.9); e.name = 'estrella'; S.push(e); }
+  for (const [q, dz] of [[-10.6, 0], [10.6, 0], [0, 3.6]]) { const e = suelto(r => estrella(r, 4, 1.1, ORc, ORo, { luz: -.35 }), -8 + q, 13, 14.9 + dz); e.name = 'estrella'; S.push(e); }
 }
 /** Bandera a píxeles: cada columna lleva su fase para que la tela ondee entera. */
 function bandera(o: Obra, x: number, y: number, z: number) {
@@ -484,7 +483,7 @@ export function construir(): IslaHecha {
     focos: [
       { o: [-82, 84, -30], pie: [-70, 31], vista: 140, giro: .08, caida: .5 },
       { o: [48, 82, -24], pie: [42, 30], vista: 125, giro: -.06, caida: .42 },
-      { o: [-8, 88, 7.5], pie: [-6, 32], vista: 110, caida: .38 },
+      { o: [-8, 88, 7.5], pie: [15, 32], vista: 110, caida: .38 },
       { o: [125, 52, 0], pie: [116, 32], vista: 84, caida: .32 },
     ],
     paseos: [[[-130, 28], [-20, 28]], [[-120, 41], [110, 41]], [[14, 28], [136, 28]], [[12, 24], [92, 24]], [[0, 80], [0, 42]]],
