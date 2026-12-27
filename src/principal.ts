@@ -12,7 +12,7 @@ import { $, avisar, cerrarPanel, esconderFicha, ficha, marcar, vitrina } from '.
 import { explotar, hayFoto, recoger } from './interfaz/fotos';
 import { callar, caminar, elegir, escribir, esperaEn, hablar, moverSel, pintarRetrato, seguirCharla, traducirCharla } from './interfaz/charla';
 import { alPulsarMini, etiquetar, etqHabla, pintarMini, rotular } from './interfaz/mini';
-import { alternarSonido, musica } from './interfaz/sonido';
+import { alternarSonido } from './interfaz/sonido';
 
 const juego = $('juego'), cv = $('gl') as HTMLCanvasElement, movil0 = Math.min(innerWidth, innerHeight) <= 760 || matchMedia('(pointer:coarse)').matches, sobra = movil0 ? .35 : 1;
 let r: THREE.WebGLRenderer;
@@ -148,7 +148,7 @@ function cuadro(ahora: number) {
   if (E.fase === 'mar') { if (E.tecla.q) E.giro += dt * 1.4; if (E.tecla.r) E.giro -= dt * 1.4; mover(dt, () => $('ayuda').classList.add('visto')); proximidad(); } else if (E.fase === 'bajando') { E.barco.x += 26 * dt; E.barco.vx = 40; }
   if (horaDestino != null) { E.hora += dt * .11; if (E.hora >= horaDestino) { E.hora = horaDestino % 1; horaDestino = null; } } else if (E.fase === 'mar' && !QUIETO && !E.charla) E.hora = (E.hora + dt / 420) % 1;
   const ic = HORAS.reduce((a, b) => Math.abs(a[0] - E.hora % 1) < Math.abs(b[0] - E.hora % 1) ? a : b)[1]; if ($('bHora').textContent !== ic) $('bHora').textContent = ic;
-  ponerPersonas(dt); posar(barco); vida.animar(E.reloj, dt); enfocar(dt); if (E.charla) escribir(dt); pintarRetrato(); musica();
+  ponerPersonas(dt); posar(barco); vida.animar(E.reloj, dt); enfocar(dt); if (E.charla) escribir(dt); pintarRetrato();
   cielo.poner(E.hora, E.fase === 'inicio' ? new THREE.Vector3(380, 0, 560) : foco, E.fase === 'mar' ? Math.max(170, plano.vista * Math.max(.75, E.W / E.H * .72)) : 420, px.tinte);
   mPV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(mPV);
   for (const k in E.vivas) { const v = E.vivas[k as keyof typeof E.vivas]!; bola.set(v.centro, v.radio); v.grupo.visible = fr.intersectsSphere(bola); if (v.grupo.visible && E.fase !== 'inicio') v.hecha.animar?.(E.reloj, dt, U.uNoche.value); }
