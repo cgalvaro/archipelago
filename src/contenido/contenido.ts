@@ -49,7 +49,7 @@ export const ES: Record<string,string>={
  'Hi, I’m Álvaro. This is my archipelago.':'Hola, soy Álvaro. Esto es mi archipiélago.',
  'An industrial engineer who ended up between consulting, startups and vibe coding. Each island is something I do or something I’m proud of.':'Ingeniero industrial que acabó entre consultoría, startups y vibe coding. Cada isla es algo que hago o de lo que estoy orgulloso.',
  'HEADING: A STARTUP IN SF':'RUMBO: UNA STARTUP EN SF','▶ PRESS TO SET SAIL':'▶ PULSA PARA ZARPAR','OPEN THE LOGBOOK':'ABRE LA BITÁCORA','My whole story in a notebook, handwritten as you read':'Toda mi historia en un cuaderno que se escribe a mano mientras lo lees',
- 'PLAIN TEXT':'TEXTO PLANO','SKIP':'SALTAR','SKIP [SPACE]':'SALTAR [ESPACIO]','OPENING THE LOGBOOK...':'ABRIENDO LA BITÁCORA...',
+ 'SKIP':'SALTAR','SKIP [SPACE]':'SALTAR [ESPACIO]','OPENING THE LOGBOOK...':'ABRIENDO LA BITÁCORA...',
  'MADRID, 2003 — TODAY':'MADRID, 2003 — HOY','UPDATED DEC 2026':'ACTUALIZADO DIC 2026',
  '<kbd>← ↑ ↓ →</kbd> SAIL <kbd>E</kbd> GO TO ISLAND <kbd>B</kbd> LOGBOOK':'<kbd>← ↑ ↓ →</kbd> NAVEGAR <kbd>E</kbd> IR A LA ISLA <kbd>B</kbd> BITÁCORA',
  'TAP THE SEA TO SAIL':'TOCA EL MAR PARA NAVEGAR',

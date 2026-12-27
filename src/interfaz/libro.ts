@@ -164,16 +164,16 @@ function enPagina(n: number, x: number, y: number, o: THREE.Vector3) { const izq
 
 // ───────── escribir ─────────
 const visibles = () => una ? [k * 2 + lado] : [k * 2, k * 2 + 1];
-function toca() { escribe = visibles().find(n => paginas[n] && !escritas.has(n)) ?? -1; tEsc = -.35; if (escribe >= 0 && QUIETO) acabar(); mandos(); }
+function toca() { escribe = visibles().find(n => paginas[n] && !escritas.has(n)) ?? -1; tEsc = -.22; if (escribe >= 0 && QUIETO) acabar(); mandos(); }
 function acabar() { for (const n of visibles()) if (paginas[n] && !escritas.has(n)) { const h = hoja(n); entintar(h, h.rec!.n); escritas.set(n, 1); } escribe = -1; mandos(); }
 let nodo = 0; const objetivo = new V3(), dirO = new V3();
 function avanzar(dt: number) {
   if (escribe >= 0 && tapa >= 1 && !vuelta) {
     const h = hoja(escribe), q = h.rec!; tEsc += dt; if (tEsc <= 0) nodo = 0; while (nodo < q.t.length - 1 && q.t[nodo + 1] <= tEsc) nodo++; if (tEsc > 0) entintar(h, q.seg[nodo]);
     const j = Math.min(nodo + 1, q.t.length - 1), f = q.t[j] > q.t[nodo] ? lim((tEsc - q.t[nodo]) / (q.t[j] - q.t[nodo]), 0, 1) : 0, x = mix(q.x[nodo], q.x[j], f), y = mix(q.y[nodo], q.y[j], f); enPagina(escribe, x, y, objetivo); if (q.aire[j] && tEsc > 0) objetivo.y += Math.sin(Math.PI * f) * Math.min(.5, Math.hypot(q.x[j] - q.x[nodo], q.y[j] - q.y[nodo]) * .22); if (tEsc < 0) objetivo.y += -tEsc * 5;
-    const u = tEsc < 0 ? 1 - Math.exp(-dt * 11) : 1 - Math.exp(-dt * 60); punta.lerp(objetivo, u); if (tEsc > 0 && !q.aire[j]) punta.y = objetivo.y; dirO.copy(dirEsc); dirO.x += Math.sin(tiempo * 2.1) * .035 + (x / W - .5) * .1; dirO.z += Math.sin(tiempo * 1.7) * .03; dirO.normalize(); qb.setFromUnitVectors(ARRIBA_Y, dirO); qa.slerp(qb, 1 - Math.exp(-dt * 9));
+    const u = tEsc < 0 ? 1 - Math.exp(-dt * 17) : tEsc < .08 ? 1 - Math.exp(-dt * 60) : 1; punta.lerp(objetivo, u); if (tEsc > 0 && !q.aire[j]) punta.y = objetivo.y; dirO.copy(dirEsc); dirO.x += Math.sin(tiempo * 2.1) * .035 + (x / W - .5) * .1; dirO.z += Math.sin(tiempo * 1.7) * .03; dirO.normalize(); qb.setFromUnitVectors(ARRIBA_Y, dirO); qa.slerp(qb, 1 - Math.exp(-dt * 9));
     if (tiempo - ultimoRoce > .085 && !q.aire[j] && tEsc > 0) { ultimoRoce = tiempo; E.reproducir('trazo'); }
-    if (tEsc > q.dura + .2) { entintar(h, q.n); escritas.set(escribe, 1); toca(); } sucio = true;
+    if (tEsc > q.dura + .08) { entintar(h, q.n); escritas.set(escribe, 1); toca(); } sucio = true;
   } else { reposo.set(tapa > 0 ? -W - 1.9 : -2.1, .22, -6.4); if (una && tapa >= 1) reposo.set((lado ? 0 : -1) * W - 3.4, 1.8, 0); /* el boli es de zurdo: descansa a la izquierda */ const d = punta.distanceTo(reposo); if (d > .01) { const u = 1 - Math.exp(-dt * 5); punta.lerp(reposo, u); if (d > 2) punta.y = Math.max(punta.y, Math.min(3.2, d * .3)); qb.setFromUnitVectors(ARRIBA_Y, dirRep); qa.slerp(qb, u); sucio = true; } }
   boli.position.copy(punta); boli.quaternion.copy(qa);
 }
@@ -181,11 +181,11 @@ function vestir() { const v = vuelta; if (tapa < 1 || !v) { const a = Math.max(0
   const a = v.d > 0 ? v.de : v.de - 1; viste(mI, a < 0 ? hoja(-1) : hoja(a * 2)); viste(mF, hoja(a < 0 ? -1 : a * 2 + 1)); viste(mT, hoja(a * 2 + 2)); viste(mD, hoja(a * 2 + 3)); }
 function pasar(d: number) {
   if (!listo || vuelta || tapa < 1) return; if (una && lado + d >= 0 && lado + d <= 1 && paginas[k * 2 + lado + d]) { if (escribe >= 0) acabar(); lado += d; return toca(); }
-  if (k + d < 0 || k + d >= total()) return; if (escribe >= 0) acabar(); vuelta = { d, p: 0, dura: QUIETO ? .01 : 1.05, de: k }; if (una) lado = d > 0 ? 0 : 1; vestir(); E.reproducir('hoja'); mandos();
+  if (k + d < 0 || k + d >= total()) return; if (escribe >= 0) acabar(); vuelta = { d, p: 0, dura: QUIETO ? .01 : .8, de: k }; if (una) lado = d > 0 ? 0 : 1; vestir(); E.reproducir('hoja'); mandos();
 }
 function cuadro(ahora: number) {
   if (!abierto) return; requestAnimationFrame(cuadro); const dt = Math.min(.05, (ahora - antes) / 1000); antes = ahora; tiempo += dt; if (!listo) return;
-  if (tapa < 1) { if (esperaTapa > 0) esperaTapa -= dt; else { const a = tapa; tapa = QUIETO ? 1 : Math.min(1, tapa + dt / 1.25); if (a === 0) E.reproducir('hoja'); } sucio = true; if (tapa >= 1) { k = 0; vuelta = { d: 1, p: 0, dura: QUIETO ? .01 : .95, de: -1 }; vestir(); E.reproducir('hoja'); } }
+  if (tapa < 1) { if (esperaTapa > 0) esperaTapa -= dt; else { const a = tapa; tapa = QUIETO ? 1 : Math.min(1, tapa + dt / .9); if (a === 0) E.reproducir('hoja'); } sucio = true; if (tapa >= 1) { k = 0; vuelta = { d: 1, p: 0, dura: QUIETO ? .01 : .7, de: -1 }; vestir(); E.reproducir('hoja'); } }
   else if (vuelta) { vuelta.p = Math.min(1, vuelta.p + dt / vuelta.dura); sucio = true; if (vuelta.p >= 1) { k = vuelta.de + vuelta.d; vuelta = null; vestir(); toca(); } }
   const x = destinoX(); if (Math.abs(x - camX) > .002) { camX += (x - camX) * (1 - Math.exp(-dt * 4.2)); sucio = true; } avanzar(dt); if (!sucio) return; sucio = false; colocar(); camara(); r.render(esc, cam);
 }
@@ -195,14 +195,14 @@ let esperaTapa = .5;
 const $l = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
 function mandos() { const n = una ? k * 2 + lado + 1 : k + 1, t = una ? paginas.length : total(); $l('.lb-n').textContent = `${Math.max(1, n)} / ${t}`; $l<HTMLButtonElement>('.lb-a').disabled = n <= 1; $l<HTMLButtonElement>('.lb-s').disabled = n >= t; $l('.lb-salta').style.visibility = escribe >= 0 ? 'visible' : 'hidden'; }
 const enlaceEn = (cx: number, cy: number) => { if (!listo || vuelta || tapa < 1) return null; v2.set(cx / innerWidth * 2 - 1, 1 - cy / innerHeight * 2); rayo.setFromCamera(v2, cam); const q = rayo.intersectObjects([mI, mD])[0]; if (!q?.uv) return null; const n = k * 2 + (q.object === mD ? 1 : 0), x = q.uv.x * W, y = (1 - q.uv.y) * H; return { n, x, y, l: paginas[n]?.enlaces.find(l => escritas.has(n) && x > l.x && x < l.x + l.w && y > l.y && y < l.y + l.h) }; };
-function textos() { $l('.lb-cierra').innerHTML = L('▶ BACK TO SEA'); $l('.lb-plano').textContent = L('PLAIN TEXT'); $l('.lb-salta').textContent = L(una ? 'SKIP' : 'SKIP [SPACE]'); $l('.lb-idioma').innerHTML = document.getElementById('bIdioma')!.innerHTML; }
+function textos() { $l('.lb-cierra').innerHTML = L('▶ BACK TO SEA'); $l('.lb-salta').textContent = L(una ? 'SKIP' : 'SKIP [SPACE]'); $l('.lb-idioma').innerHTML = document.getElementById('bIdioma')!.innerHTML; }
 function componerTodo() { una = innerWidth / innerHeight < 1; W = una ? 12.2 : 14.4; PX = Math.min(2048, Math.max(1100, Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2) * 1.12))); for (const h of hojas.values()) { h.geo?.dispose(); h.papel.dispose(); h.tinta.dispose(); } hojas.clear(); escritas.clear(); azar = 7; paginas = componer(W); idiomaPuesto = document.documentElement.lang; tapas(); }
 
-export async function abrirLibro(el: HTMLElement, cerrar: () => void, plano: () => void) {
+export async function abrirLibro(el: HTMLElement, cerrar: () => void) {
   alCerrar = cerrar; abierto = true;
   if (!raiz) {
-    raiz = el; el.innerHTML = '<canvas aria-hidden="true"></canvas><p class="lb-carga"></p><div class="lb-arriba"><button class="chip lb-cierra"></button><span></span><button class="chip lb-idioma" title="English / Español"></button><button class="chip lb-plano"></button></div><div class="lb-abajo"><button class="chip lb-a" aria-label="Previous page">◀</button><span class="chip lb-n" aria-live="polite"></span><button class="chip lb-s" aria-label="Next page">▶</button><button class="chip lb-salta"></button></div>'; cv = el.querySelector('canvas')!;
-    $l('.lb-cierra').onclick = () => alCerrar(); $l('.lb-plano').onclick = plano; $l('.lb-a').onclick = () => pasar(-1); $l('.lb-s').onclick = () => pasar(1); $l('.lb-salta').onclick = acabar; $l('.lb-idioma').onclick = () => { document.getElementById('bIdioma')!.click(); };
+    raiz = el; el.innerHTML = '<canvas aria-hidden="true"></canvas><p class="lb-carga"></p><div class="lb-arriba"><button class="chip lb-cierra"></button><span></span><button class="chip lb-idioma" title="English / Español"></button></div><div class="lb-abajo"><button class="chip lb-a" aria-label="Previous page">◀</button><span class="chip lb-n" aria-live="polite"></span><button class="chip lb-s" aria-label="Next page">▶</button><button class="chip lb-salta"></button></div>'; cv = el.querySelector('canvas')!;
+    $l('.lb-cierra').onclick = () => alCerrar(); $l('.lb-a').onclick = () => pasar(-1); $l('.lb-s').onclick = () => pasar(1); $l('.lb-salta').onclick = acabar; $l('.lb-idioma').onclick = () => { document.getElementById('bIdioma')!.click(); };
     let x0 = 0, y0 = 0; cv.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; }); cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') cv.style.cursor = enlaceEn(e.clientX, e.clientY)?.l ? 'pointer' : 'default'; });
     cv.addEventListener('pointerup', e => { const dx = e.clientX - x0; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(e.clientY - y0)) return pasar(dx < 0 ? 1 : -1); if (Math.abs(dx) > 9) return; const q = enlaceEn(e.clientX, e.clientY); if (q?.l) return void window.open(q.l.href, '_blank', 'noopener'); if (escribe >= 0) return acabar(); if (q) pasar(una ? (e.clientX > innerWidth / 2 ? 1 : -1) : q.n % 2 ? 1 : -1); });
     addEventListener('resize', () => { if (!abierto || !listo) return; const u = innerWidth / innerHeight < 1; if (u !== una) rehacer(); else encuadrar(); });
@@ -210,7 +210,7 @@ export async function abrirLibro(el: HTMLElement, cerrar: () => void, plano: () 
   $l('.lb-carga').textContent = L('OPENING THE LOGBOOK...'); el.classList.add('abierto');
   if (!r) { const T = 'ABCabc ÁÉñ¿ “’—0123'; await Promise.all([document.fonts.load(`100px ${LETRA}`, T), document.fonts.load('700 60px "Bricolage Grotesque"', T)]); await new Promise(q => requestAnimationFrame(() => setTimeout(q, 30))); montar(); componerTodo(); punta.set(-2.1, .22, -6.4); qa.setFromUnitVectors(ARRIBA_Y, dirRep); }
   else if (idiomaPuesto !== document.documentElement.lang || (innerWidth / innerHeight < 1) !== una) componerTodo();
-  k = 0; lado = 0; tapa = 0; vuelta = null; escribe = -1; punta.set(-2.1, .22, -6.4); esperaTapa = .45; camX = W / 2; textos(); encuadrar(); hoja(-1); hoja(0); hoja(1); vestir(); colocar(); camara(); await r.compileAsync(esc, cam); r.render(esc, cam); el.classList.add('listo'); mandos(); if (!abierto) return; listo = true; antes = performance.now(); sucio = true; requestAnimationFrame(cuadro);
+  k = 0; lado = 0; tapa = 0; vuelta = null; escribe = -1; punta.set(-2.1, .22, -6.4); esperaTapa = .3; camX = W / 2; textos(); encuadrar(); hoja(-1); hoja(0); hoja(1); vestir(); colocar(); camara(); await r.compileAsync(esc, cam); r.render(esc, cam); el.classList.add('listo'); mandos(); if (!abierto) return; listo = true; antes = performance.now(); sucio = true; requestAnimationFrame(cuadro);
 }
 export function rehacer() { if (!abierto || !listo) return; const q = una ? k * 2 + lado : k * 2; componerTodo(); k = Math.min(total() - 1, q >> 1); lado = una ? q & 1 : 0; vuelta = null; tapa = 1; camX = destinoX(); textos(); encuadrar(); vestir(); toca(); }
 export function cerrarLibro() { if (!raiz) return; abierto = listo = false; raiz.classList.remove('abierto', 'listo'); }

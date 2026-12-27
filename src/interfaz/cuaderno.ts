@@ -113,7 +113,7 @@ export function recorrer(pg: Pagina): Recorrido {
       tr[o] = a[0]; tr[o + 1] = a[1]; tr[o + 2] = b[0]; tr[o + 3] = b[1]; tr[o + 4] = pr(j - 1); tr[o + 5] = pr(j); tr[o + 6] = .8 + .2 * Math.sin(j * .16 + f * 2) * Math.sin(f + j * .07) - (j < 2 && rnd() < .2 ? .35 : 0); k++; pon(b[0], b[1], 0);
     } [ux, uy] = p[N - 1];
   }
-  // ninguna página tarda más de unos 13 s: las densas se escriben con más prisa
-  const prisa = Math.min(1, 13 / T); for (let q = 0; q < i; q++) t[q] *= prisa; T *= prisa;
+  // el doble de rápido que a mano, y ninguna página pasa de unos 5 s
+  const prisa = Math.min(.5, 5 / T); for (let q = 0; q < i; q++) t[q] *= prisa; T *= prisa;
   return { t: t.subarray(0, i), x: X.subarray(0, i), y: Yy.subarray(0, i), aire: aire.subarray(0, i), seg: seg.subarray(0, i), tramos: tr.subarray(0, k * 7), n: k, dura: T };
 }

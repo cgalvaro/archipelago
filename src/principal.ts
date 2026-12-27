@@ -98,12 +98,12 @@ function ponerPersonas(dt: number) {
 }
 
 /* ---------- interfaz ---------- */
-// la bitácora es un cuaderno en 3D que se carga al pedirlo; si no puede, o si se prefiere, está el texto plano
+// la bitácora es un cuaderno en 3D que se carga al pedirlo; si no puede, sale el texto plano
 let libro: typeof import('./interfaz/libro') | null = null; const textoPlano = (v: boolean) => { $('bitacora').classList.toggle('abierta', v); if (v) { $('bitacora').scrollTop = 0; $('bVolver').focus({ preventScroll: true }); } };
 const traerLibro = () => import('./interfaz/libro');
 async function abrirBitacora(v: boolean) {
   if (!v) { textoPlano(false); $('libro').classList.remove('abierto'); libro?.cerrarLibro(); return; } if (bitAbierta()) return; $('libro').classList.add('abierto');
-  try { libro ??= await traerLibro(); if (!$('libro').classList.contains('abierto')) return; await libro.abrirLibro($('libro'), () => void abrirBitacora(false), () => textoPlano(true)); } catch (e) { console.error('El cuaderno no se ha podido abrir', e); $('libro').classList.remove('abierto'); libro?.cerrarLibro(); textoPlano(true); }
+  try { libro ??= await traerLibro(); if (!$('libro').classList.contains('abierto')) return; await libro.abrirLibro($('libro'), () => void abrirBitacora(false)); } catch (e) { console.error('El cuaderno no se ha podido abrir', e); $('libro').classList.remove('abierto'); libro?.cerrarLibro(); textoPlano(true); }
 }
 const bitAbierta = () => $('bitacora').classList.contains('abierta') || $('libro').classList.contains('abierto');
 function ponerIdioma(c: string) { fijarIdioma(c); document.documentElement.lang = c; $('bIdioma').innerHTML = c === 'es' ? 'EN / <b>ES</b>' : '<b>EN</b> / ES'; document.querySelectorAll<HTMLElement>('.l').forEach(e => { e.dataset.en ??= e.innerHTML; e.innerHTML = L(e.dataset.en); }); rotular(); $('bitacora').innerHTML = htmlBitacora(); libro?.rehacer(); traducirCharla(); if (E.panel) E.panel.tipo === 'vitrina' ? vitrina() : ficha(E.panel.isla!); }
@@ -118,7 +118,7 @@ const MAPA: Record<string, string> = { ArrowLeft: 'i', a: 'i', ArrowRight: 'd', 
 addEventListener('keydown', ev => {
   if (ev.metaKey || ev.ctrlKey || ev.altKey) return; const k = tec(ev.key), si = k === 'Enter' || k === ' ', act = document.activeElement as HTMLElement | null;
   if (hayFoto()) { if (k === 'Escape' || si) { ev.preventDefault(); recoger(); } return; } if (si && act?.classList.contains('collage')) { ev.preventDefault(); return explotar(act); }
-  if (k === 'Escape') return void ($('bitacora').classList.contains('abierta') && $('libro').classList.contains('abierto') ? textoPlano(false) : bitAbierta() ? abrirBitacora(false) : E.charla ? callar() : E.panel && cerrarPanel()); if (k === 'b') return void abrirBitacora(!bitAbierta()); if (bitAbierta()) { if (!$('bitacora').classList.contains('abierta') && !(si && act && /^(A|BUTTON)$/.test(act.tagName)) && libro?.teclaLibro(ev.key.toLowerCase())) ev.preventDefault(); return; } if (si && act && /^(A|BUTTON)$/.test(act.tagName) && !E.charla) return;
+  if (k === 'Escape') return void (bitAbierta() ? abrirBitacora(false) : E.charla ? callar() : E.panel && cerrarPanel()); if (k === 'b') return void abrirBitacora(!bitAbierta()); if (bitAbierta()) { if (!$('bitacora').classList.contains('abierta') && !(si && act && /^(A|BUTTON)$/.test(act.tagName)) && libro?.teclaLibro(ev.key.toLowerCase())) ev.preventDefault(); return; } if (si && act && /^(A|BUTTON)$/.test(act.tagName) && !E.charla) return;
   if (E.fase === 'inicio') { if (si) { ev.preventDefault(); zarpar(); } return; } if (k === 'n') return cambiarHora(); if (E.charla && (k === 'e' || si)) { ev.preventDefault(); if (!ev.repeat) seguirCharla(); return; }
   if (E.charla?.menu) { const d = MAPA[k] === 'a' ? -1 : MAPA[k] === 'b' ? 1 : 0; if (d) { ev.preventDefault(); return moverSel(d); } if (/^[1-9]$/.test(k) && E.reloj - E.charla.menuEn > .5) return elegir(+k - 1); }
   if (MAPA[k]) { if (E.charla) callar(); E.tecla[MAPA[k]] = 1; ev.preventDefault(); } if (k === 'e') E.cerca && E.visitadas.has(E.cerca.id) ? charlar(E.cerca) : irAIsla(); if (k === 't') E.panel?.tipo === 'vitrina' ? cerrarPanel() : vitrina(); if (k === 'q') E.tecla.q = 1; if (k === 'r') E.tecla.r = 1;
