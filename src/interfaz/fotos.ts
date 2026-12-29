@@ -17,13 +17,12 @@ export function explotar(col:any){
   const vw=innerWidth,vh=innerHeight,m=E.movil?14:44,g=E.movil?16:30,arriba=E.movil?54:64;
   const enFila=vw>vh*.9;                                  // apaisado: en fila; en vertical: en columna
   const alto=(w:number)=>(w-16)*.75+8+42;                         // foto 4:3 + marco + pie
-  let w=enFila?Math.min((vw-2*m-(n-1)*g)/n,((vh-arriba-m)-50)/.75+16,560)
-              :Math.min(vw-2*m,(((vh-arriba-m)-(n-1)*g)/n-50)/.75+16,520);
+  const ancho=(cols:number)=>{const fil=Math.ceil(n/cols);return Math.min((vw-2*m-(cols-1)*g)/cols,((vh-arriba-m-(fil-1)*g)/fil-50)/.75+16,enFila?560:520)};
+  const cols=[enFila?n:1,...(n>3?[2]:[])].reduce((a,b)=>ancho(b)>ancho(a)?b:a),filas=Math.ceil(n/cols);   // con cuatro, dos por dos si así salen más grandes
+  let w=ancho(cols);
   w=Math.max(120,Math.floor(w));
   const h=alto(w),giros=[-3,2,-1.5];
-  const destinos=cartas.map((c,k)=>enFila
-    ?{cx:(vw-(n*w+(n-1)*g))/2+k*(w+g)+w/2,cy:arriba+(vh-arriba-m)/2}
-    :{cx:vw/2,cy:arriba+((vh-arriba-m)-(n*h+(n-1)*g))/2+k*(h+g)+h/2});
+  const destinos=cartas.map((c,k)=>({cx:(vw-(cols*w+(cols-1)*g))/2+k%cols*(w+g)+w/2,cy:arriba+((vh-arriba-m)-(filas*h+(filas-1)*g))/2+Math.floor(k/cols)*(h+g)+h/2}));
   exp.innerHTML=`<div class="velo"></div><button class="chip cierra">X ${L('CLOSE')}</button>`;exp.classList.add('on');
   const r0=col.getBoundingClientRect(),ox=r0.left+r0.width/2,oy=r0.top+r0.height/2;
   const copias=cartas.map((c,k)=>{

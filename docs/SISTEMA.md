@@ -273,3 +273,4 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 - **Un porqué corto en cada sitio** (Álvaro, 29-dic-2026): en la charla, lo que hace o quiere lleva su motivo en una frase corta. En
   My startup son tres sitios: los andamios (Exponential), los arcos de arenisca (Stanford) y la bandera (la startup). Si el motivo
   no lo ha dicho Álvaro, no se pone.
+- **Projects lleva cuatro fotos**, una por proyecto (Álvaro, 29-dic-2026): excepción a las dos o tres por isla.

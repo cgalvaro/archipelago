@@ -13,7 +13,9 @@ genérica de banco libre, y el pie lo dice («imagen de recurso»). Nada de logo
 | `babyvc/babyvc_evento_2.jpg`, `_3.jpg` | Ponencia en el evento | Su publicación de LinkedIn | Salen otras personas reconocibles |
 | `babyvc/babyvc_bootcamp_1`–`3.jpg` | Sesión 3 del bootcamp (Early Stage Investing) | Su publicación de LinkedIn | Salen otras personas reconocibles |
 | `proyectos/nomad.png` | Captura de la web Nomad | cgalvaro.github.io/nomad | — |
-| `proyectos/black_swan.png` | Captura de la web Black Swan | cgalvaro.github.io/black-swan | — |
+| `proyectos/black_swan.webp` | Captura de la portada de Black Swan, 29-dic-2026 | Web propia: cgalvaro.github.io/black-swan | — |
+| `proyectos/fowl_play.webp` | Captura de una partida de Fowl Play, 29-dic-2026 | Web propia: cgalvaro.github.io/fowl-play | — |
+| `proyectos/open_chess.webp` | Captura de un puzle de Open Chess, 29-dic-2026 | Web propia (MIT): cgalvaro.github.io/open-chess | Las piezas son de su autor, con su propia licencia (`THIRD_PARTY_NOTICES.md` de ese repositorio) |
 
 Las fotos de baby vc son de sus publicaciones públicas y salen más personas. Álvaro las mandó expresamente para la
 página el 28-nov-2026, así que entran en el repositorio; se usan tres (`evento_1`, `evento_2`, `bootcamp_1`).

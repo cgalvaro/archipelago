@@ -132,6 +132,12 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 .collage[data-n="3"] .instax:nth-child(1){left:0;top:12px;transform:rotate(-6deg)}
 .collage[data-n="3"] .instax:nth-child(2){left:23cqw;top:0;transform:rotate(2.5deg);z-index:2}
 .collage[data-n="3"] .instax:nth-child(3){left:45cqw;top:28px;transform:rotate(6deg);z-index:1}
+.collage[data-n="4"]{height:calc(64cqw + 42px)}
+.collage[data-n="4"] .instax{width:49cqw}
+.collage[data-n="4"] .instax:nth-child(1){left:1cqw;top:calc(29cqw + 8px);transform:rotate(-4deg);z-index:3}
+.collage[data-n="4"] .instax:nth-child(2){left:1cqw;top:6px;transform:rotate(3deg)}
+.collage[data-n="4"] .instax:nth-child(3){left:44cqw;top:0;transform:rotate(-3deg);z-index:1}
+.collage[data-n="4"] .instax:nth-child(4){left:44cqw;top:calc(29cqw + 14px);transform:rotate(5deg);z-index:2}
 /* al pasar por encima se abren un poco, como si quisieran salir */
 .collage:hover .instax:first-child,.collage:focus-visible .instax:first-child{transform:translate(-6px,-3px) rotate(-9deg)}
 .collage[data-n="3"]:hover .instax:nth-child(2),.collage[data-n="3"]:focus-visible .instax:nth-child(2){transform:translateY(-6px) rotate(1deg)}

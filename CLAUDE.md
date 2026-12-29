@@ -17,7 +17,7 @@ Página pública «sobre mí» de Álvaro Casado: un mar pixelado en 3D (Three.j
   Antes de cada commit: `git status` y revisar que solo entra lo previsto.
 - **No se inventa contenido.** Lo que falta de Álvaro se marca con `pendiente` y se ve en pantalla.
 - **Una sola fuente**: todo texto visible sale de `src/contenido/contenido.ts`. El juego no lleva textos propios.
-- **Regla de contenido**: como mucho 4 hitos por isla (Projects, uno por proyecto), 25 palabras cada uno, 5 trofeos, 2 o 3 fotos por isla.
+- **Regla de contenido**: como mucho 4 hitos por isla (Projects, uno por proyecto), 25 palabras cada uno, 5 trofeos, 2 o 3 fotos por isla (Projects, una por proyecto).
 - **Los proyectos llevan solo la fecha**: nada de «en marcha», «live» ni otros estados. Los repositorios privados no se
   nombran sin permiso de Álvaro.
 - **El barco ni choca ni se queda pillado**: llega a la orilla, la isla queda visitada y sigue navegando

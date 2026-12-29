@@ -12,7 +12,7 @@ export const TROFEOS: [string,string][]=[
  ['Excellence Scholarship from the Madrid region, three times','estudios'],
 ];
 // La página va en inglés. Las cuatro primeras islas van en orden cronológico, de oeste a este, y las une la ruta;
-// la última es lo que viene. Las otras dos no tienen fecha y quedan al sur. Cada isla lleva dos o tres fotos.
+// la última es lo que viene. Las otras dos no tienen fecha y quedan al sur. Cada isla lleva dos o tres fotos; Projects, una por proyecto.
 export const ISLAS: Isla[]=[
  {id:'estudios',n:'Studies',nombre:'Studies',fase:'2021 — 2027',año:'2021',sub:'ICAI in Madrid and a year in Boston.',a:'#c8553d',
   fotos:[['fotos/recurso/boston_university.jpg','Boston University'],
@@ -28,7 +28,7 @@ export const ISLAS: Isla[]=[
  {id:'startup',n:'My startup',nombre:'Next',fase:'WHAT COMES NEXT',año:'NEXT',sub:'',a:'#eef2ff',futuro:1,
   h:[['The Exponential Fellowship ;)','Next',0],['Stanford MBA','Next',0],['A startup in SF.','Next',0]]},
  {id:'proyectos',n:'Projects',nombre:'Projects',fase:'WHAT I BUILD',sub:'Every boat is a project. The big slipway is empty: “MINE GOES HERE”.',a:'#2ec4b6',
-  fotos:[['fotos/proyectos/black_swan.png','Black Swan'],['fotos/proyectos/nomad.png','Nomad']],
+  fotos:[['fotos/proyectos/black_swan.webp','Black Swan','object-position:50% 100%'],['fotos/proyectos/fowl_play.webp','Fowl Play'],['fotos/proyectos/nomad.png','Nomad'],['fotos/proyectos/open_chess.webp','Open Chess','object-position:50% 85%']],
   // El orden es el de los amarres, de izquierda a derecha: del más antiguo al más nuevo. Solo la fecha, sin estado.
   h:[['Black Swan: a daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone.','Nov 2026',0,'https://cgalvaro.github.io/black-swan/'],
      ['Fowl Play: a daily puzzle. A chicken is loose, and you have to fence it in before it escapes.','Nov 2026',0,'https://cgalvaro.github.io/fowl-play/'],
