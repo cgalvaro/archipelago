@@ -125,9 +125,11 @@ export const GUIA: Record<string,Guion>={
    {q:['The campus','El campus'],h:0,r:[
      ['This is ICAI, the engineering school of Comillas Pontifical University, in Madrid.','Esto es ICAI, la escuela de ingeniería de la Universidad Pontificia Comillas, en Madrid.'],
      ['I started here in 2021, doing Industrial Engineering and Business Administration at the same time.','Empecé aquí en 2021, con Ingeniería Industrial y ADE a la vez.'],
+     ['I did both because I like how engineers think, but I also wanted to know how a company works.','Hice las dos porque me gusta cómo piensa un ingeniero, pero también quería saber cómo funciona una empresa.'],
      ['Now I’m finishing the master’s in Industrial Engineering. I’ll be done in 2027.','Ahora estoy terminando el Máster en Ingeniería Industrial. Acabo en 2027.']]},
    {q:['The stone chapel','La capilla de piedra'],h:1,r:[
      ['This one is Boston University. I spent the 2024–2025 academic year there.','Esto es Boston University. Pasé allí el curso 2024-2025.'],
+     ['I wanted to get out of my comfort zone, and a year on another continent does that.','Quería salir de mi zona de confort, y un año en otro continente lo consigue.'],
      ['While I was there I joined three student clubs about consulting and finance.','Mientras estuve allí me apunté a tres clubes de estudiantes de consultoría y finanzas.']]},
    {q:['The gold flag','La bandera dorada'],h:2,r:[
      ['The Madrid regional government gave me its Excellence Scholarship, which goes to students with the best grades.','La Comunidad de Madrid me dio su Beca de Excelencia, que se da a los alumnos con mejores notas.'],
@@ -135,7 +137,8 @@ export const GUIA: Record<string,Guion>={
    {q:['The little lab','El laboratorio'],h:3,r:[
      ['Here’s where I did my bachelor’s thesis.','Aquí hice mi TFG.'],
      ['I worked on 3D-printed scaffolds, small porous structures that help bone grow back.','Trabajé con scaffolds impresos en 3D, unas estructuras porosas que ayudan a que el hueso vuelva a crecer.'],
-     ['We tested them up to a million load cycles. There are photos of the pores if you’re curious.','Los ensayamos hasta un millón de ciclos de carga. Hay fotos de los poros, por si te pica la curiosidad.']]}]},
+     ['We tested them up to a million load cycles. There are photos of the pores if you’re curious.','Los ensayamos hasta un millón de ciclos de carga. Hay fotos de los poros, por si te pica la curiosidad.'],
+     ['The best part was knowing it could help a real patient one day.','Lo mejor era saber que algún día podía ayudar a un paciente de verdad.']]}]},
  trabajo:{
   hola:[['Welcome to the work island.','Bienvenido a la isla del trabajo.'],
         ['Each building is a place I’ve worked. Which one do you want to see?','Cada edificio es un sitio donde he trabajado. ¿Cuál quieres ver?']],
@@ -143,15 +146,17 @@ export const GUIA: Record<string,Guion>={
    {q:['The purple tower','La torre morada'],h:0,r:[
      ['This is Accenture, a large consulting and technology company.','Esto es Accenture, una consultora grande de tecnología.'],
      ['I worked here in the summer of 2025, on digital transformation for the shipbuilding industry.','Trabajé aquí el verano de 2025, en transformación digital para el sector naval.'],
+     ['I came from the lab. I wanted to learn faster and get a wider view of how industry works.','Venía del laboratorio. Quería aprender más rápido y ver la industria con más perspectiva.'],
      ['One of the photos is of the S-81 submarine.','Una de las fotos es del submarino S-81.']]},
    {q:['The office with the green carpet','La oficina de la moqueta verde'],h:1,r:[
-     ['This is BCG, a strategy consulting firm.','Esto es BCG, una consultora de estrategia.'],
+     ['This is BCG, a strategy consulting firm. I came because you learn a lot here in very little time.','Esto es BCG, una consultora de estrategia. Vine porque aquí se aprende mucho en muy poco tiempo.'],
      ['I did my internship here in the summer of 2026, in the Private Equity team, which works with investment funds that buy companies.','Hice aquí mis prácticas el verano de 2026, en el equipo de Private Equity, que trabaja con fondos de inversión que compran empresas.'],
      ['I built a tool that collected data on more than 100,000 products online, and I helped with the pricing strategy.','Hice una herramienta que recogía datos de más de 100.000 productos en internet, y ayudé con la estrategia de precios.'],
      ['When the summer ended they offered me a full-time job.','Al acabar el verano me ofrecieron quedarme.']]},
    {q:['The greenhouse','El invernadero'],h:2,r:[
      ['This is Laborai, a startup that uses AI to make paperwork easier.','Esto es Laborai, una startup que usa IA para hacer más fáciles los trámites.'],
      ['I joined in September 2026 as Founder’s Associate, working directly with the founders. It’s where I work now.','Entré en septiembre de 2026 como Founder’s Associate, trabajando directamente con los fundadores. Es donde trabajo ahora.'],
+     ['If I want to start a company, the first step is to be next to someone who’s building one.','Si quiero montar una startup, el primer paso es estar al lado de alguien que la está construyendo.'],
      ['I’m helping with Laia, an agentic system. It looks at tax data and gives savings recommendations and useful advice.','Estoy ayudando con Laia, un sistema agéntico. Mira los datos fiscales y da recomendaciones de ahorro y consejos útiles.']]}]},
  babyvc:{
   hola:[['This is Baby VC.','Esto es Baby VC.'],
@@ -159,10 +164,12 @@ export const GUIA: Record<string,Guion>={
   temas:[
    {q:['The rocket','El cohete'],h:0,r:[
      ['I joined in March 2026 as a fellow.','Entré en marzo de 2026 como fellow.'],
+     ['I wanted to be close to the people who start companies from zero, and see how they do it.','Quería estar cerca de la gente que monta empresas desde cero y ver cómo lo hace.'],
      ['It was a 10-week bootcamp to learn about venture capital, the funds that invest in startups.','Era un bootcamp de 10 semanas para aprender sobre venture capital, los fondos que invierten en startups.']]},
    {q:['The string of lights','Las bombillas'],h:1,r:[
      ['Since August 2026 I’ve been Community Lead in Madrid.','Desde agosto de 2026 soy Community Lead en Madrid.'],
-     ['I help with the next bootcamp, which has funds like Kfund, Adara and Enzo Ventures taking part.','Echo una mano con el siguiente bootcamp, en el que participan fondos como Kfund, Adara y Enzo Ventures.']]},
+     ['I help with the next bootcamp, which has funds like Kfund, Adara and Enzo Ventures taking part.','Echo una mano con el siguiente bootcamp, en el que participan fondos como Kfund, Adara y Enzo Ventures.'],
+     ['There’s a lot of talent here, and I like helping those people find each other early.','Aquí hay mucho talento, y me gusta ayudar a que esa gente se encuentre pronto.']]},
    {q:['The stage','El escenario'],h:2,r:[
      ['This stage is for Founders Day, which was on 21 November 2026.','Este escenario es del Founders Day, que fue el 21 de noviembre de 2026.'],
      ['Over 100 young builders, founders and investors came, with fellows from Madrid, Barcelona and Lisbon.','Vinieron más de 100 jóvenes, founders e inversores, con fellows de Madrid, Barcelona y Lisboa.']]}]},
@@ -171,15 +178,19 @@ export const GUIA: Record<string,Guion>={
         ['Nothing has been built on this island yet. It’s for the company I want to start.','En esta isla todavía no hay nada construido. Es para la empresa que quiero montar.']],
   temas:[
    {q:['The scaffolding','Los andamios'],h:0,r:[
-     ['First, I’d like to do The Exponential Fellowship.','Primero me gustaría hacer The Exponential Fellowship.'],
-     ['Then, a Stanford MBA.','Después, un MBA en Stanford.']]},
+     ['First, The Exponential Fellowship. It takes people from Spain to work at startups in the US.','Primero, The Exponential Fellowship, que lleva a gente de España a trabajar en startups de Estados Unidos.'],
+     ['I want to get in because being around people that good will push me to dream beyond what I can see today.','Quiero entrar porque rodearme de gente tan buena me empujará a soñar más allá de lo que puedo ver ahora.']]},
+   {q:['The sandstone arches','Los arcos de arenisca'],h:1,r:[
+     ['After that, a Stanford MBA.','Después, un MBA en Stanford.'],
+     ['I’d like to find a co-founder there, and a network I don’t have yet.','Allí me gustaría encontrar un cofundador y una red de gente que todavía no tengo.']]},
    {q:['The blank flag','La bandera en blanco'],h:2,r:[
-     ['I want to build a startup in San Francisco.','Quiero montar una startup en San Francisco.'],
+     ['I want to build a startup in San Francisco, close to investors and other founders.','Quiero montar una startup en San Francisco, cerca de inversores y de otros founders.'],
+     ['We only get one life, and I want to have as much impact as I can. Technology can change the lives of millions.','Solo tenemos una vida y quiero tener el máximo impacto posible. La tecnología puede cambiar la vida de millones de personas.'],
      ['The flag is still blank because it doesn’t have a name yet.','La bandera sigue en blanco porque todavía no tiene nombre.']]}]},
  proyectos:{
-  hola:[['This is my shipyard.','Este es mi astillero.'],
-        ['Each boat is a project I’ve built on my own, and I’m keeping the big empty slipway for my company.','Cada barco es un proyecto que he hecho por mi cuenta, y la grada grande que está vacía la guardo para mi empresa.'],
-        ['Which one do you want to see?','¿Cuál quieres ver?']],
+  hola:[['This is my shipyard. Each boat is a project I’ve built on my own.','Este es mi astillero. Cada barco es un proyecto que he hecho por mi cuenta.'],
+        ['I like experimenting with code, and what I learn here will help me in more serious projects.','Me gusta experimentar con código, y lo que aprendo aquí me servirá para proyectos más serios.'],
+        ['I’m keeping the big empty slipway for my company. Which boat do you want to see?','La grada grande que está vacía la guardo para mi empresa. ¿Qué barco quieres ver?']],
   temas:[
    {q:['Black Swan','Black Swan'],h:0,r:[
      ['The one with black sails is Black Swan, a word game you can play once a day.','El de las velas negras es Black Swan, un juego de palabras al que se juega una vez al día.'],
@@ -188,7 +199,7 @@ export const GUIA: Record<string,Guion>={
      ['This is Fowl Play. A chicken has got loose.','Este es Fowl Play. Se ha escapado una gallina.'],
      ['You put down one fence per turn and try to trap her before she reaches the edge. There’s a new puzzle every day.','Pones una valla por turno e intentas encerrarla antes de que llegue al borde. Hay un puzle nuevo cada día.']]},
    {q:['Nomad','Nomad'],h:2,r:[
-     ['This is Nomad, a prototype of an AI agent for people who move to another country.','Este es Nomad, un prototipo de agente de IA para quien se muda a otro país.'],
+     ['This is Nomad. Moving to another country means a lot of paperwork, so I made a prototype of an AI agent that helps with it.','Este es Nomad. Mudarse a otro país es mucho papeleo, así que hice un prototipo de agente de IA que ayuda con eso.'],
      ['It puts the paperwork in order and prepares the forms. Nothing is sent until you say so.','Ordena los trámites y prepara los formularios. No se envía nada hasta que tú lo dices.']]},
    {q:['Open Chess','Open Chess'],h:3,r:[
      ['This is Open Chess, a chess trainer that works without an internet connection.','Este es Open Chess, un entrenador de ajedrez que funciona sin conexión.'],
@@ -198,10 +209,10 @@ export const GUIA: Record<string,Guion>={
         ['What do you want to see?','¿Qué quieres ver?']],
   temas:[
    {q:['The running track','La pista'],h:0,r:[
-     ['I ran my first marathon in Madrid in 2026.','Corrí mi primer maratón en Madrid, en 2026.'],
-     ['It’s one of the trophies in the case.','Está entre los trofeos de la vitrina.']]},
+     ['I ran my first marathon in Madrid in 2026. It’s one of the trophies in the case.','Corrí mi primer maratón en Madrid, en 2026. Está entre los trofeos de la vitrina.'],
+     ['I’d never thought I could do it. Now it reminds me that if I want to, I can.','Nunca había pensado que podía hacerlo. Ahora me recuerda que, si quiero, puedo.']]},
    {q:['The gym','El gimnasio'],h:1,r:[
-     ['I train here.','Aquí entreno.'],
+     ['This is where I train. It keeps me disciplined.','Aquí entreno. Me da disciplina.'],
      ['My bench press is at 92 kg and I’m working towards 100.','Estoy en 92 kg en press de banca y voy a por los 100.']]},
    {q:['The lighthouse','El faro'],h:2,r:[
      ['The lighthouse has a library inside.','El faro tiene una biblioteca dentro.'],

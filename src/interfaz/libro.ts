@@ -164,7 +164,7 @@ function enPagina(n: number, x: number, y: number, o: THREE.Vector3) { const izq
 
 // ───────── escribir ─────────
 const visibles = () => una ? [k * 2 + lado] : [k * 2, k * 2 + 1];
-function toca() { escribe = visibles().find(n => paginas[n] && !escritas.has(n)) ?? -1; tEsc = -.22; if (escribe >= 0 && QUIETO) acabar(); mandos(); }
+function toca() { escribe = visibles().find(n => paginas[n] && !escritas.has(n)) ?? -1; tEsc = -.22; if (escribe >= 0 && (QUIETO || pendiente)) acabar(); pendiente = false; mandos(); }
 function acabar() { for (const n of visibles()) if (paginas[n] && !escritas.has(n)) { const h = hoja(n); entintar(h, h.rec!.n); escritas.set(n, 1); } escribe = -1; mandos(); }
 let nodo = 0; const objetivo = new V3(), dirO = new V3();
 function avanzar(dt: number) {
@@ -189,11 +189,11 @@ function cuadro(ahora: number) {
   else if (vuelta) { vuelta.p = Math.min(1, vuelta.p + dt / vuelta.dura); sucio = true; if (vuelta.p >= 1) { k = vuelta.de + vuelta.d; vuelta = null; vestir(); toca(); } }
   const x = destinoX(); if (Math.abs(x - camX) > .002) { camX += (x - camX) * (1 - Math.exp(-dt * 4.2)); sucio = true; } avanzar(dt); if (!sucio) return; sucio = false; colocar(); camara(); r.render(esc, cam);
 }
-let esperaTapa = .5;
+let esperaTapa = .5, pendiente = false, volver: HTMLElement | null = null;   // pendiente: Enter pulsado mientras gira la hoja; volver: a quién devolver el foco
 
 // ───────── mandos ─────────
 const $l = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
-function mandos() { const n = una ? k * 2 + lado + 1 : k + 1, t = una ? paginas.length : total(); $l('.lb-n').textContent = `${Math.max(1, n)} / ${t}`; $l<HTMLButtonElement>('.lb-a').disabled = n <= 1; $l<HTMLButtonElement>('.lb-s').disabled = n >= t; $l('.lb-salta').style.visibility = escribe >= 0 ? 'visible' : 'hidden'; }
+function mandos() { const n = una ? k * 2 + lado + 1 : k + 1, t = una ? paginas.length : total(); $l('.lb-n').textContent = `${Math.max(1, n)} / ${t}`; $l<HTMLButtonElement>('.lb-a').disabled = n <= 1; $l<HTMLButtonElement>('.lb-s').disabled = n >= t; $l('.lb-salta').style.visibility = escribe >= 0 ? 'visible' : 'hidden'; const a = document.activeElement as HTMLButtonElement | null; if (a && a !== raiz && raiz.contains(a) && (a.disabled || a.style.visibility === 'hidden')) raiz.focus({ preventScroll: true }); }
 const enlaceEn = (cx: number, cy: number) => { if (!listo || vuelta || tapa < 1) return null; v2.set(cx / innerWidth * 2 - 1, 1 - cy / innerHeight * 2); rayo.setFromCamera(v2, cam); const q = rayo.intersectObjects([mI, mD])[0]; if (!q?.uv) return null; const n = k * 2 + (q.object === mD ? 1 : 0), x = q.uv.x * W, y = (1 - q.uv.y) * H; return { n, x, y, l: paginas[n]?.enlaces.find(l => escritas.has(n) && x > l.x && x < l.x + l.w && y > l.y && y < l.y + l.h) }; };
 function textos() { $l('.lb-cierra').innerHTML = L('▶ BACK TO SEA'); $l('.lb-salta').textContent = L(una ? 'SKIP' : 'SKIP [SPACE]'); $l('.lb-idioma').innerHTML = document.getElementById('bIdioma')!.innerHTML; }
 function componerTodo() { una = innerWidth / innerHeight < 1; W = una ? 12.2 : 14.4; PX = Math.min(2048, Math.max(1100, Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2) * 1.12))); for (const h of hojas.values()) { h.geo?.dispose(); h.papel.dispose(); h.tinta.dispose(); } hojas.clear(); escritas.clear(); azar = 7; paginas = componer(W); idiomaPuesto = document.documentElement.lang; tapas(); }
@@ -201,18 +201,20 @@ function componerTodo() { una = innerWidth / innerHeight < 1; W = una ? 12.2 : 1
 export async function abrirLibro(el: HTMLElement, cerrar: () => void) {
   alCerrar = cerrar; abierto = true;
   if (!raiz) {
-    raiz = el; el.innerHTML = '<canvas aria-hidden="true"></canvas><p class="lb-carga"></p><div class="lb-arriba"><button class="chip lb-cierra"></button><span></span><button class="chip lb-idioma" title="English / Español"></button></div><div class="lb-abajo"><button class="chip lb-a" aria-label="Previous page">◀</button><span class="chip lb-n" aria-live="polite"></span><button class="chip lb-s" aria-label="Next page">▶</button><button class="chip lb-salta"></button></div>'; cv = el.querySelector('canvas')!;
+    raiz = el; el.tabIndex = -1; el.addEventListener('mousedown', e => { if ((e.target as HTMLElement).closest('button')) e.preventDefault(); });   // un clic no deja el foco en el botón: si no, Enter lo repetiría
+    el.innerHTML = '<canvas aria-hidden="true"></canvas><p class="lb-carga"></p><div class="lb-arriba"><button class="chip lb-cierra"></button><span></span><button class="chip lb-idioma" title="English / Español"></button></div><div class="lb-abajo"><button class="chip lb-a" aria-label="Previous page">◀</button><span class="chip lb-n" aria-live="polite"></span><button class="chip lb-s" aria-label="Next page">▶</button><button class="chip lb-salta"></button></div>'; cv = el.querySelector('canvas')!;
     $l('.lb-cierra').onclick = () => alCerrar(); $l('.lb-a').onclick = () => pasar(-1); $l('.lb-s').onclick = () => pasar(1); $l('.lb-salta').onclick = acabar; $l('.lb-idioma').onclick = () => { document.getElementById('bIdioma')!.click(); };
     let x0 = 0, y0 = 0; cv.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; }); cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') cv.style.cursor = enlaceEn(e.clientX, e.clientY)?.l ? 'pointer' : 'default'; });
     cv.addEventListener('pointerup', e => { const dx = e.clientX - x0; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(e.clientY - y0)) return pasar(dx < 0 ? 1 : -1); if (Math.abs(dx) > 9) return; const q = enlaceEn(e.clientX, e.clientY); if (q?.l) return void window.open(q.l.href, '_blank', 'noopener'); if (escribe >= 0) return acabar(); if (q) pasar(una ? (e.clientX > innerWidth / 2 ? 1 : -1) : q.n % 2 ? 1 : -1); });
     addEventListener('resize', () => { if (!abierto || !listo) return; const u = innerWidth / innerHeight < 1; if (u !== una) rehacer(); else encuadrar(); });
   }
+  const act = document.activeElement as HTMLElement | null; volver = act?.matches(':focus-visible') ? act : null; act?.blur(); el.focus({ preventScroll: true }); pendiente = false;
   $l('.lb-carga').textContent = L('OPENING THE LOGBOOK...'); el.classList.add('abierto');
   if (!r) { const T = 'ABCabc ÁÉñ¿ “’—0123'; await Promise.all([document.fonts.load(`100px ${LETRA}`, T), document.fonts.load('700 60px "Bricolage Grotesque"', T)]); await new Promise(q => requestAnimationFrame(() => setTimeout(q, 30))); montar(); componerTodo(); punta.set(-2.1, .22, -6.4); qa.setFromUnitVectors(ARRIBA_Y, dirRep); }
   else if (idiomaPuesto !== document.documentElement.lang || (innerWidth / innerHeight < 1) !== una) componerTodo();
   k = 0; lado = 0; tapa = 0; vuelta = null; escribe = -1; punta.set(-2.1, .22, -6.4); esperaTapa = .3; camX = W / 2; textos(); encuadrar(); hoja(-1); hoja(0); hoja(1); vestir(); colocar(); camara(); await r.compileAsync(esc, cam); r.render(esc, cam); el.classList.add('listo'); mandos(); if (!abierto) return; listo = true; antes = performance.now(); sucio = true; requestAnimationFrame(cuadro);
 }
 export function rehacer() { if (!abierto || !listo) return; const q = una ? k * 2 + lado : k * 2; componerTodo(); k = Math.min(total() - 1, q >> 1); lado = una ? q & 1 : 0; vuelta = null; tapa = 1; camX = destinoX(); textos(); encuadrar(); vestir(); toca(); }
-export function cerrarLibro() { if (!raiz) return; abierto = listo = false; raiz.classList.remove('abierto', 'listo'); }
-export function teclaLibro(t: string) { if (t === 'arrowright' || t === 'd' || t === 'pagedown') pasar(1); else if (t === 'arrowleft' || t === 'a' || t === 'pageup') pasar(-1); else if (t === ' ' || t === 'enter' || t === 'e') escribe >= 0 ? acabar() : pasar(1); else return false; return true; }
+export function cerrarLibro() { if (!raiz) return; abierto = listo = false; raiz.classList.remove('abierto', 'listo'); raiz.blur(); volver?.focus({ preventScroll: true }); volver = null; }
+export function teclaLibro(t: string, repetida = false) { const sigue = t === ' ' || t === 'enter' || t === 'e'; if (sigue && repetida) return true; if (t === 'arrowright' || t === 'd' || t === 'pagedown') pasar(1); else if (t === 'arrowleft' || t === 'a' || t === 'pageup') pasar(-1); else if (sigue) { if (!listo || vuelta || tapa < 1) pendiente = true; else escribe >= 0 ? acabar() : pasar(1); } else return false; return true; }
 export const estadoLibro = () => ({ k, lado, una, escribe, tEsc, tapa, vuelta: !!vuelta, paginas: paginas.length, hojas: hojas.size, dura: hojas.get(escribe)?.rec?.dura, nodo });

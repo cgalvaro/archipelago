@@ -307,7 +307,7 @@ button.chip:active,a.chip:active{transform:translate(2px,2px);box-shadow:1px 1px
 @media (max-width:760px){#inicio .botones{flex-direction:column;align-items:stretch;width:auto;max-width:calc(100vw - 2*max(var(--hueco),5vw))}#bLeer{max-width:none;padding:8px 12px 8px 10px;gap:12px}#bLeer svg{width:88px;height:58px}#bLeer small{font-size:.8rem}#bZarpar{min-height:54px}}
 
 /* ---------- el cuaderno ---------- */
-#libro{position:fixed;inset:0;z-index:18;display:none;background:#120b07;overflow:hidden}
+#libro{position:fixed;inset:0;z-index:18;display:none;background:#120b07;overflow:hidden;outline:none}
 #libro.abierto{display:block}
 #libro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y pinch-zoom}
 #libro.listo canvas{opacity:1}

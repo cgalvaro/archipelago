@@ -270,3 +270,6 @@ Sustituye al mapa de diez islas de `spec.md` §3 y §4 y a lo que digan en contr
 - **Finales ICAI, fuera** de la página, con su barco y su foto (Álvaro, 27-dic-2026): quedan cuatro barcos.
 - **Rumbo**: «A startup in SF» sustituye a «I want to start a company» en toda la página (Álvaro, 27-dic-2026).
 - **Detalles**: ni cuadro «AC» ni puntos «·» en pantalla; las teclas van entre corchetes, «TALK [E]» (Álvaro, 27-dic-2026).
+- **Un porqué corto en cada sitio** (Álvaro, 29-dic-2026): en la charla, lo que hace o quiere lleva su motivo en una frase corta. En
+  My startup son tres sitios: los andamios (Exponential), los arcos de arenisca (Stanford) y la bandera (la startup). Si el motivo
+  no lo ha dicho Álvaro, no se pone.

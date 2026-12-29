@@ -192,6 +192,7 @@ export function construir(): IslaHecha {
     siembra: { tipos: ['pino', 'roca', 'roca'], n: 9 },
     focos: [
       { o: [EX0 + 40, 66, 8], pie: [EX0 + 22, 32], vista: 165, giro: .1, caida: .34 },
+      { o: [EX0 + 6, 16, EZ0 + 28], pie: [EX0 + 6, 34], vista: 84, giro: -.06, caida: .3 },   // los arcos de arenisca
       { o: [BX + 8, 72, BZ], pie: [BX + 8, 30], vista: 118, giro: -.1, caida: .32 },
     ],
     sueltos, animar: (t, dt, noche) => { for (const f of anima) f(t, dt, noche); }, paseos: [],
